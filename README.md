@@ -1,0 +1,58 @@
+# saludcognitiva.es
+
+Portal de referencia en salud cognitiva en español. Propiedad de **KOGNIZIO SL**.
+
+## Qué tiene
+
+- **Actualidad**: resúmenes propios de artículos de fuentes oficiales (OMS, NIH, MedlinePlus, sociedades científicas, fundaciones…), cada uno con su enlace a la fuente, ideas clave, palabras clave y contenidos relacionados.
+- **Evaluación**: recursos en español para evaluar la memoria, la atención, el ánimo, el sueño o el desarrollo infantil, con su canal (en línea, presencial, teléfono, derivación médica), coste, público y región.
+- **Profesionales**: colegios, directorios, centros, asociaciones, formación y líneas de ayuda.
+- **Productos**: apps, libros, juegos, dispositivos y más, de muchas marcas, con vista previa y enlace a la web oficial.
+- **Temas A-Z**: páginas que reúnen todo lo que hay de cada tema.
+- **Buscador** en todo el sitio (pulsa `/` o `Ctrl+K`), sin tildes ni mayúsculas que estorben.
+- **Empieza aquí**: asistente de tres preguntas que recomienda una ruta.
+- Legal completo (aviso legal, privacidad, cookies, términos, descargo sanitario, transparencia, accesibilidad), sitemap, RSS, datos estructurados para Google y modo oscuro.
+
+## Cómo se construye
+
+Sin dependencias. Hace falta Node 20 o más reciente.
+
+```bash
+node build.mjs            # escribe el sitio en dist/
+python3 -m http.server -d dist 8000   # y se abre en http://localhost:8000
+node scripts/check-links.mjs          # comprueba que todos los enlaces externos responden
+```
+
+## Dónde se cambia cada cosa
+
+| Qué | Dónde |
+|---|---|
+| Datos de la empresa (NIF, domicilio, registro, correos) | `site.config.mjs` |
+| Artículos | `data/articles-a.mjs`, `data/articles-b.mjs` |
+| Productos | `data/products.mjs` |
+| Profesionales y servicios | `data/services.mjs` |
+| Recursos de evaluación | `data/evaluation.mjs` |
+| Textos legales | `src/legal.mjs` |
+| Diseño | `static/assets/site.css` |
+| Comportamiento (buscador, filtros, asistente) | `static/assets/site.js` |
+| Plantillas y páginas | `build.mjs` |
+
+Los temas, el buscador, el mapa del sitio y el RSS se generan solos a partir de los datos.
+
+## Pendiente antes de anunciarlo
+
+1. Rellenar en `site.config.mjs` el **NIF, domicilio y datos registrales** de KOGNIZIO SL (las páginas legales los piden).
+2. Crear los buzones `hola@saludcognitiva.es` y `privacidad@saludcognitiva.es` (en IONOS).
+3. Pasar `node scripts/check-links.mjs` y corregir los enlaces que fallen.
+4. Que una persona del ámbito legal revise los textos de `src/legal.mjs`.
+
+## Publicarlo con el dominio de IONOS
+
+**Opción A · GitHub Pages (gratis, se actualiza solo con cada cambio).** El flujo `.github/workflows/deploy.yml` publica `dist/` en cada push a `main`. En GitHub: Settings → Pages → Source: «GitHub Actions», y Custom domain `saludcognitiva.es`. En IONOS → Dominios → DNS de saludcognitiva.es:
+
+- 4 registros **A** en `@`: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
+- 1 registro **CNAME** en `www` → `<tu-usuario>.github.io`
+
+Pages en un repositorio privado necesita un plan de pago de GitHub; con un repositorio público es gratis.
+
+**Opción B · Alojamiento web de IONOS.** `node build.mjs` y subir el contenido de `dist/` a la raíz del espacio web por SFTP. El fichero `404.html` sirve de página de error (configurarlo en IONOS si no lo toma solo).
