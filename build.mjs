@@ -150,9 +150,10 @@ const related = (tokens, list, n, skip) => list.filter(x => x !== skip).map(x =>
 
 // Temas: palabras clave y etiquetas que reúnen contenido de al menos dos fichas
 const topicMap = new Map();
+const TOPIC_SKIP = new Set(["24-horas", "adultos", "apoyos", "acreditacion", "gratuito", "online", "web", "informacion", "espana", "app", "apps"]);
 const addTopic = (label, kind, item) => {
   const k = slug(label);
-  if (!k || k.length < 3) return;
+  if (!k || k.length < 3 || /^\d+$/.test(k) && !["024", "112", "016"].includes(k) || TOPIC_SKIP.has(k)) return;
   if (!topicMap.has(k)) topicMap.set(k, { slug: k, labels: new Map(), a: new Set(), p: new Set(), s: new Set(), e: new Set() });
   const t = topicMap.get(k);
   t.labels.set(label, (t.labels.get(label) || 0) + 1);
@@ -352,7 +353,7 @@ ${listPage({ id: "prods", placeholder: "Busca un producto, una marca o un uso…
 {
   const help = services.filter(s => s.phone);
   const body = `<div class="page-head"><div class="wrap">${crumbs(1, [["", "Profesionales"]])}<h1>Profesionales y servicios</h1><p>${services.length} colegios profesionales, directorios, centros, asociaciones, formación y líneas de ayuda para encontrar a la persona adecuada.</p></div></div>
-${help.length ? `<div class="wrap" style="padding-top:26px"><div class="cta" style="background:var(--soft);color:var(--ink)"><div><h2 style="color:var(--ink);font-size:24px">Si lo necesitas ahora</h2><p style="color:var(--mute)">Líneas gratuitas y confidenciales.</p></div><div class="chips">${help.map(s => `<a class="chip" href="tel:${esc(s.phone.replace(/\s/g, ""))}">${icon("phone", 16)} ${esc(s.phone)} · ${esc(s.name)}</a>`).join("")}</div></div></div>` : ""}
+${help.length ? `<div class="wrap" style="padding-top:26px"><div class="cta" style="background:var(--soft);color:var(--ink)"><div><h2 style="color:var(--ink);font-size:24px">Si lo necesitas ahora</h2><p style="color:var(--mute)">Líneas gratuitas y confidenciales.</p></div><div class="chips">${help.map(s => `<a class="chip" href="tel:${esc(s.phone.replace(/\s/g, ""))}">${icon("phone", 16)} ${esc(s.phone)} · ${esc(s.name)}</a>`).join("")}</div></div></div><div style="height:26px"></div>` : ""}
 ${listPage({ id: "servs", placeholder: "Busca: neuropsicólogo, logopeda, coach, asociación…", chips: chipRow("servs", serviceCats), selects: select("servs", "kind", "Tipo", uniq(services.map(s => s.kind)).sort()) + select("servs", "scope", "Ámbito", uniq(services.map(s => s.scope)).sort()), items: services.map(serviceCard).join(""), emptyText: "Ningún servicio coincide con tu búsqueda." })}
 <section class="band"><div class="wrap"><p class="note">Para un diagnóstico, empieza por tu médico de atención primaria. Comprueba siempre que la persona que te atiende está colegiada; los colegios profesionales tienen buscadores públicos. ¿Eres profesional? <a href="${link(1, "para-empresas/")}">Solicita aparecer en el directorio</a>.</p></div></section>`;
   write("profesionales/index.html", layout({ depth: 1, pathname: "profesionales/", title: "Profesionales y servicios", description: "Directorio de psicología, neuropsicología, neurología, logopedia, coaching, formación, asociaciones y líneas de ayuda en salud cognitiva.", body, active: "profesionales/", jsonld: [breadcrumbLd([["profesionales/", "Profesionales"]])] }));

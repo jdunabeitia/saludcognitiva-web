@@ -53,7 +53,7 @@ export default [
     price: "Freemium",
     spanish: true,
     description: "Colección de minijuegos para ejercitar memoria, atención, lenguaje, resolución de problemas y agilidad mental. Organiza entrenamientos diarios y compara el rendimiento propio a lo largo del tiempo, con un enfoque lúdico y de hábito.",
-    features: ["Más de cuarenta minijuegos variados", "Entrenamientos diarios guiados", "Seguimiento de puntuaciones por área"],
+    features: ["Más de cuarenta minijuegos variados", "Entrenamientos diarios guiados y variados", "Seguimiento de puntuaciones por área"],
     goodFor: "Quien disfruta de retos rápidos desde el móvil",
     url: "https://www.peak.net",
     tags: ["minijuegos", "memoria", "agilidad mental", "app", "hábitos"]
@@ -208,7 +208,7 @@ export default [
     type: "App",
     price: "Freemium",
     spanish: false,
-    description: "Aplicación de meditación, hipnoterapia guiada y sonidos para dormir orientada a reducir el estrés diario. Ofrece sesiones de distinta duración y programas temáticos, con contenidos sobre todo en inglés.",
+    description: "Aplicación de meditación, hipnoterapia guiada y sonidos para dormir orientada a reducir el estrés diario. Ofrece sesiones de distinta duración y programas temáticos, con contenidos disponibles sobre todo en inglés.",
     features: ["Meditaciones guiadas por temas", "Sonidos y relatos para dormir", "Sesiones de distinta duración"],
     goodFor: "Personas con estrés que buscan pausas guiadas en inglés",
     url: "https://breethe.com",
@@ -323,7 +323,7 @@ export default [
     price: "Pago único",
     spanish: false,
     description: "Despertador diseñado para sacar el móvil del dormitorio, con alarmas suaves, sonidos relajantes y luz de lectura. Su objetivo es favorecer una rutina nocturna con menos pantallas y un despertar más tranquilo.",
-    features: ["Alarmas suaves en dos fases", "Sonidos relajantes integrados", "Sustituye al móvil en la mesilla"],
+    features: ["Alarmas suaves en dos fases", "Sonidos relajantes integrados en el aparato", "Sustituye al móvil en la mesilla"],
     goodFor: "Personas que quieren dormir sin el móvil cerca",
     url: "https://byloftie.com",
     tags: ["despertador", "sin pantallas", "sueño", "rutina", "dispositivo"]
@@ -381,7 +381,7 @@ export default [
     price: "Pago único",
     spanish: true,
     description: "Gama de pulseras y relojes de actividad que registran pasos, ejercicio, sueño y frecuencia cardiaca. Su app ayuda a mantener hábitos activos y algunas funciones avanzadas forman parte de una suscripción opcional.",
-    features: ["Registro de pasos y ejercicio", "Seguimiento del sueño", "Suscripción opcional con más funciones"],
+    features: ["Registro de pasos y ejercicio", "Seguimiento del sueño cada noche", "Suscripción opcional con más funciones"],
     goodFor: "Personas que quieren moverse más y medir su actividad",
     url: "https://www.fitbit.com",
     tags: ["pulsera", "actividad física", "sueño", "wearable", "hábitos"]
@@ -481,7 +481,7 @@ export default [
     price: "Pago único",
     spanish: true,
     description: "Rompecabezas tridimensional clásico que consiste en devolver cada cara a un solo color. Aprender a resolverlo exige paciencia, memoria de secuencias y visión espacial, y existen versiones de distintos tamaños.",
-    features: ["Rompecabezas clásico tridimensional", "Varias versiones y tamaños", "Guías oficiales para aprender a resolverlo"],
+    features: ["Rompecabezas clásico de tres dimensiones", "Varias versiones y tamaños", "Guías oficiales para aprender a resolverlo"],
     goodFor: "Niños mayores y adultos que disfrutan de los retos",
     url: "https://www.rubiks.com",
     tags: ["rompecabezas", "visión espacial", "paciencia", "reto", "clásico"]
@@ -509,7 +509,7 @@ export default [
     price: "Pago único",
     spanish: true,
     description: "Juego de mesa de estrategia en el que los jugadores colonizan una isla, comercian recursos y construyen poblados. Combina planificación, negociación y cálculo, y cuenta con numerosas ampliaciones y versiones.",
-    features: ["Estrategia y planificación", "Negociación entre jugadores", "Tablero variable en cada partida"],
+    features: ["Estrategia y planificación en cada turno", "Negociación y comercio entre jugadores", "Tablero variable en cada partida"],
     goodFor: "Grupos de amigos y familias con gusto por la estrategia",
     url: "https://www.catan.com",
     tags: ["juego de mesa", "estrategia", "planificación", "negociación", "social"]
@@ -537,7 +537,7 @@ export default [
     price: "Freemium",
     spanish: true,
     description: "Plataforma para jugar al ajedrez en línea contra personas o contra el ordenador, con problemas tácticos y lecciones. Permite aprender desde cero o mejorar el nivel, y tiene app móvil y versión web.",
-    features: ["Partidas en línea a cualquier ritmo", "Problemas tácticos diarios", "Lecciones para todos los niveles"],
+    features: ["Partidas en línea a cualquier ritmo", "Problemas tácticos nuevos cada día", "Lecciones para todos los niveles"],
     goodFor: "Personas que quieren aprender o jugar al ajedrez",
     url: "https://www.chess.com",
     tags: ["ajedrez", "estrategia", "en línea", "aprendizaje", "concentración"]
@@ -623,7 +623,7 @@ export default [
     price: "Pago único",
     spanish: true,
     description: "Libro del psiquiatra Norman Doidge que divulga la neuroplasticidad a través de casos e investigaciones. Narra cómo el cerebro puede reorganizarse con la experiencia, aunque algunos ejemplos deben leerse con espíritu crítico.",
-    features: ["Divulgación sobre neuroplasticidad", "Relatos de casos e investigaciones", "Lectura amena para público general"],
+    features: ["Divulgación sobre la plasticidad del cerebro", "Relatos de casos e investigaciones", "Lectura amena para público general"],
     goodFor: "Lectores interesados en la capacidad de cambio del cerebro",
     url: "https://www.penguinlibros.com",
     tags: ["libro", "neuroplasticidad", "divulgación", "casos", "cerebro"]
@@ -693,7 +693,7 @@ export default [
     price: "Pago único",
     spanish: true,
     description: "Libro del neurocientífico David Eagleman sobre la enorme parte de la actividad cerebral que ocurre sin que seamos conscientes. Aborda percepción, decisiones y conducta con un estilo ágil y ejemplos sorprendentes.",
-    features: ["Procesos cerebrales inconscientes", "Percepción y toma de decisiones", "Estilo ágil y divulgativo"],
+    features: ["Procesos cerebrales que ocurren sin darnos cuenta", "Percepción y toma de decisiones", "Estilo ágil y divulgativo"],
     goodFor: "Curiosos por lo que hace el cerebro sin que lo notemos",
     url: "https://www.anagrama-ed.es",
     tags: ["libro", "neurociencia", "consciencia", "percepción", "divulgación"]
@@ -806,7 +806,7 @@ export default [
     type: "Curso",
     price: "Pago único",
     spanish: true,
-    description: "Plataforma de cursos en vídeo sobre creatividad, como ilustración, fotografía, artesanía, escritura o diseño, impartidos por profesionales. Nació en España y ofrece cursos para seguir al propio ritmo.",
+    description: "Plataforma de cursos en vídeo sobre creatividad, como ilustración, fotografía, artesanía, escritura o diseño, impartidos por profesionales en activo. Nació en España en 2002 y ofrece cursos para seguir al propio ritmo.",
     features: ["Cursos creativos impartidos por profesionales", "Vídeos para seguir a tu ritmo", "Muchos contenidos en español"],
     goodFor: "Personas que quieren aprender una afición creativa",
     url: "https://www.domestika.org",
@@ -835,7 +835,7 @@ export default [
     price: "Suscripción",
     spanish: false,
     description: "Plataforma de clases en vídeo impartidas por figuras conocidas de la cocina, la escritura, la música o la ciencia. Sus contenidos están principalmente en inglés, con subtítulos en varios idiomas.",
-    features: ["Clases de figuras reconocidas", "Gran producción audiovisual", "Subtítulos en varios idiomas"],
+    features: ["Clases de figuras reconocidas", "Vídeos con gran producción audiovisual", "Subtítulos en varios idiomas"],
     goodFor: "Personas curiosas que quieren inspiración de expertos",
     url: "https://www.masterclass.com",
     tags: ["cursos online", "inspiración", "inglés", "aficiones", "suscripción"]
@@ -879,7 +879,7 @@ export default [
     price: "Freemium",
     spanish: true,
     description: "Aplicación que escanea el código de barras de alimentos y cosméticos y muestra una valoración de su composición. Ayuda a comparar productos en el supermercado, aunque su puntuación es orientativa y no un consejo nutricional personalizado.",
-    features: ["Escaneo de códigos de barras", "Valoración de la composición", "Sugerencias de alternativas"],
+    features: ["Escaneo de códigos de barras", "Valoración de la composición", "Sugerencias de alternativas más recomendables"],
     goodFor: "Personas que quieren comparar alimentos al hacer la compra",
     url: "https://yuka.io",
     tags: ["alimentación", "escáner", "compra", "composición", "app"]
@@ -979,7 +979,7 @@ export default [
     price: "Suscripción",
     spanish: false,
     description: "Tableta simplificada para personas mayores con videollamadas, fotos familiares y juegos sencillos en una red privada. Se contrata por suscripción, está pensada para el mercado estadounidense y su interfaz está en inglés.",
-    features: ["Interfaz muy simplificada", "Videollamadas en red familiar privada", "Soporte técnico incluido"],
+    features: ["Interfaz muy simplificada y clara", "Videollamadas en red familiar privada", "Soporte técnico incluido en el servicio"],
     goodFor: "Mayores angloparlantes poco habituados a la tecnología",
     url: "https://www.grandpad.net",
     tags: ["tableta", "mayores", "familia", "videollamadas", "inglés"]
@@ -1020,7 +1020,7 @@ export default [
     type: "Dispositivo",
     price: "Freemium",
     spanish: true,
-    description: "Pequeños localizadores Bluetooth que se colocan en llaves, carteras o bolsos para encontrarlos con el móvil. Ayudan a reducir el estrés de perder objetos cotidianos; algunas funciones requieren suscripción.",
+    description: "Pequeños localizadores Bluetooth que se colocan en llaves, carteras o bolsos para encontrarlos fácilmente con el móvil. Ayudan a reducir el estrés de perder objetos cotidianos; algunas funciones requieren suscripción.",
     features: ["Localizadores para llaves y cartera", "Sonido para encontrar objetos cerca", "Funciones extra con suscripción"],
     goodFor: "Personas que pierden a menudo objetos cotidianos",
     url: "https://www.tile.com",
@@ -1065,7 +1065,7 @@ export default [
     price: "Freemium",
     spanish: true,
     description: "Aplicación educativa para niños pequeños que enseña inglés y habilidades básicas mediante juegos, canciones y actividades. Fue creada en España y propone un entorno sin anuncios pensado para jugar aprendiendo.",
-    features: ["Inglés con juegos y canciones", "Actividades para niños pequeños", "Entorno sin anuncios"],
+    features: ["Inglés con juegos y canciones", "Actividades para niños pequeños", "Entorno seguro y sin anuncios"],
     goodFor: "Familias con niños de dos a ocho años",
     url: "https://lingokids.com",
     tags: ["infancia", "inglés", "juegos educativos", "familia", "app"]
@@ -1078,7 +1078,7 @@ export default [
     type: "App",
     price: "Gratis",
     spanish: true,
-    description: "Aplicación gratuita de la organización Khan Academy para niños pequeños con actividades de lectura, matemáticas y emociones. No tiene anuncios ni compras y ofrece contenidos en español.",
+    description: "Aplicación gratuita de la organización Khan Academy para niños pequeños con actividades de lectura, matemáticas y emociones. No tiene anuncios ni compras dentro de la app y ofrece contenidos en español.",
     features: ["Gratuita, sin anuncios ni compras", "Lectura, matemáticas y emociones", "Contenidos disponibles en español"],
     goodFor: "Familias con niños de dos a ocho años",
     url: "https://www.khanacademy.org",

@@ -654,21 +654,7 @@ export default [
     keywords: ["ela", "esclerosis lateral amiotrófica", "neuronas motoras", "enfermedad neurodegenerativa", "debilidad muscular", "cuidados", "comunicación aumentativa"],
     audience: "Cuidadores y familias"
   },
-  {
-    slug: "demencia-datos-clave-oms",
-    title: "Demencia: datos clave y por qué no es parte normal de envejecer",
-    category: "Párkinson y otras enfermedades",
-    source: { name: "Organización Mundial de la Salud (OMS)", url: "https://www.who.int/es/news-room/fact-sheets/detail/dementia" },
-    summary: "La demencia agrupa enfermedades que deterioran la memoria, el pensamiento y la capacidad de realizar actividades diarias, y la causa más frecuente es la enfermedad de Alzheimer. La OMS subraya que no es una consecuencia normal del envejecimiento. Factores como la hipertensión, la inactividad, el tabaco o el aislamiento aumentan el riesgo, y actuar sobre ellos puede ayudar a reducirlo.",
-    keyPoints: [
-      "La demencia no es una parte normal del envejecimiento",
-      "La enfermedad de Alzheimer es la causa más frecuente de demencia",
-      "Controlar la tensión, moverse y mantener vida social puede reducir el riesgo"
-    ],
-    keywords: ["demencia", "alzheimer", "deterioro cognitivo", "memoria", "envejecimiento", "prevención", "factores de riesgo"],
-    audience: "Personas mayores"
-  },
-  {
+    {
     slug: "alzheimer-primeros-sintomas",
     title: "Alzheimer: primeros síntomas y diferencias con los olvidos normales",
     category: "Párkinson y otras enfermedades",
