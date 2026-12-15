@@ -1,5 +1,6 @@
 // Generador estático de saludcognitiva.es. Sin dependencias: `node build.mjs` escribe dist/.
 // `node build.mjs --explicit` enlaza a .../index.html (para servir el sitio sin servidor web: vista previa, ficheros locales).
+import { keepPlace, specialtiesOf } from "./scripts/lib/places-rules.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import cfg from "./site.config.mjs";
@@ -35,7 +36,7 @@ for (const s of services) { const g = googleOf(s.id); if (g) Object.assign(s, { 
 const googleDir = fs.existsSync("data/pros-google.json") ? JSON.parse(fs.readFileSync("data/pros-google.json", "utf8")) : null;
 const DIRECTORY_HOSTS = /(^|\.)(doctoralia|topdoctors|psicologiaymente|masquemedicos|trustlocal|paxinasgalegas|cronoshare|psicologos|terapeutica|paginasamarillas|malt|infoisinfo|habitissimo|psiquiatria|psychologytoday|mallorca)\./;
 const prosSource = googleDir && Date.now() - Date.parse(googleDir.checked) < 35 * 864e5
-  ? googleDir.places.map(x => ({ ...x, kind: x.type || "Centro", ratingSource: "Google" }))
+  ? googleDir.places.filter(keepPlace).map(x => ({ ...x, specialties: specialtiesOf(x), kind: "Centro", ratingSource: "Google" }))
   : (await loadAll("pros")).filter(x => !DIRECTORY_HOSTS.test(((() => { try { return new URL(x.url).hostname.replace(/^www\./, ""); } catch { return ""; } })()) + "."));
 const pros = dedupe(prosSource.filter(linkOk), x => normName(x) + "/" + (x.city || "")).map(x => {
   const g = googleOf(x.id);

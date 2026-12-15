@@ -10,6 +10,7 @@
 //   - Tope de LIMITE_MES consultas por tipo y mes natural (900 por defecto), contado en data/ratings-google.json.
 // Uso: GOOGLE_PLACES_KEY=… node scripts/google-places.mjs [--forzar] [--simular]
 import fs from "node:fs";
+import { keepPlace, specialtiesOf } from "./lib/places-rules.mjs";
 
 const key = process.env.GOOGLE_PLACES_KEY;
 const force = process.argv.includes("--forzar"), simulate = process.argv.includes("--simular");
@@ -106,7 +107,7 @@ outer: for (const [ccaa, cities] of Object.entries(CITIES).filter(([c]) => !only
     await new Promise(s => setTimeout(s, 150));
   }
 }
-const list = [...found.values()].sort((a, b) => a.ccaa.localeCompare(b.ccaa) || b.reviews - a.reviews);
+const list = [...found.values()].filter(keepPlace).map(x => ({ ...x, specialties: specialtiesOf(x) })).sort((a, b) => a.ccaa.localeCompare(b.ccaa) || b.reviews - a.reviews);
 const perCcaa = {}; for (const x of list) perCcaa[x.ccaa] = (perCcaa[x.ccaa] || 0) + 1;
 console.log(`Directorio: ${searched} búsquedas · ${raw} resultados · ${list.length} centros con web propia y valoraciones${capped ? " · TOPE MENSUAL ALCANZADO" : ""}`);
 console.log(Object.entries(perCcaa).map(([k, v]) => `${k} ${v}`).join(", "));
