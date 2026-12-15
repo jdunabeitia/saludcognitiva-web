@@ -1,4 +1,4 @@
-# Incorporación quincenal (sesión corta)
+# Incorporación semanal (sesión corta, cada lunes)
 
 Añade **unas pocas fichas nuevas y verdaderas, solo de España**, a saludcognitiva.es (KOGNIZIO SL). Gasta lo mínimo:
 no leas ficheros de `data/`, no abras webs salvo que la búsqueda no baste y no repitas búsquedas. Mejor menos que dudoso.

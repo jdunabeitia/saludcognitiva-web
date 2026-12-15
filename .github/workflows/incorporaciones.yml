@@ -1,5 +1,5 @@
 name: Incorporar novedades
-# Los días 1 y 15 de cada mes, una tarea programada de Claude (dentro del plan de Claude, sin coste aparte) busca
+# Cada lunes, una tarea programada de Claude (dentro del plan de Claude, sin coste aparte) busca
 # productos, servicios y profesionales nuevos, siguiendo scripts/incorporaciones/INSTRUCCIONES.md, y los sube a una
 # rama novedades/AAAA-MM-DD. Este workflow los valida (formato, duplicados, enlace que funciona), descarta lo que no
 # pasa, lo lleva a main y publica la web. Nada sin validar llega a main.
