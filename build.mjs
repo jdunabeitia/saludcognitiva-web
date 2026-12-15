@@ -263,7 +263,7 @@ function listPage({ id, placeholder, chips, selects, items, emptyText }) {
 const NL = cfg.newsletter || {};
 const newsForm = (depth, dark = false) => `<form class="news-form${dark ? " on-dark" : ""}" method="post" action="${esc(NL.formAction || "")}" data-news="${esc(cfg.email)}" data-consent="${esc(NL.consentVersion || "")}" novalidate>
   <div class="nf-row">
-    <label class="nf-field"><span>Nombre</span><input name="FIRSTNAME" required autocomplete="given-name" maxlength="60" placeholder="Tu nombre"></label>
+    <label class="nf-field"><span>Nombre</span><input name="NOMBRE" required autocomplete="given-name" maxlength="60" placeholder="Tu nombre"></label>
     <label class="nf-field"><span>Correo electrónico</span><input name="EMAIL" type="email" required autocomplete="email" maxlength="120" placeholder="tu@correo.com"></label>
   </div>
   <label class="nf-check"><input type="checkbox" name="OPT_IN" value="1" required><span>Quiero recibir un correo de bienvenida y la newsletter semanal de ${esc(cfg.siteName)}, que puede incluir contenido de nuestro socio destacado, siempre señalado como patrocinado. Tengo 14 años o más y he leído la <a href="${link(depth, "legal/privacidad/")}">política de privacidad</a>.</span></label>
@@ -612,7 +612,7 @@ for (const lp of legalPages(cfg)) prosePage(`legal/${lp.slug}/`, lp.title, lp.in
   const partner = products.find(p => p.partner);
   const eds = Array.from({ length: EDITIONS }, (_, i) => pickEdition({ articles, evaluation, products, ideas, number: i + 1 }));
   write("newsletter/ultima/index.html", emailHtml(eds[0], cfg, { forWeb: true }));
-  write("newsletter/bienvenida/index.html", welcomeHtml(cfg, { partner }).replace("Hola{% if contact.FIRSTNAME %} {{ contact.FIRSTNAME }}{% endif %}:", "Hola:").replace("{{ unsubscribe }}", "#"));
+  write("newsletter/bienvenida/index.html", welcomeHtml(cfg, { partner }).replace("Hola{% if contact.NOMBRE %} {{ contact.NOMBRE }}{% endif %}:", "Hola:").replace("{{ unsubscribe }}", "#"));
   if (!EXPLICIT) {
     write("newsletter/ediciones/0.html", welcomeHtml(cfg, { partner }));
     eds.forEach(ed => write(`newsletter/ediciones/${ed.number}.html`, emailHtml(ed, cfg)));

@@ -211,12 +211,12 @@ document.querySelectorAll("[data-copy]").forEach(b => b.addEventListener("click"
 document.querySelectorAll("form[data-news]").forEach(f => f.addEventListener("submit", async e => {
   e.preventDefault();
   const msg = f.querySelector(".news-msg");
-  const name = f.elements.FIRSTNAME.value.trim();
+  const name = f.elements.NOMBRE.value.trim();
   const mail = f.elements.EMAIL.value.trim();
   const ok = f.elements.OPT_IN.checked;
   const say = (t, bad) => { msg.textContent = t; msg.classList.toggle("bad", !!bad); };
   if (f.elements.email_address_check.value) return;                 // robot: se ignora en silencio
-  if (!name) { say("Escribe tu nombre.", 1); f.elements.FIRSTNAME.focus(); return; }
+  if (!name) { say("Escribe tu nombre.", 1); f.elements.NOMBRE.focus(); return; }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)) { say("Escribe un correo válido.", 1); f.elements.EMAIL.focus(); return; }
   if (!ok) { say("Para apuntarte tienes que marcar la casilla de consentimiento.", 1); f.elements.OPT_IN.focus(); return; }
   const action = f.getAttribute("action");

@@ -34,7 +34,7 @@ export function emailHtml(ed, cfg, { forWeb = false } = {}) {
   const base = cfg.baseUrl.replace(/\/$/, "");
   const utm = u => u.startsWith(base) ? `${u}${u.includes("?") ? "&" : "?"}utm_source=newsletter&utm_medium=email&utm_campaign=${ed.number ? `semana-${ed.number}` : "bienvenida"}` : u;
   const a = (href, text, style = "") => `<a href="${esc(utm(href))}" style="color:#0d6b63;${style}">${text}</a>`;
-  const hello = forWeb ? "Hola," : `Hola{% if contact.FIRSTNAME %} {{ contact.FIRSTNAME }}{% endif %},`;
+  const hello = forWeb ? "Hola," : `Hola{% if contact.NOMBRE %} {{ contact.NOMBRE }}{% endif %},`;
   const unsubscribe = forWeb ? "#" : "{{ unsubscribe }}";
   const mirror = forWeb ? "" : `<a href="{{ mirror }}" style="color:#5b6b75">Ver en el navegador</a> · `;
   const card = inner => `<tr><td style="padding:0 28px 18px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f8f7;border-radius:14px"><tr><td style="padding:18px 20px">${inner}</td></tr></table></td></tr>`;
@@ -83,7 +83,7 @@ export function welcomeHtml(cfg, { partner } = {}) {
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#eef3f2"><tr><td align="center" style="padding:24px 10px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:620px;background:#ffffff;border-radius:18px">
 <tr><td style="padding:26px 28px 6px;background:#0d6b63;border-radius:18px 18px 0 0"><div style="font:700 22px Arial,sans-serif;color:#ffffff">Salud Cognitiva</div><div style="font:14px Arial,sans-serif;color:#cfe7e3;padding-bottom:18px">Te damos la bienvenida</div></td></tr>
-<tr><td style="padding:24px 28px 8px;font:16px/1.6 Arial,sans-serif;color:#13232b">Hola{% if contact.FIRSTNAME %} {{ contact.FIRSTNAME }}{% endif %}:<br><br>Gracias por confirmar tu alta. <b>Dentro de 7 días</b> recibirás tu primera newsletter, y después una cada semana: tres resúmenes de fuentes oficiales, una idea práctica, un recurso para evaluarte y una selección del escaparate. Cinco minutos de lectura.<br><br>Mientras tanto, tres buenos sitios para empezar:</td></tr>
+<tr><td style="padding:24px 28px 8px;font:16px/1.6 Arial,sans-serif;color:#13232b">Hola{% if contact.NOMBRE %} {{ contact.NOMBRE }}{% endif %}:<br><br>Gracias por confirmar tu alta. <b>Dentro de 7 días</b> recibirás tu primera newsletter, y después una cada semana: tres resúmenes de fuentes oficiales, una idea práctica, un recurso para evaluarte y una selección del escaparate. Cinco minutos de lectura.<br><br>Mientras tanto, tres buenos sitios para empezar:</td></tr>
 ${step("1", "Empieza aquí", "Un asistente de tres preguntas te lleva a lo que más te interesa: memoria, sueño, cuidar a un familiar…", u("empieza-aqui/"), "Probar el asistente")}
 ${step("2", "Evalúate en español", "Tests, cuestionarios y servicios de instituciones, con quién los ofrece, cuánto cuestan y cómo acceder.", u("evaluacion/"), "Ver los recursos")}
 ${step("3", "Profesionales cerca de ti", "Psicología, neuropsicología y coaching en tu comunidad autónoma.", u("cerca-de-ti/"), "Buscar en tu zona")}

@@ -53,10 +53,10 @@ Ya hecho: cuenta de Brevo y dominio autentificado.
 5. **Lista:** Contactos → Listas → crear **«Newsletter Salud Cognitiva»** y apuntar su número (ID).
 6. **Formulario:** Contactos → Formularios → crear un formulario de suscripción:
    - lista: la anterior;
-   - campos: Email y Nombre (`FIRSTNAME`), los dos obligatorios, y la casilla de consentimiento (`OPT_IN`);
+   - campos: Email y Nombre (`NOMBRE`), los dos obligatorios, y la casilla de consentimiento (`OPT_IN`);
    - **doble confirmación activada**, con este correo de confirmación:
      - asunto: «Confirma tu alta en la newsletter de Salud Cognitiva»;
-     - texto: «Hola, {{ contact.FIRSTNAME }}: pulsa el botón para empezar a recibir la newsletter semanal de
+     - texto: «Hola, {{ contact.NOMBRE }}: pulsa el botón para empezar a recibir la newsletter semanal de
        Salud Cognitiva. Si no te has apuntado tú, ignora este correo y no volverás a saber de nosotros.»;
    - página tras confirmar: `https://saludcognitiva.es/newsletter/confirmada/`;
    - página tras enviar el formulario: `https://saludcognitiva.es/newsletter/revisa-tu-correo/`;
