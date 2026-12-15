@@ -31,3 +31,23 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+  indexnow:
+    # Avisa a Bing y otros buscadores de las páginas nuevas o cambiadas (IndexNow)
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node build.mjs
+      - uses: actions/cache/restore@v4
+        with:
+          path: .indexnow-cache.json
+          key: indexnow-${{ github.run_id }}
+          restore-keys: indexnow-
+      - run: sleep 30 && node scripts/indexnow.mjs
+      - uses: actions/cache/save@v4
+        with:
+          path: .indexnow-cache.json
+          key: indexnow-${{ github.run_id }}

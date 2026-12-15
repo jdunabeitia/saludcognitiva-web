@@ -21,3 +21,6 @@ export const specialtiesOf = x => {
   if (/coach|mentor/.test(t)) s.push("Coaching");
   return s;
 };
+// Un mismo municipio con dos nombres en Google (castellano y lengua cooficial) se agrupa en uno
+const CITY_ALIASES = { "La Coruña": "A Coruña", "Orense": "Ourense", "Alacant": "Alicante", "Elx": "Elche", "València": "Valencia", "Castelló de la Plana": "Castellón de la Plana", "Eivissa": "Ibiza", "Donostia / San Sebastián": "San Sebastián", "Donostia": "San Sebastián", "San Vicente de Barakaldo": "Barakaldo", "Algorta": "Getxo", "Areeta / Las Arenas": "Getxo", "La Laguna": "San Cristóbal de La Laguna", "Gerona": "Girona", "Lérida": "Lleida", "Iruña": "Pamplona", "Bilbo": "Bilbao", "Gasteiz": "Vitoria-Gasteiz", "Palma de Mallorca": "Palma" };
+export const cityName = c => CITY_ALIASES[c] || c;

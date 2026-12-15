@@ -1,6 +1,6 @@
 // Generador estático de saludcognitiva.es. Sin dependencias: `node build.mjs` escribe dist/.
 // `node build.mjs --explicit` enlaza a .../index.html (para servir el sitio sin servidor web: vista previa, ficheros locales).
-import { keepPlace, specialtiesOf } from "./scripts/lib/places-rules.mjs";
+import { keepPlace, specialtiesOf, cityName } from "./scripts/lib/places-rules.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import cfg from "./site.config.mjs";
@@ -36,7 +36,7 @@ for (const s of services) { const g = googleOf(s.id); if (g) Object.assign(s, { 
 const googleDir = fs.existsSync("data/pros-google.json") ? JSON.parse(fs.readFileSync("data/pros-google.json", "utf8")) : null;
 const DIRECTORY_HOSTS = /(^|\.)(doctoralia|topdoctors|psicologiaymente|masquemedicos|trustlocal|paxinasgalegas|cronoshare|psicologos|terapeutica|paginasamarillas|malt|infoisinfo|habitissimo|psiquiatria|psychologytoday|mallorca)\./;
 const prosSource = googleDir && Date.now() - Date.parse(googleDir.checked) < 35 * 864e5
-  ? googleDir.places.filter(keepPlace).map(x => ({ ...x, specialties: specialtiesOf(x), kind: "Centro", ratingSource: "Google" }))
+  ? googleDir.places.filter(keepPlace).map(x => ({ ...x, city: cityName(x.city), specialties: specialtiesOf(x), kind: "Centro", ratingSource: "Google" }))
   : (await loadAll("pros")).filter(x => !DIRECTORY_HOSTS.test(((() => { try { return new URL(x.url).hostname.replace(/^www\./, ""); } catch { return ""; } })()) + "."));
 const pros = dedupe(prosSource.filter(linkOk), x => normName(x) + "/" + (x.city || "")).map(x => {
   const g = googleOf(x.id);
@@ -117,7 +117,7 @@ const NAV = [
 function layout({ depth, pathname, title, description, body, jsonld = [], active = "", type = "website" }) {
   const L = p => link(depth, p);
   const canonical = cfg.baseUrl + "/" + pathname;
-  const fullTitle = pathname === "" ? `${cfg.siteName} · ${cfg.tagline}` : `${title} · ${cfg.siteName}`;
+  const fullTitle = pathname === "" ? title : `${title} · ${cfg.siteName}`;
   return `<!DOCTYPE html>
 <html lang="es">
 <head>
@@ -125,7 +125,7 @@ function layout({ depth, pathname, title, description, body, jsonld = [], active
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(fullTitle)}</title>
 <meta name="claude:search" content="Portal en español sobre salud cognitiva: resúmenes de fuentes oficiales con buscador por temas, directorio de evaluación, profesionales y productos relacionados con la memoria, la atención y el cerebro. Diseño verde azulado con acentos coral.">
-<meta name="description" content="${esc(description)}">${/^newsletter\/.+/.test(pathname) ? '\n<meta name="robots" content="noindex">' : ""}
+<meta name="description" content="${esc(description)}">${/^newsletter\/.+/.test(pathname) ? '\n<meta name="robots" content="noindex">' : '\n<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">'}
 <link rel="canonical" href="${esc(canonical)}">
 <meta property="og:type" content="${type}">
 <meta property="og:site_name" content="${esc(cfg.siteName)}">
@@ -133,8 +133,20 @@ function layout({ depth, pathname, title, description, body, jsonld = [], active
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${esc(canonical)}">
 <meta property="og:locale" content="es_ES">
+<meta property="og:image" content="${cfg.baseUrl}/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Salud Cognitiva: tu cerebro, explicado con claridad">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(title)}">
+<meta name="twitter:description" content="${esc(description)}">
+<meta name="twitter:image" content="${cfg.baseUrl}/assets/og.jpg">
 <meta name="theme-color" content="#0d6b63">
+<link rel="icon" href="${L("favicon.ico")}" sizes="48x48">
 <link rel="icon" href="${L("assets/favicon.svg")}" type="image/svg+xml">
+<link rel="icon" href="${L("assets/icons/favicon-32.png")}" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="${L("assets/icons/apple-touch-icon.png")}">
+<link rel="manifest" href="${L("site.webmanifest")}">
 <link rel="alternate" type="application/rss+xml" title="Actualidad · ${esc(cfg.siteName)}" href="${L("feed.xml")}">
 <link rel="preload" href="${L("assets/fonts/inter.woff2")}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${L("assets/fonts.css")}">
@@ -184,7 +196,9 @@ ${body}
 }
 const crumbs = (depth, items) => `<nav class="crumbs" aria-label="Migas de pan"><a href="${link(depth, "")}">Inicio</a>${items.map(([p, t]) => ` › ${p ? `<a href="${link(depth, p)}">${esc(t)}</a>` : esc(t)}`).join("")}</nav>`;
 const breadcrumbLd = items => ({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [["", "Inicio"], ...items].map(([p, t], i) => ({ "@type": "ListItem", position: i + 1, name: t, item: cfg.baseUrl + "/" + p })) });
-const orgLd = { "@context": "https://schema.org", "@type": "Organization", name: cfg.company.name, url: cfg.baseUrl, email: cfg.email, brand: cfg.siteName };
+const extraUrls = [];
+const miles = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+const orgLd = { "@context": "https://schema.org", "@type": "Organization", name: cfg.siteName, legalName: cfg.company.name, url: cfg.baseUrl, email: cfg.email, logo: cfg.baseUrl + "/assets/icons/icon-512.png", image: cfg.baseUrl + "/assets/og.jpg", description: cfg.tagline };
 
 /* ---------- datos derivados ---------- */
 articles.forEach(a => { a.catSlug = slug(a.category); a.tokens = uniq([...toks(a.title), ...(a.keywords || []).flatMap(toks)]); });
@@ -370,7 +384,7 @@ const sx = (y, title, url, text, kw, cat) => searchIndex.push({ y, title, url, t
   <div class="sources">${uniq(articles.map(a => a.source.name)).slice(0, 60).map(s => `<span>${esc(s)}</span>`).join("")}</div>
 </div></section>
 ${ctaNews(0)}`;
-  write("index.html", layout({ depth: 0, pathname: "", title: cfg.siteName, description: `${cfg.tagline}. Resúmenes de fuentes oficiales, recursos para evaluar la memoria y la atención, profesionales y productos.`, body, jsonld: [orgLd, { "@context": "https://schema.org", "@type": "WebSite", name: cfg.siteName, url: cfg.baseUrl, potentialAction: { "@type": "SearchAction", target: cfg.baseUrl + "/buscar/?q={q}", "query-input": "required name=q" } }] }));
+  write("index.html", layout({ depth: 0, pathname: "", title: "Salud Cognitiva: memoria, atención y psicólogos cerca de ti", description: `Tu cerebro, explicado con claridad: guías de fuentes oficiales, ${miles(Math.floor(pros.length / 100) * 100)} psicólogos y neuropsicólogos con valoraciones cerca de ti y tests de memoria. Gratis.`, body, jsonld: [orgLd, { "@context": "https://schema.org", "@type": "WebSite", name: cfg.siteName, url: cfg.baseUrl, potentialAction: { "@type": "SearchAction", target: cfg.baseUrl + "/buscar/?q={q}", "query-input": "required name=q" } }] }));
 }
 
 /* ---------- ACTUALIDAD ---------- */
@@ -416,7 +430,7 @@ ${ctaNews(1)}`;
     <div class="panel" style="background:var(--soft);border:0"><h2>¿No sabes por dónde seguir?</h2><p style="font-size:15px;color:var(--mute)">Tres preguntas y te proponemos lecturas, pruebas y profesionales.</p><a class="btn btn-primary btn-sm" href="${link(2, "empieza-aqui/")}">Empieza aquí</a></div>
   </aside>
 </div>`;
-    write(p + "index.html", layout({ depth: 2, pathname: p, title: a.title, description: a.summary.slice(0, 158), body, active: "actualidad/", type: "article", jsonld: [breadcrumbLd([["actualidad/", "Actualidad"], [`actualidad/${a.catSlug}/`, a.category], [p, a.title]]), { "@context": "https://schema.org", "@type": "Article", headline: a.title, description: a.summary, inLanguage: "es", dateModified: cfg.reviewed, author: { "@type": "Organization", name: cfg.company.name }, publisher: { "@type": "Organization", name: cfg.company.name }, isBasedOn: a.source.url, keywords: (a.keywords || []).join(", "), mainEntityOfPage: cfg.baseUrl + "/" + p }] }));
+    write(p + "index.html", layout({ depth: 2, pathname: p, title: a.title, description: a.summary.length > 158 ? a.summary.slice(0, 155).replace(/[\s,;:.]+\S*$/, "") + "…" : a.summary, body, active: "actualidad/", type: "article", jsonld: [breadcrumbLd([["actualidad/", "Actualidad"], [`actualidad/${a.catSlug}/`, a.category], [p, a.title]]), { "@context": "https://schema.org", "@type": "Article", headline: a.title, description: a.summary, inLanguage: "es", datePublished: cfg.reviewed, dateModified: cfg.reviewed, image: cfg.baseUrl + "/assets/og.jpg", author: { "@type": "Organization", name: cfg.siteName, url: cfg.baseUrl }, publisher: { "@type": "Organization", name: cfg.siteName, logo: { "@type": "ImageObject", url: cfg.baseUrl + "/assets/icons/icon-512.png" } }, isBasedOn: a.source.url, keywords: (a.keywords || []).join(", "), mainEntityOfPage: cfg.baseUrl + "/" + p }] }));
     sx("a", a.title, p, a.summary, a.keywords, a.category);
   }
 }
@@ -538,11 +552,25 @@ ${note(1)}`;
     const id = "dir";
     const body = `<div class="page-head"><div class="wrap">${crumbs(2, [["cerca-de-ti/", "Cerca de ti"], ["", c]])}<h1>Psicología, neuropsicología y coaching en ${esc(en(c))}</h1><p>${list.length} centros y profesionales en ${uniq(list.map(x => x.city)).length} localidades, ordenados por valoración.</p></div></div>
 <div class="wrap" style="padding-block:22px 0"><div class="scroll">${present.map(x => `<a class="chip" href="${link(2, `cerca-de-ti/${slug(x)}/`)}"${x === c ? ' aria-pressed="true"' : ""}>${esc(x)}</a>`).join("")}</div></div>
+${uniq(list.map(x => x.city)).map(ct => [ct, list.filter(x => x.city === ct).length]).filter(([, n]) => n >= 5).sort((a, b) => b[1] - a[1]).length ? `<div class="wrap" style="padding-block:14px 0"><div class="scroll" aria-label="Por ciudad">${uniq(list.map(x => x.city)).map(ct => [ct, list.filter(x => x.city === ct).length]).filter(([, n]) => n >= 5).sort((a, b) => b[1] - a[1]).map(([ct, n]) => `<a class="chip" href="${link(2, `cerca-de-ti/${slug(c)}/${slug(ct)}/`)}">${esc(ct)} · ${n}</a>`).join("")}</div></div>` : ""}
 <div style="height:16px"></div>
 ${listPage({ id, placeholder: `Busca en ${c}: ciudad, especialidad, servicio…`, chips: `<div class="scroll" role="group" aria-label="Especialidad">${SPECS.filter(sp => list.some(x => (x.specialties || []).includes(sp))).map(sp => `<button class="chip" type="button" data-chip-for="${id}" data-chip-key="spec" data-chip-mode="has" data-val="${sp}" aria-pressed="false">${sp}</button>`).join("")}</div>`, selects: select(id, "city", "Ciudad", uniq(list.map(x => x.city)).sort()) + sortSelPro(id), items: list.map(proCard).join(""), emptyText: "Ningún centro coincide. Quita algún filtro." })}
 ${note(2)}`;
-    write(p + "index.html", layout({ depth: 2, pathname: p, title: `Psicólogos, neuropsicólogos y coaches en ${en(c)}`, description: `${list.length} centros de psicología, neuropsicología y coaching en ${en(c)}, con valoraciones, resumen y contacto.`, body, active: "cerca-de-ti/", jsonld: [breadcrumbLd([["cerca-de-ti/", "Cerca de ti"], [p, c]]), ...list.slice(0, 40).map(x => ({ "@context": "https://schema.org", "@type": "MedicalBusiness", name: x.name, url: x.url, address: { "@type": "PostalAddress", addressLocality: x.city, addressRegion: c, addressCountry: "ES" }, ...(x.rating && x.ratingSource === "Google" ? {} : {}) }))] }));
+    const bigCities = uniq(list.map(x => x.city)).map(ct => [ct, list.filter(x => x.city === ct).length]).filter(([, n]) => n >= 5).sort((a, b) => b[1] - a[1]);
+    write(p + "index.html", layout({ depth: 2, pathname: p, title: `Psicólogos y neuropsicólogos en ${en(c)}: los ${list.length} mejor valorados`, description: `Los ${list.length} centros de psicología, neuropsicología y coaching de ${en(c)} con mejores valoraciones en Google, con web, teléfono y dirección${bigCities.length ? `. En ${bigCities.slice(0, 3).map(x => x[0]).join(", ")} y más` : ""}.`, body, active: "cerca-de-ti/", jsonld: [breadcrumbLd([["cerca-de-ti/", "Cerca de ti"], [p, c]]), ...list.slice(0, 40).map(x => ({ "@context": "https://schema.org", "@type": "MedicalBusiness", name: x.name, url: x.url, address: { "@type": "PostalAddress", addressLocality: x.city, addressRegion: c, addressCountry: "ES" }, ...(x.rating && x.ratingSource === "Google" ? {} : {}) }))] }));
     sx("g", `Psicólogos y neuropsicólogos en ${c}`, p, `${list.length} centros y profesionales en ${c}`, [c, ...uniq(list.map(x => x.city))], "Directorio");
+    for (const [ct] of bigCities) {
+      const cl = list.filter(x => x.city === ct);
+      const cp = `${p}${slug(ct)}/`;
+      const cbody = `<div class="page-head"><div class="wrap">${crumbs(3, [["cerca-de-ti/", "Cerca de ti"], [p, c], ["", ct]])}<h1>Psicólogos y neuropsicólogos en ${esc(ct)}</h1><p>Los ${cl.length} centros de psicología, neuropsicología y coaching de ${esc(ct)} con ficha en Google Maps y web propia, ordenados por valoración.</p></div></div>
+<div class="wrap" style="padding-block:22px 0"><div class="scroll">${bigCities.map(([x, n]) => `<a class="chip" href="${link(3, `cerca-de-ti/${slug(c)}/${slug(x)}/`)}"${x === ct ? ' aria-pressed="true"' : ""}>${esc(x)} · ${n}</a>`).join("")}<a class="chip" href="${link(3, p)}">Toda ${esc(c)}</a></div></div>
+<div style="height:16px"></div>
+${listPage({ id, placeholder: `Busca en ${ct}: especialidad, nombre, barrio…`, chips: `<div class="scroll" role="group" aria-label="Especialidad">${SPECS.filter(sp => cl.some(x => (x.specialties || []).includes(sp))).map(sp => `<button class="chip" type="button" data-chip-for="${id}" data-chip-key="spec" data-chip-mode="has" data-val="${sp}" aria-pressed="false">${sp}</button>`).join("")}</div>`, selects: sortSelPro(id), items: cl.map(proCard).join(""), emptyText: "Ningún centro coincide. Quita algún filtro." })}
+${note(3)}`;
+      write(cp + "index.html", layout({ depth: 3, pathname: cp, title: `Psicólogos en ${ct}: los ${cl.length} mejor valorados`, description: `Psicólogos, neuropsicólogos y coaches en ${ct} ordenados por sus valoraciones en Google. ${cl.length} centros con web, teléfono y dirección para pedir cita.`, body: cbody, active: "cerca-de-ti/", jsonld: [breadcrumbLd([["cerca-de-ti/", "Cerca de ti"], [p, c], [cp, ct]])] }));
+      sx("g", `Psicólogos en ${ct}`, cp, `${cl.length} centros de psicología y neuropsicología en ${ct}`, [ct, c, "psicólogo", "neuropsicólogo"], "Directorio");
+      extraUrls.push(cp);
+    }
   }
   pros.forEach(x => sx("d", `${x.name} · ${x.city}`, `cerca-de-ti/${slug(x.ccaa)}/#${x.id}`, `${(x.specialties || []).join(", ")} · ${x.city}. ${x.summary || x.address || ""}`, [...(x.specialties || []), x.city, x.ccaa, ...(x.services || [])], x.ccaa));
 }
@@ -674,8 +702,9 @@ for (const lp of legalPages(cfg)) prosePage(`legal/${lp.slug}/`, lp.title, lp.in
 write("404.html", layout({ depth: 0, pathname: "404.html", title: "Página no encontrada", description: "La página que buscas no existe.", body: `<div class="wrap" style="padding-block:80px;text-align:center"><h1>No encontramos esta página</h1><p style="color:var(--mute)">Puede que se haya movido. Prueba con el buscador o vuelve al inicio.</p><p><button class="btn btn-primary" type="button" data-open-search>${icon("search", 18)} Buscar</button> <a class="btn btn-ghost" href="/">Ir al inicio</a></p></div>` }).replace(/data-root="\.\/"/, 'data-root="/"').replace(/(href|src)="(assets|feed\.xml|actualidad|evaluacion|profesionales|productos|temas|empieza-aqui|buscar|sobre-nosotros|metodologia|para-empresas|contacto|newsletter|legal)/g, '$1="/$2'));
 [["Actualidad", "actualidad/"], ["Productos", "productos/"], ["Recursos y apoyo", "profesionales/"], ["Evaluación", "evaluacion/"], ["Temas de la A a la Z", "temas/"], ["Quiénes somos", "sobre-nosotros/"], ["Contacto", "contacto/"], ["Newsletter semanal", "newsletter/"], ["Para empresas y profesionales", "para-empresas/"]].forEach(([t, u]) => sx("g", t, u, "Sección del portal", [t], "Página"));
 write("assets/search.json", JSON.stringify(searchIndex));
-const urls = ["", "actualidad/", "productos/", "profesionales/", "evaluacion/", "temas/", "buscar/", "empieza-aqui/", "sobre-nosotros/", "metodologia/", "para-empresas/", "contacto/", "newsletter/", ...articleCats.map(c => `actualidad/${slug(c)}/`), ...productCats.map(c => `productos/${slug(c)}/`), ...serviceCats.map(c => `profesionales/${slug(c)}/`), ...articles.map(a => `actualidad/${a.slug}/`), ...topics.map(t => `temas/${t.slug}/`), ...legalPages(cfg).map(l => `legal/${l.slug}/`), "cerca-de-ti/", ...CCAA.filter(c => pros.some(x => x.ccaa === c)).map(c => `cerca-de-ti/${slug(c)}/`)];
+const urls = [...extraUrls, "", "actualidad/", "productos/", "profesionales/", "evaluacion/", "temas/", "buscar/", "empieza-aqui/", "sobre-nosotros/", "metodologia/", "para-empresas/", "contacto/", "newsletter/", ...articleCats.map(c => `actualidad/${slug(c)}/`), ...productCats.map(c => `productos/${slug(c)}/`), ...serviceCats.map(c => `profesionales/${slug(c)}/`), ...articles.map(a => `actualidad/${a.slug}/`), ...topics.map(t => `temas/${t.slug}/`), ...legalPages(cfg).map(l => `legal/${l.slug}/`), "cerca-de-ti/", ...CCAA.filter(c => pros.some(x => x.ccaa === c)).map(c => `cerca-de-ti/${slug(c)}/`)];
 write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `<url><loc>${cfg.baseUrl}/${u}</loc><lastmod>${cfg.reviewed}</lastmod></url>`).join("\n")}\n</urlset>\n`);
+write("site.webmanifest", JSON.stringify({ name: cfg.siteName, short_name: "Salud Cognitiva", description: cfg.tagline, lang: "es", start_url: "/", display: "standalone", background_color: "#ffffff", theme_color: "#0d6b63", icons: [{ src: "/assets/icons/icon-192.png", sizes: "192x192", type: "image/png" }, { src: "/assets/icons/icon-512.png", sizes: "512x512", type: "image/png" }, { src: "/assets/icons/icon-maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" }] }, null, 1));
 write("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${cfg.baseUrl}/sitemap.xml\n`);
 write("CNAME", cfg.domain + "\n");
 write("feed.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>${esc(cfg.siteName)} · Actualidad</title><link>${cfg.baseUrl}/actualidad/</link><description>${esc(cfg.tagline)}</description><language>es</language>\n${articles.slice(0, 60).map(a => `<item><title>${esc(a.title)}</title><link>${cfg.baseUrl}/actualidad/${a.slug}/</link><guid>${cfg.baseUrl}/actualidad/${a.slug}/</guid><category>${esc(a.category)}</category><description>${esc(a.summary)}</description></item>`).join("\n")}\n</channel></rss>\n`);
