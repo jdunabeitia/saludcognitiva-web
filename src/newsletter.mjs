@@ -92,3 +92,24 @@ ${partner ? `<tr><td style="padding:0 28px 18px"><table role="presentation" widt
 <tr><td style="padding:18px 28px 26px;border-top:1px solid #e1eae8;font:12px/1.6 Arial,sans-serif;color:#5b6b75">Recibes este correo porque te suscribiste y confirmaste tu alta en ${esc(cfg.domain)}. <a href="{{ unsubscribe }}" style="color:#5b6b75">Darme de baja</a> (un clic, sin preguntas).<br>${companyLine}. Privacidad: <a href="${base}/legal/privacidad/" style="color:#5b6b75">política de privacidad</a> · ${esc(c.dpoEmail)}</td></tr>
 </table></td></tr></table></body></html>`;
 }
+
+
+// Correo de confirmación del alta (doble opt-in). Lo envía Brevo al instante desde el formulario.
+// {{ doubleoptin }} es el enlace de confirmación que pone Brevo.
+export const confirmSubject = "Confirma tu alta en la newsletter de Salud Cognitiva";
+export function confirmHtml(cfg) {
+  const base = cfg.baseUrl.replace(/\/$/, "");
+  const c = cfg.company;
+  const companyLine = [c.name, c.nif && `CIF ${c.nif}`, c.address].filter(Boolean).map(esc).join(" · ");
+  return `<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(confirmSubject)}</title></head>
+<body style="margin:0;padding:0;background:#eef3f2">
+<div style="display:none;max-height:0;overflow:hidden">Un clic y empezarás a recibir la newsletter semanal sobre memoria y salud del cerebro.</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#eef3f2"><tr><td align="center" style="padding:24px 10px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:620px;background:#ffffff;border-radius:18px">
+<tr><td style="padding:26px 28px 6px;background:#0d6b63;border-radius:18px 18px 0 0"><div style="font:700 22px Arial,sans-serif;color:#ffffff">Salud Cognitiva</div><div style="font:14px Arial,sans-serif;color:#cfe7e3;padding-bottom:18px">El portal de referencia en salud cognitiva en español</div></td></tr>
+<tr><td style="padding:28px 28px 8px;font:16px/1.6 Arial,sans-serif;color:#13232b">Hola:<br><br>Acabas de pedir que te enviemos la <b>newsletter semanal de Salud Cognitiva</b> (${esc(cfg.domain)}): cada semana, en cinco minutos, lo más útil sobre memoria, atención y salud del cerebro, con enlace siempre a la fuente oficial.<br><br><b>Para empezar a recibirla, confirma tu correo:</b></td></tr>
+<tr><td align="center" style="padding:18px 28px 22px"><a href="{{ doubleoptin }}" style="display:inline-block;background:#ff6a3d;color:#ffffff;font:700 17px Arial,sans-serif;text-decoration:none;padding:15px 30px;border-radius:999px">Sí, quiero recibirla</a></td></tr>
+<tr><td style="padding:0 28px 24px;font:14px/1.6 Arial,sans-serif;color:#5b6b75">Al confirmar te llegará un correo de bienvenida y, después, la newsletter cada 7 días. Puedes darte de baja con un clic desde cualquier correo.<br><br>Si no te has apuntado tú, ignora este mensaje: sin tu confirmación no te escribiremos nunca y tus datos se eliminarán.</td></tr>
+<tr><td style="padding:18px 28px 26px;border-top:1px solid #e1eae8;font:12px/1.6 Arial,sans-serif;color:#5b6b75">${companyLine}. Responsable del tratamiento de tus datos. Más información en nuestra <a href="${base}/legal/privacidad/" style="color:#5b6b75">política de privacidad</a> · ${esc(c.dpoEmail)}</td></tr>
+</table></td></tr></table></body></html>`;
+}
