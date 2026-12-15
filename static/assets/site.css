@@ -372,3 +372,12 @@ dialog.nl-pop{max-width:560px;position:fixed}
   .nl-pop-in{padding:26px 20px 18px}
 }
 @media(prefers-reduced-motion:no-preference){dialog.nl-pop[open]{animation:nl-in .35s ease-out}@keyframes nl-in{from{opacity:0;transform:translateY(24px)}}}
+
+/* Carrusel de búsquedas frecuentes bajo el buscador de portada: se desliza solo, se para al pasar el ratón o al tocarlo */
+.kw-rail{overflow:hidden;margin-top:14px;max-width:100%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.kw-track{display:flex;width:max-content;animation:kw-slide 70s linear infinite}
+.kw-set{display:flex;gap:8px;padding-right:8px}
+.kw-set .chip{white-space:nowrap}
+.kw-rail:hover .kw-track,.kw-rail:focus-within .kw-track{animation-play-state:paused}
+@keyframes kw-slide{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.kw-rail{overflow-x:auto;-webkit-mask-image:none;mask-image:none}.kw-track{animation:none}.kw-set[aria-hidden]{display:none}}

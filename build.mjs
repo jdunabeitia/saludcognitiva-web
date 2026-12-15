@@ -348,7 +348,7 @@ const sx = (y, title, url, text, kw, cat) => searchIndex.push({ y, title, url, t
 /* ---------- PORTADA ---------- */
 {
   const featured = articleCats.map(c => articles.find(a => a.category === c)).filter(Boolean).slice(0, 6);
-  const quick = ["memoria", "alzhéimer", "sueño", "TDAH", "estrés", "test de memoria", "ictus", "dieta mediterránea"];
+  const quick = ["pérdida de memoria", "olvidos", "alzhéimer", "demencia", "deterioro cognitivo", "test de memoria", "evaluación cognitiva", "neuropsicólogo", "psicólogo", "TDAH", "TDAH en adultos", "dislexia", "ansiedad", "estrés", "depresión", "insomnio", "sueño", "niebla mental", "concentración", "atención", "ictus", "párkinson", "esclerosis múltiple", "daño cerebral", "dieta mediterránea", "suplementos para la memoria", "ejercicio y cerebro", "envejecimiento activo", "cuidadores", "autismo", "estimulación cognitiva", "entrenamiento cerebral", "menopausia", "pantallas y niños", "COVID", "migraña", "meditación", "lectura y cerebro", "bilingüismo", "salud mental"];
   const pillars = [
     ["actualidad/", "book", articles.length, "Aprende", "Resúmenes claros de lo que dicen la OMS, el NIH, sociedades científicas y fundaciones, con enlace a la fuente."],
     ["cerca-de-ti/", "compass", pros.length, "Encuentra profesional", "Psicólogos, neuropsicólogos y coaches de toda España, ordenados por sus valoraciones en Google."],
@@ -362,7 +362,7 @@ const sx = (y, title, url, text, kw, cat) => searchIndex.push({ y, title, url, t
     <h1>Cuida tu cerebro con información en la que confiar</h1>
     <p class="lead">El portal de referencia en salud cognitiva en español: aprende, evalúate y encuentra a quién acudir, todo en un mismo sitio y siempre con la fuente oficial a un clic.</p>
     <form class="big-search" role="search" data-search-form><input type="search" placeholder="¿Qué te preocupa? Olvidos, sueño, concentración…" aria-label="Buscar en el portal"><button class="btn btn-primary" type="submit">${icon("search", 18)} Buscar</button></form>
-    <div class="chips">${quick.map(q => `<a class="chip" href="${link(0, "buscar/")}?q=${encodeURIComponent(q)}">${esc(q)}</a>`).join("")}</div>
+    <div class="kw-rail" aria-label="Búsquedas frecuentes"><div class="kw-track">${[0, 1].map(k => `<div class="kw-set"${k ? ' aria-hidden="true"' : ""}>${quick.map(q => `<a class="chip" href="${link(0, "buscar/")}?q=${encodeURIComponent(q)}"${k ? ' tabindex="-1"' : ""}>${esc(q)}</a>`).join("")}</div>`).join("")}</div></div>
     <div class="stats"><span><b>${miles(articles.length)}</b>resúmenes</span><span><b>${miles(pros.length)}</b>profesionales cerca de ti</span><span><b>${miles(evaluation.length)}</b>recursos de evaluación</span><span><b>${miles(services.length)}</b>recursos y apoyo</span><span><b>${miles(products.length)}</b>productos</span></div>
   </div>
   ${heroArt()}
@@ -389,10 +389,6 @@ const sx = (y, title, url, text, kw, cat) => searchIndex.push({ y, title, url, t
 <section class="band"><div class="wrap">
   <div class="sec-head"><div><h2>Productos para entrenar y cuidar tu mente</h2><p>Seleccionados por su utilidad y su transparencia. Te llevamos directamente a la web de cada marca.</p></div><a class="btn btn-ghost" href="${link(0, "productos/")}">Ver los ${products.length} productos</a></div>
   <div class="grid">${(products.filter(p => p.highlight).length >= 6 ? productCats.map(c => products.find(p => p.highlight && p.category === c)).filter(Boolean) : productCats.map(c => products.find(p => p.category === c))).filter(Boolean).slice(0, 6).map(productCard).join("")}</div>
-</div></section>
-<section class="band soft"><div class="wrap">
-  <div class="sec-head"><div><h2>Fuentes que resumimos</h2><p>Organismos públicos, sociedades científicas, hospitales y fundaciones. Nunca reproducimos su texto: lo resumimos y te llevamos a él.</p></div></div>
-  <div class="sources">${uniq(articles.map(a => a.source.name)).slice(0, 60).map(s => `<span>${esc(s)}</span>`).join("")}</div>
 </div></section>
 ${ctaNews(0)}`;
   write("index.html", layout({ depth: 0, pathname: "", title: "Salud Cognitiva: memoria, atención y psicólogos cerca de ti", description: `Tu cerebro, explicado con claridad: guías de fuentes oficiales, ${miles(Math.floor(pros.length / 100) * 100)} psicólogos y neuropsicólogos con valoraciones cerca de ti y tests de memoria. Gratis.`, body, jsonld: [orgLd, { "@context": "https://schema.org", "@type": "WebSite", name: cfg.siteName, url: cfg.baseUrl, potentialAction: { "@type": "SearchAction", target: cfg.baseUrl + "/buscar/?q={q}", "query-input": "required name=q" } }] }));
