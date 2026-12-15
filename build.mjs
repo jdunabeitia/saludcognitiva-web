@@ -268,7 +268,7 @@ const newsForm = (depth, dark = false) => `<form class="news-form${dark ? " on-d
   </div>
   <label class="nf-check"><input type="checkbox" name="OPT_IN" value="1" required><span>Quiero recibir un correo de bienvenida y la newsletter semanal de ${esc(cfg.siteName)}, que puede incluir contenido de nuestro socio destacado, siempre señalado como patrocinado. Tengo 14 años o más y he leído la <a href="${link(depth, "legal/privacidad/")}">política de privacidad</a>.</span></label>
   <input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" class="nf-hp" aria-hidden="true">
-  <input type="hidden" name="locale" value="es"><input type="hidden" name="html_type" value="simple">
+  <input type="hidden" name="locale" value="es">
   <button class="btn btn-primary" type="submit">Quiero recibirla</button>
   <p class="news-msg" aria-live="polite"></p>
   <details class="nf-info"><summary>Información básica sobre protección de datos</summary><dl>

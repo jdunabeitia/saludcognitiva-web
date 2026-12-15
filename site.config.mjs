@@ -19,7 +19,7 @@ export default {
   newsletter: {
     // Dirección del formulario de Brevo (Contactos → Formularios → Compartir → «Código HTML», el atributo action
     // del <form>, del estilo https://xxxx.sibforms.com/serve/MUIF…). Mientras esté vacía, el alta se hace por correo.
-    formAction: "",
+    formAction: "https://dbe0ebc6.sibforms.com/serve/MUIFAK72mtRhgaM8JbOIlL2FlBBS3-oQy2Bcq4lET0prijzowmQiZ2HIbR3xVa1csNxczVMBtFyWhzJ4p8BMVoWG0PjFyP9LTIZyR0OFhS-D3p6QqyE2uzyjHIs75hnr_OWRTSucgmOjC1kISFoO-3oi-TZ8r9133e-EjsRyCwna76r0VnZX-jQTxj0qP-cw_FJFkBVh8k46pQo_BQ==",
     provider: "Brevo (Sendinblue SAS, París, Francia), con servidores en la Unión Europea",
     days: "cada 7 días desde tu alta",
     consentVersion: "2026-12-15b",
