@@ -18,20 +18,25 @@ const str = (x, k, min = 2) => typeof x[k] === "string" && x[k].trim().length >=
 const rules = {
   products: x => [str(x, "id"), str(x, "name"), str(x, "brand"), PRODUCT_CATS.includes(x.category), str(x, "type"), str(x, "description", 60), Array.isArray(x.features) && x.features.length >= 2, Array.isArray(x.tags), !/cognifit/i.test(`${x.name} ${x.brand} ${x.url}`), !(x.type === "Suplemento" && !str(x, "evidence", 20))],
   services: x => [str(x, "id"), str(x, "name"), SERVICE_CATS.includes(x.category), str(x, "description", 60), ["España", "Online", ...CCAA].includes(x.scope), Array.isArray(x.tags), !/cognifit/i.test(`${x.name} ${x.url}`)],
+  articles: x => [str(x, "slug"), str(x, "title"), ARTICLE_CATS.includes(x.category), x.source?.name === "Blog de CogniFit", /^https:\/\/blog\.cognifit\.com\/es\//.test(x.source?.url || ""), str(x, "summary", 120), Array.isArray(x.keyPoints) && x.keyPoints.length === 3, Array.isArray(x.keywords) && x.keywords.length >= 3, AUDIENCES.includes(x.audience)],
   pros: x => [str(x, "id"), str(x, "name"), ["Centro", "Consulta", "Profesional"].includes(x.kind), Array.isArray(x.specialties) && x.specialties.length && x.specialties.every(s => ["Psicología", "Neuropsicología", "Coaching"].includes(s)), CCAA.includes(x.ccaa), str(x, "city"), str(x, "summary", 60), Array.isArray(x.services), ["Presencial", "Online", "Presencial y online"].includes(x.modality), !(x.rating && !(x.rating <= 5 && x.reviews > 0 && str(x, "ratingSource")))],
 };
 
-const existing = { products: [], services: [], pros: [] };
+const existing = { products: [], services: [], pros: [], articles: [] };
 const files = {};
 for (const kind of Object.keys(existing))
   for (const f of fs.readdirSync("data").filter(f => f.startsWith(kind) && f.endsWith(".mjs"))) {
     const list = (await import(`../../data/${f}?v=${Date.now()}`)).default;
     if (f === `${kind}-auto-${date}.mjs`) files[kind] = list; else existing[kind].push(...list);
   }
-const ids = new Set(Object.values(existing).flat().map(x => x.id));
-const keyOf = (kind, x) => kind === "products" ? norm(x.name) + "/" + norm(x.brand) : kind === "pros" ? norm(x.name) + "/" + norm(x.city) : norm(x.name);
-const seen = { products: new Set(existing.products.map(x => keyOf("products", x))), services: new Set(existing.services.map(x => keyOf("services", x))), pros: new Set(existing.pros.map(x => keyOf("pros", x))) };
-const hosts = new Set(Object.values(existing).flat().filter(x => !/doctoralia|topdoctors|psicologiaymente|amazon\.|psychologytoday|masquemedicos|paginasamarillas/.test(x.url || "")).map(x => host(x.url)));
+const ARTICLE_CATS = [...new Set(existing.articles.map(a => a.category))];
+const AUDIENCES = [...new Set(existing.articles.map(a => a.audience))];
+const urlOf = x => x.url || x.source?.url || "";
+const nameOf = x => x.name || x.title || x.id || x.slug;
+const ids = new Set(Object.values(existing).flat().map(x => x.id || "slug:" + x.slug));
+const keyOf = (kind, x) => kind === "articles" ? urlOf(x) : kind === "products" ? norm(x.name) + "/" + norm(x.brand) : kind === "pros" ? norm(x.name) + "/" + norm(x.city) : norm(x.name);
+const seen = { products: new Set(existing.products.map(x => keyOf("products", x))), services: new Set(existing.services.map(x => keyOf("services", x))), pros: new Set(existing.pros.map(x => keyOf("pros", x))), articles: new Set(existing.articles.map(x => keyOf("articles", x))) };
+const hosts = new Set([...existing.products, ...existing.services, ...existing.pros].filter(x => !/doctoralia|topdoctors|psicologiaymente|amazon\.|psychologytoday|masquemedicos|paginasamarillas/.test(x.url || "")).map(x => host(x.url)));
 
 const report = [];
 const kept = {};
@@ -40,22 +45,22 @@ for (const [kind, list] of Object.entries(files)) {
   for (const x of list || []) {
     const why = [];
     if (!rules[kind](x).every(Boolean)) why.push("faltan campos o valores no permitidos");
-    if (!/^https:\/\//.test(x.url || "")) why.push("enlace no https");
+    if (!/^https:\/\//.test(urlOf(x))) why.push("enlace no https");
     if (BANNED.test(JSON.stringify(x))) why.push("promesas de salud o pseudociencia");
-    if (ids.has(x.id)) why.push("id repetido");
+    if (ids.has(x.id || "slug:" + x.slug)) why.push("id repetido");
     if (seen[kind].has(keyOf(kind, x))) why.push("ya estaba en el portal");
-    if (kind !== "products" && hosts.has(host(x.url))) why.push("su web ya está en el portal");
-    if (why.length) { report.push(`- Descartado (${kind}): ${x.name || x.id} — ${why.join(", ")}`); continue; }
-    ids.add(x.id); seen[kind].add(keyOf(kind, x)); if (kind !== "products") hosts.add(host(x.url));
+    if (["services", "pros"].includes(kind) && hosts.has(host(x.url))) why.push("su web ya está en el portal");
+    if (why.length) { report.push(`- Descartado (${kind}): ${nameOf(x)} — ${why.join(", ")}`); continue; }
+    ids.add(x.id || "slug:" + x.slug); seen[kind].add(keyOf(kind, x)); if (["services", "pros"].includes(kind)) hosts.add(host(x.url));
     kept[kind].push(x);
   }
 }
 if (!onlyFormat) {
-  const urls = [...new Set(Object.values(kept).flat().map(x => x.url))];
+  const urls = [...new Set(Object.values(kept).flat().map(urlOf))];
   const res = await checkMany(urls, 8);
   for (const kind of Object.keys(kept)) kept[kind] = kept[kind].filter(x => {
-    const r = res.get(x.url);
-    if (r.estado === "roto") { report.push(`- Descartado (${kind}): ${x.name} — enlace roto (${r.motivo})`); return false; }
+    const r = res.get(urlOf(x));
+    if (r.estado === "roto") { report.push(`- Descartado (${kind}): ${nameOf(x)} — enlace roto (${r.motivo})`); return false; }
     return true;
   });
 }
@@ -65,8 +70,8 @@ for (const [kind, list] of Object.entries(kept)) {
   fs.writeFileSync(f, `// Incorporación automática del ${date}, validada por scripts/incorporaciones/validar.mjs\nexport default ${JSON.stringify(list, null, 1)};\n`);
 }
 const total = Object.values(kept).flat().length;
-const summary = [`## ${date}`, `Incorporados: ${kept.products?.length || 0} productos, ${kept.services?.length || 0} servicios, ${kept.pros?.length || 0} profesionales.`,
-  ...Object.entries(kept).flatMap(([k, l]) => l.map(x => `- ${k === "products" ? "Producto" : k === "services" ? "Servicio" : "Profesional"}: ${x.name}${x.city ? ` (${x.city})` : ""} — ${x.url}`)), ...report, ""];
+const summary = [`## ${date}`, `Incorporados: ${kept.articles?.length || 0} resúmenes del blog de CogniFit, ${kept.products?.length || 0} productos, ${kept.services?.length || 0} servicios, ${kept.pros?.length || 0} profesionales.`,
+  ...Object.entries(kept).flatMap(([k, l]) => l.map(x => `- ${{ products: "Producto", services: "Servicio", pros: "Profesional", articles: "Resumen" }[k]}: ${nameOf(x)}${x.city ? ` (${x.city})` : ""} — ${urlOf(x)}`)), ...report, ""];
 console.log(summary.join("\n"));
 if (!onlyFormat) {
   const log = "docs/incorporaciones.md";

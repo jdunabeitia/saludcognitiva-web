@@ -12,8 +12,8 @@ const EXPLICIT = process.argv.includes("--explicit");
 const OUT = path.resolve(process.argv.includes("--out") ? process.argv[process.argv.indexOf("--out") + 1] : "dist");
 const load = async f => fs.existsSync(`./data/${f}`) ? (await import(`./data/${f}`)).default : [];
 
-const articles = [...await load("articles-a.mjs"), ...await load("articles-b.mjs")];
 const loadAll = async prefix => { const out = []; for (const f of fs.readdirSync("data").filter(f => f.startsWith(prefix) && f.endsWith(".mjs")).sort()) out.push(...await load(f)); return out; };
+const articles = await loadAll("articles");
 const dedupe = (list, key) => { const seen = new Set(); return list.filter(x => { const k = key(x); if (seen.has(k)) return false; seen.add(k); return true; }); };
 const normName = x => (x.name || "").toString().normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "");
 const PRODUCT_TARGET = 1001;
