@@ -26,10 +26,13 @@ const services = dedupe(dedupe([...partnerServices, ...await loadAll("services")
 const MAX_TOPICS = process.argv.includes("--max-topics") ? +process.argv[process.argv.indexOf("--max-topics") + 1] : Infinity;
 const evaluation = dedupe([...partnerEvaluation, ...await loadAll("evaluation")], x => x.id).filter(linkOk);
 // Directorio de profesionales por comunidad autónoma, ordenado por valoración (Google si se ha descargado)
+// Solo valoraciones de menos de 35 días: las condiciones de Google Places no permiten guardarlas más (se renuevan cada 28)
 const googleRatings = fs.existsSync("data/ratings-google.json") ? JSON.parse(fs.readFileSync("data/ratings-google.json", "utf8")) : {};
+const googleOf = id => { const g = googleRatings[id]; return g && g.rating && Date.now() - Date.parse(g.checked) < 35 * 864e5 ? g : null; };
+for (const s of services) { const g = googleOf(s.id); if (g) Object.assign(s, { rating: g.rating, reviews: g.reviews, ratingSource: "Google", mapsUrl: g.mapsUrl }); }
 const pros = dedupe((await loadAll("pros")).filter(linkOk), x => normName(x) + "/" + (x.city || "")).map(x => {
-  const g = googleRatings[x.id];
-  if (g && g.rating) Object.assign(x, { rating: g.rating, reviews: g.reviews, ratingSource: "Google", mapsUrl: g.mapsUrl });
+  const g = googleOf(x.id);
+  if (g) Object.assign(x, { rating: g.rating, reviews: g.reviews, ratingSource: "Google", mapsUrl: g.mapsUrl });
   // Media bayesiana: una nota con muchas opiniones pesa más que un 5 con una sola
   x.score = x.rating ? (x.rating * (x.reviews || 1) + 4.2 * 10) / ((x.reviews || 1) + 10) : 0;
   return x;
@@ -37,6 +40,7 @@ const pros = dedupe((await loadAll("pros")).filter(linkOk), x => normName(x) + "
 const CCAA = ["Andalucía", "Aragón", "Asturias", "Illes Balears", "Canarias", "Cantabria", "Castilla-La Mancha", "Castilla y León", "Cataluña", "Comunitat Valenciana", "Extremadura", "Galicia", "La Rioja", "Comunidad de Madrid", "Región de Murcia", "Navarra", "País Vasco", "Ceuta", "Melilla"];
 
 /* ---------- utilidades ---------- */
+const stars = r => { const full = Math.round(r * 2) / 2; return `<span class="stars" aria-hidden="true">${[1, 2, 3, 4, 5].map(i => `<i class="${full >= i ? "f" : full >= i - .5 ? "h" : ""}"></i>`).join("")}</span>`; };
 const esc = s => (s ?? "").toString().replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const fold = s => (s || "").toString().normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 const slug = s => fold(s).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -233,7 +237,7 @@ function serviceCard(s) {
   const color = colorFor(serviceCats, s.category);
   const data = { name: s.name, sub: `${s.kind} · ${s.scope}`, description: s.description, list: s.phone ? [`Teléfono: ${s.phone}`] : [], facts: [s.kind, s.scope, ...(s.tags || []).slice(0, 3)], url: s.url, color, initials: initials(s.name), cta: "Ir a su web" };
   return `<article class="item${s.partner ? " partner" : ""}" id="${esc(s.id)}" data-item data-hl="${s.partner ? 2 : 0}" data-cat="${esc(s.category)}" data-kind="${esc(s.kind)}" data-scope="${esc(s.scope)}" data-name="${esc(fold(s.name))}" data-kw="${esc((s.tags || []).join(" "))}">
-  ${s.partner ? '<span class="badge partner-b">Socio destacado</span>' : ""}<div class="row">${coverOf(s.name, color)}<div><h3>${esc(s.name)}</h3><div class="brand">${esc(s.kind)} · ${esc(s.scope)}</div></div></div>
+  ${s.partner ? '<span class="badge partner-b">Socio destacado</span>' : ""}<div class="row">${coverOf(s.name, color)}<div><h3>${esc(s.name)}</h3><div class="brand">${esc(s.kind)} · ${esc(s.scope)}</div>${s.rating ? `<div class="rating">${stars(s.rating)}<b>${String(s.rating).replace(".", ",")}</b><span>${s.reviews} opiniones en ${s.mapsUrl ? `<a href="${esc(s.mapsUrl)}" rel="nofollow noopener" target="_blank">Google</a>` : "Google"}</span></div>` : ""}</div></div>
   <p>${esc(s.description)}</p>
   ${s.phone ? `<p><b>${icon("phone", 16)} <a href="tel:${esc(s.phone.replace(/\s/g, ""))}">${esc(s.phone)}</a></b></p>` : ""}
   <div class="facts"><span class="tag alt">${esc(s.category)}</span></div>
@@ -490,7 +494,6 @@ ${listPage({ id: "evals", placeholder: "Busca: memoria, TDAH, test en línea, un
 /* ---------- CERCA DE TI: directorio por comunidad ---------- */
 {
   const SPECS = ["Psicología", "Neuropsicología", "Coaching"];
-  const stars = r => { const full = Math.round(r * 2) / 2; return `<span class="stars" aria-hidden="true">${[1, 2, 3, 4, 5].map(i => `<i class="${full >= i ? "f" : full >= i - .5 ? "h" : ""}"></i>`).join("")}</span>`; };
   const DIRS = { "doctoralia.es": "Doctoralia", "topdoctors.es": "Topdoctors", "psicologiaymente.com": "Psicología y Mente", "masquemedicos.com": "Masquemedicos", "trustlocal.es": "TrustLocal", "paxinasgalegas.es": "Páxinas Galegas", "cronoshare.com": "Cronoshare", "psicologos.com": "Psicologos.com", "terapeutica.es": "Terapeutica", "paginasamarillas.es": "Páginas Amarillas", "malt.es": "Malt", "mallorca.com": "Mallorca.com", "infoisinfo.es": "Infoisinfo", "habitissimo.es": "Habitissimo", "psiquiatria.com": "Psiquiatria.com", "psychologytoday.com": "Psychology Today" };
   const urlCount = {}; pros.forEach(x => urlCount[x.url] = (urlCount[x.url] || 0) + 1);
   const ctaFor = x => { const h = host(x.url); const d = Object.keys(DIRS).find(k => h.endsWith(k)); if (urlCount[x.url] > 1) return d ? `Ver en ${DIRS[d]}` : "Ver el listado"; return d ? `Ver ficha en ${DIRS[d]}` : "Visitar su web"; };
@@ -498,7 +501,7 @@ ${listPage({ id: "evals", placeholder: "Busca: memoria, TDAH, test en línea, un
     const specs = x.specialties || [];
     return `<article class="item pro" id="${esc(x.id)}" data-item data-cat="${esc(specs[0] || "")}" data-spec="${esc(specs.join(" "))}" data-city="${esc(x.city || "")}" data-mod="${esc(x.modality || "")}" data-name="${esc(fold(x.name))}" data-hl="${x.score.toFixed(3)}" data-kw="${esc(specs.join(" ") + " " + (x.services || []).join(" ") + " " + x.city)}">
   <div class="row">${coverOf(x.name, colorFor(SPECS, specs[0]))}<div><h3>${esc(x.name)}</h3><div class="brand">${esc(x.kind || "")} · ${esc(x.city || "")}</div></div></div>
-  ${x.rating ? `<div class="rating">${stars(x.rating)}<b>${String(x.rating).replace(".", ",")}</b><span>${x.reviews ? `${x.reviews} opiniones` : "opiniones"} en ${esc(x.ratingSource || "")}</span></div>` : x.reviews && x.ratingSource ? `<div class="rating none">${x.reviews} opiniones en ${esc(x.ratingSource)}</div>` : `<div class="rating none">Sin valoraciones públicas recogidas</div>`}
+  ${x.rating ? `<div class="rating">${stars(x.rating)}<b>${String(x.rating).replace(".", ",")}</b><span>${x.reviews ? `${x.reviews} opiniones` : "opiniones"} en ${x.mapsUrl ? `<a href="${esc(x.mapsUrl)}" rel="nofollow noopener" target="_blank">${esc(x.ratingSource)}</a>` : esc(x.ratingSource || "")}</span></div>` : x.reviews && x.ratingSource ? `<div class="rating none">${x.reviews} opiniones en ${esc(x.ratingSource)}</div>` : `<div class="rating none">Sin valoraciones públicas recogidas</div>`}
   <p>${esc(x.summary)}</p>
   ${(x.services || []).length ? `<ul>${x.services.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
   <div class="facts">${specs.map(t => `<span class="tag alt">${esc(t)}</span>`).join("")}<span class="tag">${esc(x.modality || "Presencial")}</span></div>

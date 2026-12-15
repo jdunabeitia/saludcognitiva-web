@@ -17,7 +17,7 @@ const BANNED = /\b(cura|curar|milagro|garantiza|garantizado|elimina el deterioro
 const str = (x, k, min = 2) => typeof x[k] === "string" && x[k].trim().length >= min;
 const rules = {
   products: x => [str(x, "id"), str(x, "name"), str(x, "brand"), PRODUCT_CATS.includes(x.category), str(x, "type"), str(x, "description", 60), Array.isArray(x.features) && x.features.length >= 2, Array.isArray(x.tags), !/cognifit/i.test(`${x.name} ${x.brand} ${x.url}`), !(x.type === "Suplemento" && !str(x, "evidence", 20))],
-  services: x => [str(x, "id"), str(x, "name"), SERVICE_CATS.includes(x.category), str(x, "description", 60), str(x, "scope"), Array.isArray(x.tags), !/cognifit/i.test(`${x.name} ${x.url}`)],
+  services: x => [str(x, "id"), str(x, "name"), SERVICE_CATS.includes(x.category), str(x, "description", 60), ["España", "Online", ...CCAA].includes(x.scope), Array.isArray(x.tags), !/cognifit/i.test(`${x.name} ${x.url}`)],
   pros: x => [str(x, "id"), str(x, "name"), ["Centro", "Consulta", "Profesional"].includes(x.kind), Array.isArray(x.specialties) && x.specialties.length && x.specialties.every(s => ["Psicología", "Neuropsicología", "Coaching"].includes(s)), CCAA.includes(x.ccaa), str(x, "city"), str(x, "summary", 60), Array.isArray(x.services), ["Presencial", "Online", "Presencial y online"].includes(x.modality), !(x.rating && !(x.rating <= 5 && x.reviews > 0 && str(x, "ratingSource")))],
 };
 
