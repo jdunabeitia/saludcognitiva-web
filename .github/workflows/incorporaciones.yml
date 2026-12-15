@@ -1,0 +1,57 @@
+name: Incorporar novedades
+# Los días 1 y 15 de cada mes, Claude busca productos, servicios y profesionales nuevos y los añade al portal.
+# Un validador comprueba cada ficha (formato, duplicados, enlace que funciona) antes de publicar.
+# Necesita el secreto ANTHROPIC_API_KEY. Instrucciones para Claude: scripts/incorporaciones/INSTRUCCIONES.md
+on:
+  schedule:
+    - cron: "30 3 1,15 * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+  id-token: write
+concurrency:
+  group: datos
+  cancel-in-progress: false
+jobs:
+  incorporar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Comprobar la clave de Anthropic
+        env:
+          KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: if [ -z "$KEY" ]; then echo "::error::Falta el secreto ANTHROPIC_API_KEY (Settings → Secrets and variables → Actions)"; exit 1; fi
+      - name: Fecha
+        id: fecha
+        run: echo "hoy=$(date -u +%F)" >> "$GITHUB_OUTPUT"
+      - name: Claude busca e incorpora
+        uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          github_token: ${{ github.token }}
+          prompt: |
+            Hoy es ${{ steps.fecha.outputs.hoy }}. Lee scripts/incorporaciones/INSTRUCCIONES.md y síguelo al pie de la letra.
+            Los ficheros nuevos llevan la fecha ${{ steps.fecha.outputs.hoy }} en el nombre.
+          claude_args: >-
+            --model claude-opus-5-5
+            --max-turns 200
+            --allowedTools "Read,Write,Edit,Glob,Grep,WebSearch,WebFetch,Bash(node:*),Bash(ls:*)"
+      - name: Validar lo incorporado
+        run: node scripts/incorporaciones/validar.mjs ${{ steps.fecha.outputs.hoy }}
+      - run: node build.mjs
+      - name: Guardar y publicar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -A data docs/incorporaciones.md
+          if git diff --cached --quiet; then echo "Nada nuevo que publicar."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Incorporación quincenal ${{ steps.fecha.outputs.hoy }}"
+          git push
+          gh workflow run deploy.yml --ref main

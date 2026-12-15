@@ -1,0 +1,34 @@
+name: Revisar enlaces
+# Cada lunes: comprueba todos los enlaces, retira de la web las fichas con enlace roto y vuelve a publicar.
+on:
+  schedule:
+    - cron: "30 4 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: datos
+  cancel-in-progress: false
+jobs:
+  revisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/revisar-enlaces.mjs
+      - run: node build.mjs
+      - name: Guardar y publicar si ha cambiado algo
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- data/enlaces-rotos.json; then echo "Sin cambios."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/enlaces-rotos.json
+          git commit -m "Revisión semanal de enlaces"
+          git push
+          gh workflow run deploy.yml --ref main

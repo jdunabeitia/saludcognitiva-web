@@ -20,7 +20,7 @@ Sin dependencias. Hace falta Node 20 o más reciente.
 ```bash
 node build.mjs            # escribe el sitio en dist/
 python3 -m http.server -d dist 8000   # y se abre en http://localhost:8000
-node scripts/check-links.mjs          # comprueba que todos los enlaces externos responden
+node scripts/revisar-enlaces.mjs          # comprueba que todos los enlaces externos responden
 ```
 
 ## Dónde se cambia cada cosa
@@ -43,7 +43,7 @@ Los temas, el buscador, el mapa del sitio y el RSS se generan solos a partir de 
 
 1. Añadir en `site.config.mjs` los **datos del Registro Mercantil de Bizkaia** de KOGNIZIO SL (tomo, folio, hoja). CIF y domicilio ya están.
 2. Buzón de contacto: `info@saludcognitiva.es`.
-3. Pasar `node scripts/check-links.mjs` y corregir los enlaces que fallen.
+3. Pasar `node scripts/revisar-enlaces.mjs` y corregir los enlaces que fallen.
 4. Que una persona del ámbito legal revise los textos de `src/legal.mjs`.
 
 ## Publicarlo con el dominio de IONOS
@@ -64,3 +64,12 @@ confirmación. Cada hora, GitHub Actions («Newsletter semanal») manda la bienv
 edición que le toca a quien cumple 7 días desde su último envío, sin pasar del límite diario. El circuito completo,
 la configuración y la lista de comprobación legal están en [`docs/newsletter.md`](docs/newsletter.md); el registro
 de actividades de tratamiento, en [`docs/registro-actividades-tratamiento.md`](docs/registro-actividades-tratamiento.md).
+
+## Tareas automáticas (GitHub Actions)
+
+| Tarea | Cuándo | Qué hace |
+|---|---|---|
+| Publicar en GitHub Pages | Cada cambio | Genera la web y la publica en saludcognitiva.es. |
+| Newsletter semanal | Cada hora | Apunta las altas nuevas y envía la edición que le toca a cada suscriptor (Brevo). |
+| Revisar enlaces | Cada lunes | Comprueba todos los enlaces; retira las fichas con enlace roto (`data/enlaces-rotos.json`) y las recupera si vuelven a funcionar. |
+| Incorporar novedades | Días 1 y 15 | Claude busca productos, servicios y profesionales nuevos (`scripts/incorporaciones/INSTRUCCIONES.md`); un validador los filtra y se publican. Registro en `docs/incorporaciones.md`. Necesita el secreto `ANTHROPIC_API_KEY`. |

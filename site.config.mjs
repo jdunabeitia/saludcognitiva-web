@@ -7,10 +7,9 @@ export default {
   email: "info@saludcognitiva.es",
   company: {
     name: "KOGNIZIO SL",
-    // Falta: datos de inscripción en el Registro Mercantil de Bizkaia (tomo, folio, hoja BI-…).
     nif: "B06789002",
     address: "C/ Doctor Areilza 57, 2.º D, 48010 Bilbao (Bizkaia)",
-    registry: "",
+    registry: "Registro Mercantil de Vizcaya, tomo 6004, folio 181, hoja BI-76924, inscripción 1.ª",
     dpoEmail: "info@saludcognitiva.es",
   },
   reviewed: "2026-12-15",

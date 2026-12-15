@@ -18,13 +18,16 @@ const normName = x => (x.name || "").toString().normalize("NFD").replace(/[\u030
 const PRODUCT_TARGET = 1001;
 // Fichas retiradas por decisión editorial (contenido sin respaldo científico, etc.)
 const EXCLUDED = new Set(["w2a-gaia"]);
-const products = dedupe(dedupe([...partnerProducts, ...await loadAll("products")], x => normName(x) + "/" + normName({ name: x.brand })), x => x.id).filter(x => !EXCLUDED.has(x.id) && (x.partner || !/^cognifit$/i.test(x.brand || "")));
-const services = dedupe(dedupe([...partnerServices, ...await loadAll("services")], normName), x => x.id);
+// Fichas cuyo enlace está roto (scripts/revisar-enlaces.mjs, cada semana): no se muestran mientras siga roto
+const BROKEN = new Set(Object.entries(fs.existsSync("data/enlaces-rotos.json") ? JSON.parse(fs.readFileSync("data/enlaces-rotos.json", "utf8")).enlaces || {} : {}).filter(([, v]) => v.estado === "roto").map(([u]) => u));
+const linkOk = x => x.partner || !BROKEN.has(x.url);
+const products = dedupe(dedupe([...partnerProducts, ...await loadAll("products")], x => normName(x) + "/" + normName({ name: x.brand })), x => x.id).filter(x => !EXCLUDED.has(x.id) && linkOk(x) && (x.partner || !/^cognifit$/i.test(x.brand || "")));
+const services = dedupe(dedupe([...partnerServices, ...await loadAll("services")], normName), x => x.id).filter(linkOk);
 const MAX_TOPICS = process.argv.includes("--max-topics") ? +process.argv[process.argv.indexOf("--max-topics") + 1] : Infinity;
-const evaluation = dedupe([...partnerEvaluation, ...await load("evaluation.mjs")], x => x.id);
+const evaluation = dedupe([...partnerEvaluation, ...await loadAll("evaluation")], x => x.id).filter(linkOk);
 // Directorio de profesionales por comunidad autónoma, ordenado por valoración (Google si se ha descargado)
 const googleRatings = fs.existsSync("data/ratings-google.json") ? JSON.parse(fs.readFileSync("data/ratings-google.json", "utf8")) : {};
-const pros = dedupe(await loadAll("pros"), x => normName(x) + "/" + (x.city || "")).map(x => {
+const pros = dedupe((await loadAll("pros")).filter(linkOk), x => normName(x) + "/" + (x.city || "")).map(x => {
   const g = googleRatings[x.id];
   if (g && g.rating) Object.assign(x, { rating: g.rating, reviews: g.reviews, ratingSource: "Google", mapsUrl: g.mapsUrl });
   // Media bayesiana: una nota con muchas opiniones pesa más que un 5 con una sola
