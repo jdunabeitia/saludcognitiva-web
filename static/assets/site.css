@@ -262,7 +262,7 @@ footer .logo small{color:#8fb0ab}
 /* Escaparate */
 .item{position:relative}
 .item.hl{border-color:color-mix(in srgb,var(--accent) 55%,var(--line))}
-.badge{position:absolute;top:14px;right:14px;background:var(--accent);color:#1b0a03;font:700 12px/1 Inter,sans-serif;padding:6px 10px;border-radius:999px}
+.badge{align-self:flex-start;background:var(--accent);color:#1b0a03;font:700 12px/1 Inter,sans-serif;padding:6px 10px;border-radius:999px;margin-bottom:-2px}
 .item .good{font-size:14px;color:var(--ink)}
 .hero.shop{background:var(--deep)}
 .hero.shop .lead{color:#cdeee8;max-width:62ch}
@@ -342,3 +342,9 @@ footer .logo small{color:#8fb0ab}
 .nl-done-ico{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--soft);color:var(--brand-ink);margin-bottom:12px}
 @media (max-width:820px){.nl-grid{grid-template-columns:1fr}.nl-card{position:static}.nf-row{grid-template-columns:1fr}}
 .news-form.on-dark .nf-sent{background:rgba(255,255,255,.1);color:#fff}.news-form.on-dark .nf-sent p{color:#e9fffb}
+
+/* Lo oculto por un filtro se oculta aunque la tarjeta tenga display propio */
+[hidden]{display:none!important}
+/* Ficha a la que se llega desde un enlace (ruta recomendada, buscador) */
+.item.flash{outline:3px solid var(--accent);outline-offset:3px;transition:outline-color 1.5s}
+.item .addr{font-size:14px;color:var(--mute);margin:0;display:flex;gap:6px;align-items:flex-start;flex-wrap:wrap}

@@ -30,7 +30,14 @@ const evaluation = dedupe([...partnerEvaluation, ...await loadAll("evaluation")]
 const googleRatings = fs.existsSync("data/ratings-google.json") ? JSON.parse(fs.readFileSync("data/ratings-google.json", "utf8")) : {};
 const googleOf = id => { const g = googleRatings[id]; return g && g.rating && Date.now() - Date.parse(g.checked) < 35 * 864e5 ? g : null; };
 for (const s of services) { const g = googleOf(s.id); if (g) Object.assign(s, { rating: g.rating, reviews: g.reviews, ratingSource: "Google", mapsUrl: g.mapsUrl }); }
-const pros = dedupe((await loadAll("pros")).filter(linkOk), x => normName(x) + "/" + (x.city || "")).map(x => {
+// «Cerca de ti» sale de Google Maps (data/pros-google.json, lo rehace scripts/google-places.mjs cada 28 días): solo centros
+// con ficha en Google, valoraciones y web propia. Mientras no exista, el listado antiguo sin fichas de directorios.
+const googleDir = fs.existsSync("data/pros-google.json") ? JSON.parse(fs.readFileSync("data/pros-google.json", "utf8")) : null;
+const DIRECTORY_HOSTS = /(^|\.)(doctoralia|topdoctors|psicologiaymente|masquemedicos|trustlocal|paxinasgalegas|cronoshare|psicologos|terapeutica|paginasamarillas|malt|infoisinfo|habitissimo|psiquiatria|psychologytoday|mallorca)\./;
+const prosSource = googleDir && Date.now() - Date.parse(googleDir.checked) < 35 * 864e5
+  ? googleDir.places.map(x => ({ ...x, kind: x.type || "Centro", ratingSource: "Google" }))
+  : (await loadAll("pros")).filter(x => !DIRECTORY_HOSTS.test(((() => { try { return new URL(x.url).hostname.replace(/^www\./, ""); } catch { return ""; } })()) + "."));
+const pros = dedupe(prosSource.filter(linkOk), x => normName(x) + "/" + (x.city || "")).map(x => {
   const g = googleOf(x.id);
   if (g) Object.assign(x, { rating: g.rating, reviews: g.reviews, ratingSource: "Google", mapsUrl: g.mapsUrl });
   // Media bayesiana: una nota con muchas opiniones pesa más que un 5 con una sola
@@ -101,7 +108,7 @@ const NAV = [
   ["actualidad/", "Actualidad"],
   ["evaluacion/", "Evaluación"],
   ["cerca-de-ti/", "Cerca de ti"],
-  ["profesionales/", "Profesionales"],
+  ["profesionales/", "Recursos y apoyo"],
   ["productos/", "Productos"],
   ["temas/", "Temas"],
   ["empieza-aqui/", "Empieza aquí"],
@@ -403,7 +410,7 @@ ${ctaNews(1)}`;
   </div>
   <aside class="aside">
     ${box("Evalúa este aspecto", ev, "evaluacion/", x => `${x.institution} · ${x.channel}`)}
-    ${box("Profesionales y apoyo", sv, x => `profesionales/${x.catSlug}/`, x => `${x.kind} · ${x.scope}`)}
+    ${box("Recursos y apoyo", sv, x => `profesionales/${x.catSlug}/`, x => `${x.kind} · ${x.scope}`)}
     ${box("Productos relacionados", pr, x => `productos/${x.catSlug}/`, x => `${x.brand} · ${x.type}`)}
     <div class="panel" style="background:var(--soft);border:0"><h2>¿No sabes por dónde seguir?</h2><p style="font-size:15px;color:var(--mute)">Tres preguntas y te proponemos lecturas, pruebas y profesionales.</p><a class="btn btn-primary btn-sm" href="${link(2, "empieza-aqui/")}">Empieza aquí</a></div>
   </aside>
@@ -456,23 +463,23 @@ ${prodNote(2)}`;
 /* ---------- PROFESIONALES ---------- */
 {
   const help = services.filter(s => s.phone && s.scope === "España");
-  const note = d => `<section class="band"><div class="wrap"><p class="note">Para un diagnóstico, empieza por tu médico de atención primaria. Comprueba siempre que la persona que te atiende está colegiada; los colegios profesionales tienen buscadores públicos. ¿Eres profesional? <a href="${link(d, "para-empresas/")}">Solicita aparecer en el directorio</a>.</p></div></section>`;
+  const note = d => `<section class="band"><div class="wrap"><p class="note">Solo incluimos centros y profesionales con ficha en Google Maps y web propia. Ordenamos por valoración ponderada: una nota con muchas opiniones pesa más que un 5 con pocas. Las valoraciones son de Google Maps y se actualizan cada mes. Antes de pedir cita, comprueba que el profesional está colegiado. ¿Eres profesional y no apareces, o quieres corregir tu ficha? <a href="${link(d, "para-empresas/")}">Escríbenos</a>.</p></div></section>`;
   const fl = (id, list) => select(id, "kind", "Tipo", uniq(list.map(s => s.kind)).sort()) + select(id, "scope", "Ámbito", uniq(list.map(s => s.scope)).sort()) + sortSel(id);
-  const body = `<div class="page-head"><div class="wrap">${crumbs(1, [["", "Profesionales"]])}<h1>Profesionales y servicios</h1><p>${services.length} colegios profesionales, directorios, centros, asociaciones, formación y líneas de ayuda en España para encontrar a la persona adecuada.</p></div></div>
+  const body = `<div class="page-head"><div class="wrap">${crumbs(1, [["", "Recursos y apoyo"]])}<h1>Recursos y apoyo</h1><p>${services.length} organizaciones de referencia en España: colegios profesionales, asociaciones de pacientes y familias, centros especializados, formación y líneas de ayuda. Para encontrar un profesional que te atienda, ve a <a href="${link(1, "cerca-de-ti/")}">Cerca de ti</a>.</p></div></div>
 ${help.length ? `<div class="wrap" style="padding-top:26px"><div class="cta" style="background:var(--soft);color:var(--ink)"><div><h2 style="color:var(--ink);font-size:24px">Si lo necesitas ahora</h2><p style="color:var(--mute)">Líneas gratuitas y confidenciales.</p></div><div class="chips">${help.map(s => `<a class="chip" href="tel:${esc(s.phone.replace(/\s/g, ""))}">${icon("phone", 16)} ${esc(s.phone)} · ${esc(s.name)}</a>`).join("")}</div></div></div>` : ""}
 <section class="band" style="padding-bottom:20px"><div class="wrap"><h2>Por especialidad</h2><div class="grid tiles">${serviceCats.map(c => `<a class="pillar tile" href="${link(1, `profesionales/${slug(c)}/`)}"><span class="ico" style="background:${colorFor(serviceCats, c)};color:#fff">${icon("people", 22)}</span><h3 style="margin:0">${esc(c)}</h3><span style="color:var(--mute);font-size:14px">${services.filter(s => s.category === c).length} servicios</span></a>`).join("")}</div></div></section>
 ${listPage({ id: "servs", placeholder: "Busca: neuropsicólogo, logopeda, coach, asociación, Valencia…", chips: chipRow("servs", serviceCats), selects: fl("servs", services), items: services.map(serviceCard).join(""), emptyText: "Ningún servicio coincide con tu búsqueda." })}
 ${note(1)}`;
-  write("profesionales/index.html", layout({ depth: 1, pathname: "profesionales/", title: "Profesionales y servicios", description: "Directorio de psicología, neuropsicología, neurología, logopedia, coaching, formación, asociaciones, centros y líneas de ayuda en salud cognitiva.", body, active: "profesionales/", jsonld: [breadcrumbLd([["profesionales/", "Profesionales"]])] }));
+  write("profesionales/index.html", layout({ depth: 1, pathname: "profesionales/", title: "Recursos y apoyo", description: "Organizaciones de referencia en España: psicología, neuropsicología, neurología, logopedia, coaching, formación, asociaciones, centros y líneas de ayuda en salud cognitiva.", body, active: "profesionales/", jsonld: [breadcrumbLd([["profesionales/", "Recursos y apoyo"]])] }));
   for (const c of serviceCats) {
     const list = services.filter(s => s.category === c);
     const p = `profesionales/${slug(c)}/`;
-    const body = `<div class="page-head"><div class="wrap">${crumbs(2, [["profesionales/", "Profesionales"], ["", c]])}<h1>${esc(c)}</h1><p>${list.length} servicios y entidades. Filtra por tipo y ámbito.</p></div></div>
+    const body = `<div class="page-head"><div class="wrap">${crumbs(2, [["profesionales/", "Recursos y apoyo"], ["", c]])}<h1>${esc(c)}</h1><p>${list.length} servicios y entidades. Filtra por tipo y ámbito.</p></div></div>
 <div class="wrap" style="padding-block:22px 10px"><div class="scroll">${serviceCats.map(x => `<a class="chip" href="${link(2, `profesionales/${slug(x)}/`)}"${x === c ? ' aria-pressed="true"' : ""}>${esc(x)}</a>`).join("")}</div></div>
 ${listPage({ id: "sc", placeholder: `Busca en ${c.toLowerCase()}…`, chips: "", selects: fl("sc", list), items: list.map(serviceCard).join(""), emptyText: "Ningún servicio coincide." })}
 ${note(2)}`;
-    write(p + "index.html", layout({ depth: 2, pathname: p, title: `${c} · Profesionales`, description: `${c}: ${list.length} servicios, centros y entidades de salud cognitiva con enlace a su web.`, body, active: "profesionales/", jsonld: [breadcrumbLd([["profesionales/", "Profesionales"], [p, c]])] }));
-    sx("g", `${c} (profesionales)`, p, `${list.length} servicios de ${c.toLowerCase()}`, [c], "Profesionales");
+    write(p + "index.html", layout({ depth: 2, pathname: p, title: `${c} · Recursos y apoyo`, description: `${c}: ${list.length} servicios, centros y entidades de salud cognitiva con enlace a su web.`, body, active: "profesionales/", jsonld: [breadcrumbLd([["profesionales/", "Recursos y apoyo"], [p, c]])] }));
+    sx("g", `${c} (recursos y apoyo)`, p, `${list.length} entidades de ${c.toLowerCase()}`, [c], "Recursos y apoyo");
   }
   services.forEach(s => sx("s", s.name, `profesionales/${s.catSlug}/#${s.id}`, `${s.kind} · ${s.scope}. ${s.description}`, s.tags, s.category));
 }
@@ -499,24 +506,25 @@ ${listPage({ id: "evals", placeholder: "Busca: memoria, TDAH, test en línea, un
   const ctaFor = x => { const h = host(x.url); const d = Object.keys(DIRS).find(k => h.endsWith(k)); if (urlCount[x.url] > 1) return d ? `Ver en ${DIRS[d]}` : "Ver el listado"; return d ? `Ver ficha en ${DIRS[d]}` : "Visitar su web"; };
   const proCard = x => {
     const specs = x.specialties || [];
-    return `<article class="item pro" id="${esc(x.id)}" data-item data-cat="${esc(specs[0] || "")}" data-spec="${esc(specs.join(" "))}" data-city="${esc(x.city || "")}" data-mod="${esc(x.modality || "")}" data-name="${esc(fold(x.name))}" data-hl="${x.score.toFixed(3)}" data-kw="${esc(specs.join(" ") + " " + (x.services || []).join(" ") + " " + x.city)}">
+    return `<article class="item pro" id="${esc(x.id)}" data-item data-cat="${esc(specs[0] || "")}" data-spec="${esc(specs.join(" "))}" data-city="${esc(x.city || "")}" data-name="${esc(fold(x.name))}" data-hl="${x.score.toFixed(3)}" data-kw="${esc(specs.join(" ") + " " + (x.services || []).join(" ") + " " + x.city + " " + (x.address || ""))}">
   <div class="row">${coverOf(x.name, colorFor(SPECS, specs[0]))}<div><h3>${esc(x.name)}</h3><div class="brand">${esc(x.kind || "")} · ${esc(x.city || "")}</div></div></div>
-  ${x.rating ? `<div class="rating">${stars(x.rating)}<b>${String(x.rating).replace(".", ",")}</b><span>${x.reviews ? `${x.reviews} opiniones` : "opiniones"} en ${x.mapsUrl ? `<a href="${esc(x.mapsUrl)}" rel="nofollow noopener" target="_blank">${esc(x.ratingSource)}</a>` : esc(x.ratingSource || "")}</span></div>` : x.reviews && x.ratingSource ? `<div class="rating none">${x.reviews} opiniones en ${esc(x.ratingSource)}</div>` : `<div class="rating none">Sin valoraciones públicas recogidas</div>`}
-  <p>${esc(x.summary)}</p>
+  ${x.rating ? `<div class="rating">${stars(x.rating)}<b>${String(x.rating).replace(".", ",")}</b><span>${x.reviews ? `${x.reviews} opiniones` : "opiniones"} en ${x.mapsUrl ? `<a href="${esc(x.mapsUrl)}" rel="nofollow noopener" target="_blank">${x.ratingSource === "Google" ? "Google Maps" : esc(x.ratingSource)}</a>` : esc(x.ratingSource || "")}</span></div>` : `<div class="rating none">Sin valoraciones públicas recogidas</div>`}
+  ${x.summary ? `<p>${esc(x.summary)}</p>` : ""}
+  ${x.address ? `<p class="addr">${icon("compass", 16)} ${esc(x.address)}${x.phone ? ` · <a href="tel:${esc(x.phone.replace(/\s/g, ""))}">${esc(x.phone)}</a>` : ""}</p>` : ""}
   ${(x.services || []).length ? `<ul>${x.services.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
-  <div class="facts">${specs.map(t => `<span class="tag alt">${esc(t)}</span>`).join("")}<span class="tag">${esc(x.modality || "Presencial")}</span></div>
-  <div class="actions"><a class="btn btn-primary btn-sm" href="${esc(x.url)}" target="_blank" rel="noopener nofollow">${ctaFor(x)} ${icon("ext", 16)}</a>${x.mapsUrl ? `<a class="btn btn-ghost btn-sm" href="${esc(x.mapsUrl)}" target="_blank" rel="noopener nofollow">Ver en Google Maps</a>` : ""}</div>
+  <div class="facts">${specs.map(t => `<span class="tag alt">${esc(t)}</span>`).join("")}</div>
+  <div class="actions"><a class="btn btn-primary btn-sm" href="${esc(x.url)}" target="_blank" rel="noopener nofollow">Visitar su web ${icon("ext", 16)}</a>${x.mapsUrl ? `<a class="btn btn-ghost btn-sm" href="${esc(x.mapsUrl)}" target="_blank" rel="noopener nofollow">Ver en Google Maps</a>` : ""}</div>
 </article>`;
   };
   const present = CCAA.filter(c => pros.some(x => x.ccaa === c));
   const en = c => ({ "Comunidad de Madrid": "la Comunidad de Madrid", "Comunitat Valenciana": "la Comunitat Valenciana", "Región de Murcia": "la Región de Murcia", "Illes Balears": "las Illes Balears" })[c] || c;
   const note = d => `<section class="band"><div class="wrap"><p class="note">Ordenamos por valoración ponderada: una nota con muchas opiniones pesa más que un 5 con pocas. Indicamos siempre de dónde sale cada nota (Google, Doctoralia, Topdoctors…). Los resúmenes se basan en la información pública de cada centro. Antes de pedir cita, comprueba que el profesional está colegiado. ¿Eres profesional y no apareces, o quieres corregir tu ficha? <a href="${link(d, "para-empresas/")}">Escríbenos</a>.</p></div></section>`;
   const sortSelPro = id => `<select data-sort-for="${id}" aria-label="Ordenar"><option value="hl">Orden: mejor valorados</option><option value="az">Orden: A-Z</option></select>`;
-  const hub = `<section class="hero shop"><div class="wrap" style="padding-block:44px 48px"><div>${crumbs(1, [["", "Cerca de ti"]]).replace('class="crumbs"', 'class="crumbs" style="color:#bfe9e2"')}<h1 style="max-width:18ch">Psicología, neuropsicología y coaching cerca de ti</h1><p class="lead">${pros.length} centros y profesionales en ${present.length} comunidades autónomas, ordenados por valoración, con su resumen y enlace directo para contactar.</p>
+  const hub = `<section class="hero shop"><div class="wrap" style="padding-block:44px 48px"><div>${crumbs(1, [["", "Cerca de ti"]]).replace('class="crumbs"', 'class="crumbs" style="color:#bfe9e2"')}<h1 style="max-width:18ch">Psicología, neuropsicología y coaching cerca de ti</h1><p class="lead">${pros.length} centros y profesionales en ${present.length} comunidades autónomas, con ficha en Google Maps y web propia, ordenados por valoración y con enlace directo para contactar.</p>
   <form class="big-search" role="search" data-type-search="d" data-target="pro-results"><input type="search" placeholder="Busca: neuropsicólogo infantil Sevilla, coach Bilbao…" aria-label="Buscar profesionales" autocomplete="off"><button class="btn btn-primary" type="submit">${icon("search", 18)} Buscar</button></form><div class="results type-results" id="pro-results" aria-live="polite"></div></div>
   <div class="mosaic">${SPECS.map((sp, i) => `<a href="#todas" style="background:${PALETTE[i]}">${icon(["people", "compass", "target"][i], 30)}<span>${sp}<br><small>${pros.filter(x => (x.specialties || []).includes(sp)).length} fichas</small></span></a>`).join("")}${present.slice(0, 6).map((c, i) => `<a href="${link(1, `cerca-de-ti/${slug(c)}/`)}" style="background:${PALETTE[(i + 3) % PALETTE.length]}">${icon("compass", 26)}<span>${esc(c)}</span></a>`).join("")}</div>
 </div></section>
-<section class="band" id="todas"><div class="wrap"><div class="sec-head"><div><h2>Elige tu comunidad autónoma</h2><p>Cada comunidad tiene su página, con filtros por especialidad, ciudad y modalidad.</p></div></div>
+<section class="band" id="todas"><div class="wrap"><div class="sec-head"><div><h2>Elige tu comunidad autónoma</h2><p>Cada comunidad tiene su página, con filtros por especialidad y ciudad.</p></div></div>
 <div class="grid tiles">${CCAA.map(c => { const n = pros.filter(x => x.ccaa === c).length; return n ? `<a class="pillar tile" href="${link(1, `cerca-de-ti/${slug(c)}/`)}"><span class="ico" style="background:${colorFor(CCAA, c)};color:#fff">${icon("compass", 22)}</span><h3 style="margin:0">${esc(c)}</h3><span style="color:var(--mute);font-size:14px">${n} centros y profesionales</span></a>` : ""; }).join("")}</div></div></section>
 <section class="band soft"><div class="wrap"><div class="sec-head"><div><h2>Mejor valorados</h2><p>Los centros con mejor valoración ponderada de toda España.</p></div></div><div class="grid">${pros.filter(x => x.rating).slice(0, 9).map(proCard).join("")}</div></div></section>
 <section class="band"><div class="wrap">${partnerBanner(1, "¿Eres profesional? Evalúa y estimula a tus pacientes con CogniFit", "La plataforma de CogniFit para psicólogos y neuropsicólogos permite evaluar más de veinte habilidades cognitivas, asignar entrenamiento personalizado y seguir la evolución de cada paciente.")}</div></section>
@@ -530,12 +538,12 @@ ${note(1)}`;
     const body = `<div class="page-head"><div class="wrap">${crumbs(2, [["cerca-de-ti/", "Cerca de ti"], ["", c]])}<h1>Psicología, neuropsicología y coaching en ${esc(en(c))}</h1><p>${list.length} centros y profesionales en ${uniq(list.map(x => x.city)).length} localidades, ordenados por valoración.</p></div></div>
 <div class="wrap" style="padding-block:22px 0"><div class="scroll">${present.map(x => `<a class="chip" href="${link(2, `cerca-de-ti/${slug(x)}/`)}"${x === c ? ' aria-pressed="true"' : ""}>${esc(x)}</a>`).join("")}</div></div>
 <div style="height:16px"></div>
-${listPage({ id, placeholder: `Busca en ${c}: ciudad, especialidad, servicio…`, chips: `<div class="scroll" role="group" aria-label="Especialidad">${SPECS.filter(sp => list.some(x => (x.specialties || []).includes(sp))).map(sp => `<button class="chip" type="button" data-chip-for="${id}" data-chip-key="spec" data-chip-mode="has" data-val="${sp}" aria-pressed="false">${sp}</button>`).join("")}</div>`, selects: select(id, "city", "Ciudad", uniq(list.map(x => x.city)).sort()) + select(id, "mod", "Modalidad", uniq(list.map(x => x.modality || "Presencial")).sort()) + sortSelPro(id), items: list.map(proCard).join(""), emptyText: "Ningún centro coincide. Quita algún filtro." })}
+${listPage({ id, placeholder: `Busca en ${c}: ciudad, especialidad, servicio…`, chips: `<div class="scroll" role="group" aria-label="Especialidad">${SPECS.filter(sp => list.some(x => (x.specialties || []).includes(sp))).map(sp => `<button class="chip" type="button" data-chip-for="${id}" data-chip-key="spec" data-chip-mode="has" data-val="${sp}" aria-pressed="false">${sp}</button>`).join("")}</div>`, selects: select(id, "city", "Ciudad", uniq(list.map(x => x.city)).sort()) + sortSelPro(id), items: list.map(proCard).join(""), emptyText: "Ningún centro coincide. Quita algún filtro." })}
 ${note(2)}`;
     write(p + "index.html", layout({ depth: 2, pathname: p, title: `Psicólogos, neuropsicólogos y coaches en ${en(c)}`, description: `${list.length} centros de psicología, neuropsicología y coaching en ${en(c)}, con valoraciones, resumen y contacto.`, body, active: "cerca-de-ti/", jsonld: [breadcrumbLd([["cerca-de-ti/", "Cerca de ti"], [p, c]]), ...list.slice(0, 40).map(x => ({ "@context": "https://schema.org", "@type": "MedicalBusiness", name: x.name, url: x.url, address: { "@type": "PostalAddress", addressLocality: x.city, addressRegion: c, addressCountry: "ES" }, ...(x.rating && x.ratingSource === "Google" ? {} : {}) }))] }));
     sx("g", `Psicólogos y neuropsicólogos en ${c}`, p, `${list.length} centros y profesionales en ${c}`, [c, ...uniq(list.map(x => x.city))], "Directorio");
   }
-  pros.forEach(x => sx("d", `${x.name} · ${x.city}`, `cerca-de-ti/${slug(x.ccaa)}/#${x.id}`, `${(x.specialties || []).join(", ")} · ${x.city}. ${x.summary}`, [...(x.specialties || []), x.city, x.ccaa, ...(x.services || [])], x.ccaa));
+  pros.forEach(x => sx("d", `${x.name} · ${x.city}`, `cerca-de-ti/${slug(x.ccaa)}/#${x.id}`, `${(x.specialties || []).join(", ")} · ${x.city}. ${x.summary || x.address || ""}`, [...(x.specialties || []), x.city, x.ccaa, ...(x.services || [])], x.ccaa));
 }
 
 /* ---------- TEMAS ---------- */
@@ -556,7 +564,7 @@ ${note(2)}`;
 <div class="wrap" style="padding-block:20px 10px">
 ${sec("Para entenderlo", t.a.size ? `<div class="grid">${[...t.a].map(a => articleCard(a, 2)).join("")}</div>` : "")}
 ${sec("Para evaluarlo", mini([...t.e], () => "evaluacion/", x => `${x.institution} · ${x.channel} · ${x.cost}`))}
-${sec("Profesionales y apoyo", mini([...t.s], x => `profesionales/${x.catSlug}/`, x => `${x.kind} · ${x.scope}`))}
+${sec("Recursos y apoyo", mini([...t.s], x => `profesionales/${x.catSlug}/`, x => `${x.kind} · ${x.scope}`))}
 ${sec("Productos relacionados", mini([...t.p], x => `productos/${x.catSlug}/`, x => `${x.brand} · ${x.sub}`))}
 </div>${ctaNews(2)}`;
     write(p + "index.html", layout({ depth: 2, pathname: p, title: label, description: `${label}: resúmenes de fuentes oficiales, recursos para evaluarlo, profesionales y productos relacionados.`, body, active: "temas/", jsonld: [breadcrumbLd([["temas/", "Temas A-Z"], [p, label]])] }));
@@ -567,7 +575,7 @@ ${sec("Productos relacionados", mini([...t.p], x => `productos/${x.catSlug}/`, x
 /* ---------- BUSCADOR ---------- */
 write("buscar/index.html", layout({ depth: 1, pathname: "buscar/", title: "Buscar", description: "Busca en todo el portal de salud cognitiva: artículos, temas, recursos de evaluación, profesionales y productos.", active: "", body: `<div class="page-head"><div class="wrap">${crumbs(1, [["", "Buscar"]])}<h1>Buscar en el portal</h1>
 <label class="field" style="max-width:720px;margin-top:18px">${icon("search")}<input id="sp-q" type="search" placeholder="Escribe un tema, un síntoma, una institución…" autocomplete="off" aria-label="Buscar" autofocus></label>
-<div class="chips" style="margin-top:14px">${[["", "Todo"], ["a", "Artículos"], ["t", "Temas"], ["e", "Evaluación"], ["s", "Profesionales"], ["p", "Productos"]].map(([v, t], i) => `<button class="chip" type="button" data-type="${v}" aria-pressed="${i === 0}">${t}</button>`).join("")}</div></div></div>
+<div class="chips" style="margin-top:14px">${[["", "Todo"], ["a", "Artículos"], ["t", "Temas"], ["e", "Evaluación"], ["s", "Recursos y apoyo"], ["p", "Productos"]].map(([v, t], i) => `<button class="chip" type="button" data-type="${v}" aria-pressed="${i === 0}">${t}</button>`).join("")}</div></div></div>
 <div class="wrap" id="search-page" style="padding-block:26px"><p class="count" id="sp-count" aria-live="polite"></p><div class="results" id="sp-results" style="padding:0;max-width:820px"></div></div>` }));
 
 /* ---------- EMPIEZA AQUÍ ---------- */
@@ -663,7 +671,7 @@ for (const lp of legalPages(cfg)) prosePage(`legal/${lp.slug}/`, lp.title, lp.in
 
 /* ---------- 404, buscador, mapa, RSS ---------- */
 write("404.html", layout({ depth: 0, pathname: "404.html", title: "Página no encontrada", description: "La página que buscas no existe.", body: `<div class="wrap" style="padding-block:80px;text-align:center"><h1>No encontramos esta página</h1><p style="color:var(--mute)">Puede que se haya movido. Prueba con el buscador o vuelve al inicio.</p><p><button class="btn btn-primary" type="button" data-open-search>${icon("search", 18)} Buscar</button> <a class="btn btn-ghost" href="/">Ir al inicio</a></p></div>` }).replace(/data-root="\.\/"/, 'data-root="/"').replace(/(href|src)="(assets|feed\.xml|actualidad|evaluacion|profesionales|productos|temas|empieza-aqui|buscar|sobre-nosotros|metodologia|para-empresas|contacto|newsletter|legal)/g, '$1="/$2'));
-[["Actualidad", "actualidad/"], ["Productos", "productos/"], ["Profesionales y servicios", "profesionales/"], ["Evaluación", "evaluacion/"], ["Temas de la A a la Z", "temas/"], ["Quiénes somos", "sobre-nosotros/"], ["Contacto", "contacto/"], ["Newsletter semanal", "newsletter/"], ["Para empresas y profesionales", "para-empresas/"]].forEach(([t, u]) => sx("g", t, u, "Sección del portal", [t], "Página"));
+[["Actualidad", "actualidad/"], ["Productos", "productos/"], ["Recursos y apoyo", "profesionales/"], ["Evaluación", "evaluacion/"], ["Temas de la A a la Z", "temas/"], ["Quiénes somos", "sobre-nosotros/"], ["Contacto", "contacto/"], ["Newsletter semanal", "newsletter/"], ["Para empresas y profesionales", "para-empresas/"]].forEach(([t, u]) => sx("g", t, u, "Sección del portal", [t], "Página"));
 write("assets/search.json", JSON.stringify(searchIndex));
 const urls = ["", "actualidad/", "productos/", "profesionales/", "evaluacion/", "temas/", "buscar/", "empieza-aqui/", "sobre-nosotros/", "metodologia/", "para-empresas/", "contacto/", "newsletter/", ...articleCats.map(c => `actualidad/${slug(c)}/`), ...productCats.map(c => `productos/${slug(c)}/`), ...serviceCats.map(c => `profesionales/${slug(c)}/`), ...articles.map(a => `actualidad/${a.slug}/`), ...topics.map(t => `temas/${t.slug}/`), ...legalPages(cfg).map(l => `legal/${l.slug}/`), "cerca-de-ti/", ...CCAA.filter(c => pros.some(x => x.ccaa === c)).map(c => `cerca-de-ti/${slug(c)}/`)];
 write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `<url><loc>${cfg.baseUrl}/${u}</loc><lastmod>${cfg.reviewed}</lastmod></url>`).join("\n")}\n</urlset>\n`);

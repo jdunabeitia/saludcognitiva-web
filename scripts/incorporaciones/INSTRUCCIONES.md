@@ -4,26 +4,20 @@ Añade **unas pocas fichas nuevas y verdaderas, solo de España**, a saludcognit
 no leas ficheros de `data/`, no abras webs salvo que la búsqueda no baste y no repitas búsquedas. Mejor menos que dudoso.
 
 ## Pasos
-1. `node scripts/incorporaciones/existe.mjs` → te dice las 3 comunidades donde buscar profesionales.
+1. Los profesionales de «Cerca de ti» NO se añaden aquí: salen solos de Google Maps cada mes.
 2. Con pocas búsquedas web, reúne como máximo:
-   - **6 profesionales o centros** de psicología, neuropsicología o coaching de esas 3 comunidades (2 por comunidad);
-   - **3 servicios** de España (asociación, centro especializado, unidad de memoria, rehabilitación, línea de ayuda…);
-   - **3 productos** relacionados con la salud cognitiva que se vendan o usen en España.
+   - **4 servicios** de España (asociación, centro especializado, unidad de memoria, rehabilitación, línea de ayuda…);
+   - **4 productos** relacionados con la salud cognitiva que se vendan o usen en España.
 3. Comprueba de una vez que no están: `node scripts/incorporaciones/existe.mjs "Nombre 1" https://web1 "Nombre 2" …`.
    Descarta los que digan «YA ESTÁ».
 4. Escribe solo estos ficheros (fecha de hoy) con la forma `export default [ { … } ];`:
-   `data/pros-auto-AAAA-MM-DD.mjs`, `data/services-auto-AAAA-MM-DD.mjs`, `data/products-auto-AAAA-MM-DD.mjs`.
+   `data/services-auto-AAAA-MM-DD.mjs`, `data/products-auto-AAAA-MM-DD.mjs`.
 5. `node scripts/incorporaciones/validar.mjs AAAA-MM-DD --solo-formato` y corrige lo que diga. Nada más: no hace falta
    `node build.mjs` (lo hace GitHub).
 6. Commit solo de esos ficheros en la rama `novedades/AAAA-MM-DD` y súbela (nunca a main). GitHub comprueba que cada
    enlace funciona, descarta lo que falle y publica.
 
 ## Campos
-**Profesional:** `id` («au-pr-» + nombre en minúsculas con guiones), `name`, `kind` (Centro | Consulta | Profesional),
-`specialties` (de: Psicología, Neuropsicología, Coaching), `ccaa` (como la escribe `existe.mjs`), `city`, `summary`
-(2 frases: a quién atiende y qué hace, según su web), `services` (2-5), `modality` (Presencial | Online | Presencial y
-online), `url` (su web propia, https; si no tiene, su ficha en un directorio), `source` (página donde lo viste).
-
 **Servicio:** `id` («au-» + nombre), `name`, `category` (Psicología y psicoterapia | Neuropsicología | Neurología y
 unidades de memoria | Logopedia y terapia ocupacional | Coaching y desarrollo personal | Formación y cursos |
 Asociaciones y apoyo | Cuidados y atención a domicilio | Líneas de ayuda | Directorios de profesionales | Centros de día

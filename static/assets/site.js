@@ -23,7 +23,7 @@ menuBtn?.addEventListener("click", () => {
 /* Índice de búsqueda: se carga una vez, cuando hace falta */
 let indexPromise = null;
 const loadIndex = () => indexPromise ||= fetch(root + "assets/search.json").then(r => r.json()).then(list => list.map(d => ({ ...d, _t: fold(d.title), _k: fold((d.kw || []).join(" ")), _x: fold(d.text + " " + (d.cat || "")) }))).catch(() => []);
-const TYPE = { a: "Artículo", p: "Producto", s: "Profesionales", d: "Cerca de ti", e: "Evaluación", t: "Tema", g: "Página" };
+const TYPE = { a: "Artículo", p: "Producto", s: "Recursos y apoyo", d: "Cerca de ti", e: "Evaluación", t: "Tema", g: "Página" };
 function search(list, q, max = 40) {
   const ts = terms(q);
   if (!ts.length) return [];
@@ -201,6 +201,20 @@ document.addEventListener("click", e => {
   dlg.showModal();
 });
 dlg?.addEventListener("click", e => { if (e.target === dlg || e.target.closest(".dlg-close")) dlg.close(); });
+
+/* Enlace directo a una ficha (#id): se muestra aunque haya filtros, se resalta y se abre su vista previa */
+const openFromHash = () => {
+  const id = decodeURIComponent(location.hash.slice(1));
+  const it = id && document.getElementById(id);
+  if (!it || !it.matches("[data-item]")) return;
+  it.hidden = false;
+  it.scrollIntoView({ block: "center" });
+  it.classList.add("flash");
+  setTimeout(() => it.classList.remove("flash"), 2500);
+  it.querySelector("[data-preview]")?.click();
+};
+addEventListener("hashchange", openFromHash);
+openFromHash();
 
 /* Copiar enlace */
 document.querySelectorAll("[data-copy]").forEach(b => b.addEventListener("click", async () => {

@@ -1,7 +1,7 @@
 name: Valoraciones de Google
-# Mira cada lunes si han pasado 28 días desde la última actualización; si es así, renueva las valoraciones de Google
-# de «Cerca de ti» y de los servicios con sede, sin salir del tramo gratuito de Google Places (tope de 900 consultas
-# al mes). Necesita el secreto GOOGLE_PLACES_KEY. Detalle: scripts/google-ratings.mjs.
+# Mira cada lunes si han pasado 28 días desde la última actualización; si es así, rehace el directorio «Cerca de ti»
+# desde Google Maps (centros con web propia y valoraciones) y renueva las valoraciones de los servicios con sede, sin salir del tramo gratuito de Google Places (tope de 900 consultas
+# al mes). Necesita el secreto GOOGLE_PLACES_KEY. Detalle: scripts/google-places.mjs.
 on:
   schedule:
     - cron: "11 5 * * 1"
@@ -26,7 +26,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node scripts/google-ratings.mjs ${{ inputs.forzar && '--forzar' || '' }}
+      - run: node scripts/google-places.mjs ${{ inputs.forzar && '--forzar' || '' }}
         env:
           GOOGLE_PLACES_KEY: ${{ secrets.GOOGLE_PLACES_KEY }}
       - run: node build.mjs
@@ -34,7 +34,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add data/ratings-google.json 2>/dev/null || true
+          git add data/ratings-google.json data/pros-google.json 2>/dev/null || true
           if git diff --cached --quiet; then echo "Sin cambios."; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
