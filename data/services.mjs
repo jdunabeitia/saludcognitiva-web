@@ -120,49 +120,9 @@ export default [
     category: "Neuropsicología",
     kind: "Plataforma online",
     description: "Plataforma española de estimulación y rehabilitación cognitiva dirigida a profesionales como neuropsicólogos y terapeutas ocupacionales. Ofrece miles de actividades para planificar sesiones con pacientes, siempre bajo la supervisión de un profesional.",
-    scope: "Internacional",
+    scope: "España",
     url: "https://www.neuronup.com",
     tags: ["rehabilitación cognitiva", "estimulación", "profesionales", "neuropsicología", "plataforma"]
-  },
-  {
-    id: "international-neuropsychological-society",
-    name: "International Neuropsychological Society (INS)",
-    category: "Neuropsicología",
-    kind: "Sociedad científica",
-    description: "Sociedad científica internacional que reúne a profesionales e investigadores de la neuropsicología de muchos países. Organiza congresos, publica una revista científica y promueve el intercambio de conocimiento sobre cerebro y conducta.",
-    scope: "Internacional",
-    url: "https://www.the-ins.org",
-    tags: ["neuropsicología", "sociedad científica", "investigación", "congresos", "internacional"]
-  },
-  {
-    id: "national-academy-of-neuropsychology",
-    name: "National Academy of Neuropsychology (NAN)",
-    category: "Neuropsicología",
-    kind: "Sociedad científica",
-    description: "Organización profesional estadounidense de neuropsicología que promueve la práctica clínica basada en la evidencia. Ofrece recursos divulgativos sobre qué es una evaluación neuropsicológica y formación continua para los profesionales del ámbito.",
-    scope: "Internacional",
-    url: "https://www.nanonline.org",
-    tags: ["neuropsicología", "evaluación", "práctica clínica", "formación", "estados unidos"]
-  },
-  {
-    id: "international-brain-injury-association",
-    name: "International Brain Injury Association (IBIA)",
-    category: "Neuropsicología",
-    kind: "Asociación",
-    description: "Asociación internacional dedicada a mejorar la vida de las personas con lesión cerebral mediante la investigación y la colaboración entre profesionales. Organiza congresos mundiales y difunde conocimiento actualizado sobre rehabilitación.",
-    scope: "Internacional",
-    url: "https://www.internationalbrain.org",
-    tags: ["lesión cerebral", "rehabilitación", "investigación", "congresos", "internacional"]
-  },
-  {
-    id: "brain-injury-association-of-america",
-    name: "Brain Injury Association of America",
-    category: "Neuropsicología",
-    kind: "Asociación",
-    description: "Organización estadounidense que ofrece información, apoyo y defensa de derechos a personas con lesión cerebral y a sus familias. Su web reúne guías en inglés sobre recuperación, cuidados y recursos disponibles.",
-    scope: "Internacional",
-    url: "https://www.biausa.org",
-    tags: ["lesión cerebral", "familias", "apoyo", "información", "inglés"]
   },
 
   // ── Neurología y unidades de memoria ──
@@ -278,56 +238,6 @@ export default [
     url: "https://www.apeto.com",
     tags: ["terapia ocupacional", "autonomía", "asociación", "vida diaria", "españa"]
   },
-  {
-    id: "wfot",
-    name: "World Federation of Occupational Therapists (WFOT)",
-    category: "Logopedia y terapia ocupacional",
-    kind: "Asociación",
-    description: "Federación mundial que agrupa a las asociaciones nacionales de terapia ocupacional y establece estándares internacionales de formación. Difunde documentos de posición y recursos sobre la profesión y su práctica en distintos países.",
-    scope: "Internacional",
-    url: "https://wfot.org",
-    tags: ["terapia ocupacional", "federación", "estándares", "formación", "internacional"]
-  },
-  {
-    id: "asha",
-    name: "American Speech-Language-Hearing Association (ASHA)",
-    category: "Logopedia y terapia ocupacional",
-    kind: "Asociación",
-    description: "Asociación profesional y científica estadounidense de logopedas y audiólogos, con una amplia web de información para el público. Explica trastornos del habla, el lenguaje, la audición y la deglución, principalmente en inglés.",
-    scope: "Internacional",
-    url: "https://www.asha.org",
-    tags: ["logopedia", "audiología", "lenguaje", "información", "inglés"]
-  },
-  {
-    id: "aota",
-    name: "American Occupational Therapy Association (AOTA)",
-    category: "Logopedia y terapia ocupacional",
-    kind: "Asociación",
-    description: "Asociación profesional de la terapia ocupacional en Estados Unidos, con recursos para profesionales y para el público. Explica cómo la terapia ocupacional apoya la independencia en el hogar, el trabajo y la vida diaria.",
-    scope: "Internacional",
-    url: "https://www.aota.org",
-    tags: ["terapia ocupacional", "independencia", "asociación", "recursos", "inglés"]
-  },
-  {
-    id: "rcslt",
-    name: "Royal College of Speech and Language Therapists (RCSLT)",
-    category: "Logopedia y terapia ocupacional",
-    kind: "Colegio profesional",
-    description: "Organismo profesional de los logopedas del Reino Unido, que establece estándares de práctica y formación. Publica información en inglés para el público sobre las dificultades de comunicación y deglución y cómo se abordan.",
-    scope: "Internacional",
-    url: "https://www.rcslt.org",
-    tags: ["logopedia", "reino unido", "estándares", "comunicación", "inglés"]
-  },
-  {
-    id: "rcot",
-    name: "Royal College of Occupational Therapists (RCOT)",
-    category: "Logopedia y terapia ocupacional",
-    kind: "Colegio profesional",
-    description: "Organismo profesional de la terapia ocupacional en el Reino Unido que promueve la calidad de la práctica y la investigación. Ofrece información en inglés sobre cómo la terapia ocupacional ayuda en distintas etapas de la vida.",
-    scope: "Internacional",
-    url: "https://www.rcot.co.uk",
-    tags: ["terapia ocupacional", "reino unido", "calidad", "investigación", "inglés"]
-  },
 
   // ── Coaching y desarrollo personal ──
   {
@@ -336,7 +246,7 @@ export default [
     category: "Coaching y desarrollo personal",
     kind: "Asociación",
     description: "Organización internacional que acredita a coaches profesionales y programas de formación con un código ético propio. Ofrece un buscador de coaches acreditados y tiene capítulos en muchos países, entre ellos España.",
-    scope: "Internacional",
+    scope: "España",
     url: "https://coachingfederation.org",
     tags: ["coaching", "acreditación", "ética", "buscador", "internacional"]
   },
@@ -366,7 +276,7 @@ export default [
     category: "Coaching y desarrollo personal",
     kind: "Asociación",
     description: "Organización europea que promueve buenas prácticas en mentoría, coaching y supervisión, con acreditación de profesionales y programas. Mantiene un código ético común y tiene presencia en numerosos países europeos, entre ellos España.",
-    scope: "Internacional",
+    scope: "España",
     url: "https://www.emccglobal.org",
     tags: ["mentoría", "coaching", "ética", "acreditación", "europa"]
   },
@@ -399,16 +309,6 @@ export default [
     scope: "Online",
     url: "https://www.betterup.com",
     tags: ["coaching", "liderazgo", "empresas", "videollamada", "bienestar laboral"]
-  },
-  {
-    id: "action-for-happiness",
-    name: "Action for Happiness",
-    category: "Coaching y desarrollo personal",
-    kind: "Asociación",
-    description: "Organización sin ánimo de lucro del Reino Unido que difunde acciones sencillas, basadas en la psicología positiva, para cuidar el bienestar. Publica calendarios mensuales y recursos gratuitos, sobre todo en inglés.",
-    scope: "Internacional",
-    url: "https://actionforhappiness.org",
-    tags: ["bienestar", "psicología positiva", "gratis", "comunidad", "inglés"]
   },
 
   // ── Formación y cursos ──
@@ -461,16 +361,6 @@ export default [
     scope: "Online",
     url: "https://www.edx.org",
     tags: ["cursos online", "universidades", "cerebro", "salud", "gratis"]
-  },
-  {
-    id: "miriadax",
-    name: "MiríadaX",
-    category: "Formación y cursos",
-    kind: "Plataforma online",
-    description: "Plataforma iberoamericana de cursos en línea abiertos y gratuitos impartidos por universidades e instituciones de habla hispana y portuguesa. Ofrece formación en español sobre salud, educación, tecnología, humanidades y otras áreas.",
-    scope: "Latinoamérica",
-    url: "https://miriadax.net",
-    tags: ["cursos gratuitos", "español", "universidades", "iberoamérica", "formación"]
   },
   {
     id: "futurelearn",
@@ -543,26 +433,6 @@ export default [
     scope: "España",
     url: "https://www.fundacionreinasofia.es",
     tags: ["alzhéimer", "fundación", "investigación", "atención", "madrid"]
-  },
-  {
-    id: "alzheimers-association",
-    name: "Alzheimer's Association",
-    category: "Asociaciones y apoyo",
-    kind: "Asociación",
-    description: "Organización estadounidense dedicada al apoyo, la información y la investigación sobre el alzhéimer y otras demencias. Su web ofrece guías para familias y cuidadores, con parte de sus contenidos en español.",
-    scope: "Internacional",
-    url: "https://www.alz.org",
-    tags: ["alzhéimer", "cuidadores", "información", "investigación", "internacional"]
-  },
-  {
-    id: "alzheimers-disease-international",
-    name: "Alzheimer's Disease International (ADI)",
-    category: "Asociaciones y apoyo",
-    kind: "Asociación",
-    description: "Federación internacional de asociaciones de alzhéimer de todo el mundo que coordina el Mes Mundial del Alzheimer. Publica informes sobre la situación de las demencias y promueve políticas públicas en distintos países.",
-    scope: "Internacional",
-    url: "https://www.alzint.org",
-    tags: ["alzhéimer", "federación", "informes", "políticas públicas", "internacional"]
   },
   {
     id: "federacion-espanola-parkinson",
@@ -801,7 +671,7 @@ export default [
     category: "Directorios de profesionales",
     kind: "Directorio",
     description: "Directorio internacional de psicólogos y terapeutas con perfiles detallados, enfoques terapéuticos y datos de contacto. Incluye profesionales en España y en otros países, además de numerosos artículos de divulgación psicológica.",
-    scope: "Internacional",
+    scope: "España",
     url: "https://www.psychologytoday.com",
     tags: ["directorio", "psicólogos", "terapia", "internacional", "divulgación"]
   },
