@@ -227,6 +227,16 @@ const articleCard = (a, depth) => `<article class="card" data-item data-cat="${e
   <p>${esc(a.summary.length > 170 ? a.summary.slice(0, 168).replace(/\s\S*$/, "") + "…" : a.summary)}</p>
   <div class="foot"><span>Fuente: ${esc(a.source.name)}</span></div>
 </article>`;
+// Blog de CogniFit (socio destacado): lo trae scripts/blog-cognifit.mjs cada día. Solo título, fecha y extracto breve,
+// con enlace al blog: nunca copiamos el artículo.
+const blogPosts = fs.existsSync("data/blog-cognifit.json") ? JSON.parse(fs.readFileSync("data/blog-cognifit.json", "utf8")).posts || [] : [];
+const blogCard = p => `<article class="card blog-card" id="${esc(p.id)}" data-item data-cat="${esc(p.categories?.[0] || "")}" data-kw="${esc((p.categories || []).join(" "))}">
+  ${p.image ? `<img class="blog-img" src="${esc(p.image)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}
+  <div class="meta"><span class="tag">Blog de CogniFit</span><span>${fmtDate(p.date)}</span></div>
+  <h3><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.title)}</a></h3>
+  ${p.excerpt ? `<p>${esc(p.excerpt)}</p>` : ""}
+  <div class="foot"><span>Socio destacado</span><span>Leer en el blog ${icon("ext", 14)}</span></div>
+</article>`;
 const coverOf = (name, color) => `<div class="cover" style="background:${color}" aria-hidden="true">${esc(initials(name))}</div>`;
 function productCard(p) {
   const color = colorFor(productCats, p.category);
@@ -351,6 +361,10 @@ const sx = (y, title, url, text, kw, cat) => searchIndex.push({ y, title, url, t
   <div class="sec-head"><div><h2>Lo último en actualidad</h2><p>Revisado por la redacción el ${fmtDate(cfg.reviewed)}. Cada resumen enlaza a su fuente original.</p></div><a class="btn btn-ghost" href="${link(0, "actualidad/")}">Ver los ${articles.length} resúmenes</a></div>
   <div class="grid">${featured.map(a => articleCard(a, 0)).join("")}</div>
 </div></section>
+${blogPosts.length ? `<section class="band"><div class="wrap">
+  <div class="sec-head"><div><h2>Del blog de CogniFit</h2><p>Lo último que publica nuestro socio destacado sobre memoria, atención y salud cognitiva.</p></div><a class="btn btn-ghost" href="${link(0, "actualidad/blog-cognifit/")}">Ver las ${blogPosts.length} publicaciones</a></div>
+  <div class="grid">${blogPosts.slice(0, 6).map(blogCard).join("")}</div>
+</div></section>` : ""}
 <section class="band"><div class="wrap">
   <div class="sec-head"><div><h2>Explora por categoría</h2></div></div>
   <div class="grid">${articleCats.map((c, i) => `<a class="pillar" href="${link(0, `actualidad/${slug(c)}/`)}" style="padding:20px"><span class="ico" style="background:${PALETTE[i % PALETTE.length]};color:#fff">${icon("book", 22)}</span><h3 style="margin:0">${esc(c)}</h3><span style="color:var(--mute);font-size:14px">${articles.filter(a => a.category === c).length} resúmenes</span></a>`).join("")}</div>
@@ -375,11 +389,21 @@ ${ctaNews(0)}`;
 
 /* ---------- ACTUALIDAD ---------- */
 {
-  const body = `<div class="page-head"><div class="wrap">${crumbs(1, [["", "Actualidad"]])}<h1>Actualidad en salud cognitiva</h1><p>${articles.length} resúmenes de ${uniq(articles.map(a => a.source.name)).length} fuentes oficiales y científicas. Filtra por categoría o busca por palabra clave.</p></div></div>
+  const body = `<div class="page-head"><div class="wrap">${crumbs(1, [["", "Actualidad"]])}<h1>Actualidad en salud cognitiva</h1><p>${articles.length} resúmenes de ${uniq(articles.map(a => a.source.name)).length} fuentes oficiales y científicas. Filtra por categoría o busca por palabra clave.${blogPosts.length ? ` Y además, <a href="${link(1, "actualidad/blog-cognifit/")}">${blogPosts.length} publicaciones del blog de CogniFit</a>.` : ""}</p></div></div>
 ${listPage({ id: "arts", placeholder: "Busca en los resúmenes: memoria, sueño, ictus…", chips: chipRow("arts", articleCats), selects: select("arts", "aud", "Público", uniq(articles.map(a => a.audience))), items: articles.map(a => articleCard(a, 1)).join(""), emptyText: "Ningún resumen coincide. Prueba con otra palabra o quita un filtro." })}
 ${ctaNews(1)}`;
   write("actualidad/index.html", layout({ depth: 1, pathname: "actualidad/", title: "Actualidad", description: `Resúmenes de ${articles.length} artículos sobre memoria, Alzheimer, sueño, nutrición, TDAH y salud mental, con enlace a la fuente oficial.`, body, active: "actualidad/", jsonld: [breadcrumbLd([["actualidad/", "Actualidad"]])] }));
 
+  if (blogPosts.length) {
+    const cats = uniq(blogPosts.map(p => p.categories?.[0]).filter(Boolean));
+    const body = `<div class="page-head"><div class="wrap">${crumbs(2, [["actualidad/", "Actualidad"], ["", "Blog de CogniFit"]])}<h1>Del blog de CogniFit</h1><p>${blogPosts.length} publicaciones sobre memoria, atención, aprendizaje y salud cognitiva de nuestro socio destacado. Se actualiza cada día; cada tarjeta te lleva al artículo completo en su blog.</p></div></div>
+${listPage({ id: "blog", placeholder: "Busca en el blog: memoria, sueño, TDAH…", chips: cats.length > 1 ? chipRow("blog", cats) : "", selects: "", items: blogPosts.map(blogCard).join(""), emptyText: "Ninguna publicación coincide. Prueba con otra palabra." })}
+<section class="band"><div class="wrap"><p class="note">CogniFit es socio destacado de ${esc(cfg.siteName)}. <a href="${link(2, "legal/transparencia/")}">Qué significa</a>.</p></div></section>
+${ctaNews(2)}`;
+    write("actualidad/blog-cognifit/index.html", layout({ depth: 2, pathname: "actualidad/blog-cognifit/", title: "Del blog de CogniFit", description: `${blogPosts.length} publicaciones del blog de CogniFit sobre memoria, atención y salud cognitiva.`, body, active: "actualidad/", jsonld: [breadcrumbLd([["actualidad/", "Actualidad"], ["actualidad/blog-cognifit/", "Blog de CogniFit"]])] }));
+    sx("g", "Blog de CogniFit", "actualidad/blog-cognifit/", `${blogPosts.length} publicaciones de nuestro socio destacado`, ["cognifit", "blog"], "Actualidad");
+    blogPosts.forEach(p => sx("a", p.title, `actualidad/blog-cognifit/#${p.id}`, `Blog de CogniFit · ${p.excerpt}`, p.categories || [], "Blog de CogniFit"));
+  }
   for (const c of articleCats) {
     const list = articles.filter(a => a.category === c);
     const p = `actualidad/${slug(c)}/`;
@@ -674,7 +698,7 @@ for (const lp of legalPages(cfg)) prosePage(`legal/${lp.slug}/`, lp.title, lp.in
 write("404.html", layout({ depth: 0, pathname: "404.html", title: "Página no encontrada", description: "La página que buscas no existe.", body: `<div class="wrap" style="padding-block:80px;text-align:center"><h1>No encontramos esta página</h1><p style="color:var(--mute)">Puede que se haya movido. Prueba con el buscador o vuelve al inicio.</p><p><button class="btn btn-primary" type="button" data-open-search>${icon("search", 18)} Buscar</button> <a class="btn btn-ghost" href="/">Ir al inicio</a></p></div>` }).replace(/data-root="\.\/"/, 'data-root="/"').replace(/(href|src)="(assets|feed\.xml|actualidad|evaluacion|profesionales|productos|temas|empieza-aqui|buscar|sobre-nosotros|metodologia|para-empresas|contacto|newsletter|legal)/g, '$1="/$2'));
 [["Actualidad", "actualidad/"], ["Productos", "productos/"], ["Recursos y apoyo", "profesionales/"], ["Evaluación", "evaluacion/"], ["Temas de la A a la Z", "temas/"], ["Quiénes somos", "sobre-nosotros/"], ["Contacto", "contacto/"], ["Newsletter semanal", "newsletter/"], ["Para empresas y profesionales", "para-empresas/"]].forEach(([t, u]) => sx("g", t, u, "Sección del portal", [t], "Página"));
 write("assets/search.json", JSON.stringify(searchIndex));
-const urls = ["", "actualidad/", "productos/", "profesionales/", "evaluacion/", "temas/", "buscar/", "empieza-aqui/", "sobre-nosotros/", "metodologia/", "para-empresas/", "contacto/", "newsletter/", ...articleCats.map(c => `actualidad/${slug(c)}/`), ...productCats.map(c => `productos/${slug(c)}/`), ...serviceCats.map(c => `profesionales/${slug(c)}/`), ...articles.map(a => `actualidad/${a.slug}/`), ...topics.map(t => `temas/${t.slug}/`), ...legalPages(cfg).map(l => `legal/${l.slug}/`), "cerca-de-ti/", ...CCAA.filter(c => pros.some(x => x.ccaa === c)).map(c => `cerca-de-ti/${slug(c)}/`)];
+const urls = ["", "actualidad/", "productos/", "profesionales/", "evaluacion/", "temas/", "buscar/", "empieza-aqui/", "sobre-nosotros/", "metodologia/", "para-empresas/", "contacto/", "newsletter/", ...articleCats.map(c => `actualidad/${slug(c)}/`), ...productCats.map(c => `productos/${slug(c)}/`), ...serviceCats.map(c => `profesionales/${slug(c)}/`), ...articles.map(a => `actualidad/${a.slug}/`), ...topics.map(t => `temas/${t.slug}/`), ...legalPages(cfg).map(l => `legal/${l.slug}/`), ...(blogPosts.length ? ["actualidad/blog-cognifit/"] : []), "cerca-de-ti/", ...CCAA.filter(c => pros.some(x => x.ccaa === c)).map(c => `cerca-de-ti/${slug(c)}/`)];
 write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `<url><loc>${cfg.baseUrl}/${u}</loc><lastmod>${cfg.reviewed}</lastmod></url>`).join("\n")}\n</urlset>\n`);
 write("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${cfg.baseUrl}/sitemap.xml\n`);
 write("CNAME", cfg.domain + "\n");

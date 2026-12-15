@@ -354,3 +354,7 @@ footer .logo small{color:#8fb0ab}
 .nav a.nav-hot .hot-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 60%,transparent);animation:hot-pulse 1.6s ease-out infinite}
 @keyframes hot-pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 60%,transparent)}70%{box-shadow:0 0 0 8px transparent}100%{box-shadow:0 0 0 0 transparent}}
 @media(prefers-reduced-motion:reduce){.nav a.nav-hot .hot-dot{animation:none}}
+
+/* Blog de CogniFit */
+.blog-card .blog-img{width:calc(100% + 44px);max-width:none;margin:-22px -22px 4px;aspect-ratio:16/9;object-fit:cover;border-radius:var(--r) var(--r) 0 0;background:var(--soft)}
+.blog-card .foot span:last-child{font-weight:600;color:var(--accent-ink);display:inline-flex;gap:4px;align-items:center}
