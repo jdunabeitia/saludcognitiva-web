@@ -12,6 +12,7 @@ on:
         default: false
 permissions:
   contents: read
+  actions: write
 concurrency:
   group: newsletter
   cancel-in-progress: false
@@ -24,6 +25,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Mantener activa esta tarea (GitHub apaga las programadas tras 60 días sin cambios)
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/newsletter.yml/enable" || true
+        env:
+          GH_TOKEN: ${{ github.token }}
       - run: node build.mjs
       - run: node scripts/brevo-envios.mjs ${{ inputs.simular && '--simular' || '' }}
         env:
