@@ -154,6 +154,7 @@ function layout({ depth, pathname, title, description, body, jsonld = [], active
 <link rel="stylesheet" href="${L("assets/fonts.css")}">
 <link rel="stylesheet" href="${L("assets/site.css")}">
 ${jsonld.map(j => `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, "\\u003c")}</script>`).join("\n")}
+<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "bc91784c124e4b7b91eaf2bf7ee8e60b"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
 <body data-root="${"../".repeat(depth) || "./"}"${EXPLICIT ? " data-explicit" : ""}>
 <a class="skip" href="#main">Saltar al contenido</a>
