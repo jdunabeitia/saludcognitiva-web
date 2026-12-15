@@ -125,13 +125,22 @@ document.querySelectorAll("[data-filter-list]").forEach(box => {
   const empty = document.getElementById(box.id + "-empty");
   items.forEach(it => it._x = fold(it.textContent + " " + (it.dataset.kw || "")));
   let chipVal = "";
+  const chipKey = chips[0]?.dataset.chipKey || "cat";
+  items.forEach((it, i) => it._i = i);
+  const sorter = document.querySelector(`select[data-sort-for="${box.id}"]`);
+  const sortNow = () => {
+    const v = sorter.value;
+    const cmp = { hl: (a, b) => (b.dataset.hl || 0) - (a.dataset.hl || 0) || a._i - b._i, az: (a, b) => (a.dataset.name || "").localeCompare(b.dataset.name || ""), za: (a, b) => (b.dataset.name || "").localeCompare(a.dataset.name || "") }[v];
+    [...items].sort(cmp).forEach(it => box.appendChild(it));
+  };
+  sorter?.addEventListener("change", sortNow);
   const run = () => {
     const ts = terms(q?.value || "");
     let n = 0;
     for (const it of items) {
       let ok = ts.every(t => it._x.includes(t));
       for (const s of selects) if (s.value && it.dataset[s.dataset.key] !== s.value) ok = false;
-      if (chipVal && it.dataset.cat !== chipVal) ok = false;
+      if (chipVal && it.dataset[chipKey] !== chipVal) ok = false;
       it.hidden = !ok;
       if (ok) n++;
     }
@@ -149,6 +158,7 @@ document.querySelectorAll("[data-filter-list]").forEach(box => {
   if (params.get("q") && q) q.value = params.get("q");
   const pre = params.get("cat") || (location.hash.length > 1 ? decodeURIComponent(location.hash.slice(1)) : "");
   if (pre) { const c = chips.find(x => x.dataset.val === pre || x.dataset.slug === pre); if (c) c.click(); }
+  if (sorter) sortNow();
   run();
 });
 
@@ -164,6 +174,9 @@ document.addEventListener("click", e => {
   dlg.querySelector(".dlg-sub").textContent = d.sub;
   dlg.querySelector(".dlg-desc").textContent = d.description;
   dlg.querySelector(".dlg-list").innerHTML = (d.list || []).map(x => `<li>${esc(x)}</li>`).join("");
+  const ev = dlg.querySelector(".dlg-evidence");
+  ev.hidden = !d.evidence;
+  ev.textContent = d.evidence ? "Qué dice la evidencia: " + d.evidence : "";
   dlg.querySelector(".dlg-facts").innerHTML = (d.facts || []).map(x => `<span class="tag">${esc(x)}</span>`).join("");
   const go = dlg.querySelector(".dlg-go");
   go.href = d.url;

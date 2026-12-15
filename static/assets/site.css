@@ -258,3 +258,18 @@ footer .logo small{color:#8fb0ab}
 @keyframes pulse{0%,100%{opacity:.7}50%{opacity:1}}
 .short-sep{display:none}
 @media(max-width:700px){.short-sep{display:inline}}
+
+/* Escaparate */
+.item{position:relative}
+.item.hl{border-color:color-mix(in srgb,var(--accent) 55%,var(--line))}
+.badge{position:absolute;top:14px;right:14px;background:var(--accent);color:#1b0a03;font:700 12px/1 Inter,sans-serif;padding:6px 10px;border-radius:999px}
+.item .good{font-size:14px;color:var(--ink)}
+.hero.shop{background:var(--deep)}
+.hero.shop .lead{color:#cdeee8;max-width:62ch}
+.tiles{grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}
+.tile{padding:18px;gap:8px}
+.tile .ico{width:44px;height:44px}
+.mosaic{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-self:center}
+.mosaic a{aspect-ratio:1;border-radius:18px;color:#fff;text-decoration:none;display:flex;flex-direction:column;justify-content:space-between;padding:14px;font:600 14px/1.2 Outfit,sans-serif;box-shadow:0 10px 30px -14px rgb(0 0 0/.5);transition:transform .15s}
+.mosaic a:hover{transform:translateY(-3px) rotate(-1deg);color:#fff}
+@media(max-width:860px){.mosaic{display:none}}
