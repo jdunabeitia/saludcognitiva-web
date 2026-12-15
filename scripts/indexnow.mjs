@@ -23,10 +23,15 @@ const changed = Object.keys(now).filter(u => prev[u] !== now[u]);
 console.log(`${Object.keys(now).length} páginas · ${changed.length} nuevas o cambiadas${simulate ? " · SIMULACIÓN" : ""}`);
 if (changed.length && !simulate) {
   for (let i = 0; i < changed.length; i += 10000) {
-    const r = await fetch("https://api.indexnow.org/indexnow", { method: "POST", headers: { "content-type": "application/json; charset=utf-8" },
-      body: JSON.stringify({ host: HOST, key: KEY, keyLocation: `https://${HOST}/${KEY}.txt`, urlList: changed.slice(i, i + 10000) }) });
-    console.log(`IndexNow: ${r.status} ${r.statusText}`);
-    if (!r.ok && r.status !== 202) { console.log(await r.text()); process.exit(0); }
+    // Tras publicar, la clave tarda unos minutos en verse en la web: se reintenta si el buscador aún no la encuentra
+    for (let attempt = 1; ; attempt++) {
+      const r = await fetch("https://api.indexnow.org/indexnow", { method: "POST", headers: { "content-type": "application/json; charset=utf-8" },
+        body: JSON.stringify({ host: HOST, key: KEY, keyLocation: `https://${HOST}/${KEY}.txt`, urlList: changed.slice(i, i + 10000) }) });
+      console.log(`IndexNow (intento ${attempt}): ${r.status} ${r.statusText}`);
+      if (r.ok) break;
+      if ([403, 429].includes(r.status) && attempt < 5) { await new Promise(s => setTimeout(s, 90000)); continue; }
+      console.log((await r.text()).slice(0, 300)); process.exit(0);
+    }
   }
 }
 if (!simulate) fs.writeFileSync(CACHE, JSON.stringify(now));
