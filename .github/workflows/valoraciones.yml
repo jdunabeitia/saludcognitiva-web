@@ -28,7 +28,7 @@ jobs:
           node-version: 22
       - run: node scripts/google-places.mjs ${{ inputs.forzar && '--forzar' || '' }}
         env:
-          GOOGLE_PLACES_KEY: ${{ secrets.GOOGLE_PLACES_KEY }}
+          GOOGLE_PLACES_KEY: ${{ secrets.GOOGLE_PLACES_KEY || secrets.GOOGLE_PLACES_API_KEY || secrets.GOOGLE_API_KEY || secrets.GOOGLE_MAPS_API_KEY || secrets.PLACES_API_KEY || vars.GOOGLE_PLACES_KEY }}
       - run: node build.mjs
       - name: Guardar y publicar si ha cambiado algo
         env:
