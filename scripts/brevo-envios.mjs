@@ -51,7 +51,7 @@ const write = async (...a) => simulate ? {} : api(...a);
 // 1. Atributos
 const attrs = new Set(((await api("/contacts/attributes")).attributes || []).map(a => a.name));
 for (const [name, type] of [["NL_ALTA", "date"], ["NL_ENVIO", "date"], ["NL_ULTIMA", "float"]])
-  if (!attrs.has(name)) { await write(`/contacts/attributes/normal/${name}`, "POST", { type }); console.log(`Atributo ${name} creado.`); }
+  if (!attrs.has(name)) { await write(`/contacts/attributes/normal/${name}`, "POST", { type }); console.log(simulate ? `Atributo ${name}: se crearía.` : `Atributo ${name} creado.`); }
 
 // 2. Contactos de la lista
 const contacts = [];
