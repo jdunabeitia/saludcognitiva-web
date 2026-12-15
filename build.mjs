@@ -107,8 +107,8 @@ const LOGO = `<svg width="38" height="38" viewBox="0 0 48 48" aria-hidden="true"
 /* ---------- maqueta común ---------- */
 const NAV = [
   ["actualidad/", "Actualidad"],
-  ["evaluacion/", "Evaluación"],
   ["cerca-de-ti/", "Cerca de ti"],
+  ["evaluacion/", "Evaluación"],
   ["profesionales/", "Recursos y apoyo"],
   ["productos/", "Productos"],
   ["temas/", "Temas"],
@@ -146,7 +146,7 @@ ${jsonld.map(j => `<script type="application/ld+json">${JSON.stringify(j).replac
 <div class="alert"><div class="wrap"><span>¿Urgencia? <span class="long">Ante un posible ictus o una emergencia, </span>llama al <a href="tel:112">112</a>. <span class="long">Si tienes pensamientos de hacerte daño, llama al </span><span class="short-sep">Apoyo emocional: </span><a href="tel:024">024</a><span class="long"> (gratis, 24 h)</span>.</span></div></div>
 <header class="top"><div class="wrap">
   <a class="logo" href="${L("")}">${LOGO}<span>Salud Cognitiva<small>saludcognitiva.es</small></span></a>
-  <nav class="nav" id="nav" aria-label="Principal">${NAV.map(([p, t]) => `<a href="${L(p)}"${active === p ? ' aria-current="page"' : ""}>${t}</a>`).join("")}</nav>
+  <nav class="nav" id="nav" aria-label="Principal">${NAV.map(([p, t]) => `<a href="${L(p)}"${active === p ? ' aria-current="page"' : ""}${p === "cerca-de-ti/" ? ' class="nav-hot"' : ""}>${p === "cerca-de-ti/" ? '<span class="hot-dot" aria-hidden="true"></span>' : ""}${t}</a>`).join("")}</nav>
   <button class="icon-btn search-trigger" type="button" data-open-search aria-label="Buscar">${icon("search", 20)}<span>Buscar</span><kbd>/</kbd></button>
   <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Menú" aria-expanded="false" aria-controls="nav">${icon("menu")}</button>
 </div></header>

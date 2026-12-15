@@ -348,3 +348,9 @@ footer .logo small{color:#8fb0ab}
 /* Ficha a la que se llega desde un enlace (ruta recomendada, buscador) */
 .item.flash{outline:3px solid var(--accent);outline-offset:3px;transition:outline-color 1.5s}
 .item .addr{font-size:14px;color:var(--mute);margin:0;display:flex;gap:6px;align-items:flex-start;flex-wrap:wrap}
+
+/* «Cerca de ti» resaltado en el menú: en negrita, color de acento y un punto que late */
+.nav a.nav-hot{font-weight:700;color:var(--accent-ink,#c2410c);display:inline-flex;align-items:center;gap:7px}
+.nav a.nav-hot .hot-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 60%,transparent);animation:hot-pulse 1.6s ease-out infinite}
+@keyframes hot-pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 60%,transparent)}70%{box-shadow:0 0 0 8px transparent}100%{box-shadow:0 0 0 0 transparent}}
+@media(prefers-reduced-motion:reduce){.nav a.nav-hot .hot-dot{animation:none}}
