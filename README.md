@@ -72,4 +72,4 @@ de actividades de tratamiento, en [`docs/registro-actividades-tratamiento.md`](d
 | Publicar en GitHub Pages | Cada cambio | Genera la web y la publica en saludcognitiva.es. |
 | Newsletter semanal | Cada hora | Apunta las altas nuevas y envía la edición que le toca a cada suscriptor (Brevo). |
 | Revisar enlaces | Cada lunes | Comprueba todos los enlaces; retira las fichas con enlace roto (`data/enlaces-rotos.json`) y las recupera si vuelven a funcionar. |
-| Incorporar novedades | Días 1 y 15 | Claude busca productos, servicios y profesionales nuevos (`scripts/incorporaciones/INSTRUCCIONES.md`); un validador los filtra y se publican. Registro en `docs/incorporaciones.md`. Necesita el secreto `ANTHROPIC_API_KEY`. |
+| Incorporar novedades | Días 1 y 15 | Claude busca productos, servicios y profesionales nuevos (`scripts/incorporaciones/INSTRUCCIONES.md`); un validador los filtra y se publican. Registro en `docs/incorporaciones.md`. Lo hace una tarea programada de Claude dentro del plan (sin coste aparte), que sube una rama `novedades/AAAA-MM-DD`; el workflow la valida y la lleva a main. |

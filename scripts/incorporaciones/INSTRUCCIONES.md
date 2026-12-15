@@ -65,4 +65,4 @@ visto tú.
 
 ## Al terminar
 Ejecuta `node scripts/incorporaciones/validar.mjs AAAA-MM-DD --solo-formato` (con la fecha de hoy) y corrige lo que
-indique. Después, `node build.mjs` debe terminar sin errores. No hagas commits: el flujo los hace después de validar.
+indique. Después, `node build.mjs` debe terminar sin errores. Después haz un commit solo con esos ficheros en la rama `novedades/AAAA-MM-DD` y súbela (nunca a main): el workflow «Incorporar novedades» valida los enlaces, descarta lo que falle y lo publica.
