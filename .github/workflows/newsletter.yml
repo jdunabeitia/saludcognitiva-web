@@ -1,0 +1,35 @@
+name: Newsletter quincenal
+# Los días 1 y 16 a las 06:00 UTC (07:00 u 08:00 en la España peninsular) prepara la edición en Brevo.
+# Circuito y configuración: docs/newsletter.md.
+on:
+  schedule:
+    - cron: "0 6 1,16 * *"
+  workflow_dispatch:
+    inputs:
+      envio:
+        description: "borrador (prueba al equipo) o auto (envío a la lista)"
+        default: borrador
+        type: choice
+        options: [borrador, auto]
+permissions:
+  contents: read
+concurrency:
+  group: newsletter
+  cancel-in-progress: false
+jobs:
+  campana:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node build.mjs
+      - run: node scripts/brevo-campana.mjs
+        env:
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+          BREVO_PRUEBAS: ${{ secrets.BREVO_PRUEBAS }}
+          BREVO_LIST_ID: ${{ vars.BREVO_LIST_ID }}
+          BREVO_SENDER_EMAIL: ${{ vars.BREVO_SENDER_EMAIL }}
+          BREVO_SENDER_NAME: ${{ vars.BREVO_SENDER_NAME }}
+          BREVO_ENVIO: ${{ inputs.envio || vars.BREVO_ENVIO || 'borrador' }}

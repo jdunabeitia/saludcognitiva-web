@@ -207,16 +207,36 @@ document.querySelectorAll("[data-copy]").forEach(b => b.addEventListener("click"
   try { await navigator.clipboard.writeText(b.dataset.copy || location.href); b.textContent = "Enlace copiado"; } catch { b.textContent = "Copia la dirección del navegador"; }
 }));
 
-/* Newsletter: sin servidor todavía; se apunta por correo */
-document.querySelectorAll("form[data-news]").forEach(f => f.addEventListener("submit", e => {
+/* Newsletter: alta con doble confirmación en Brevo. Sin Brevo configurado, el alta se pide por correo. */
+document.querySelectorAll("form[data-news]").forEach(f => f.addEventListener("submit", async e => {
   e.preventDefault();
-  const mail = f.querySelector("input[type=email]").value.trim();
-  const msg = f.parentElement.querySelector(".news-msg");
-  if (!/^\S+@\S+\.\S+$/.test(mail)) { msg.textContent = "Escribe un correo válido."; return; }
-  const to = f.dataset.news;
-  const href = `mailto:${to}?subject=${encodeURIComponent("Alta en la newsletter de Salud Cognitiva")}&body=${encodeURIComponent("Quiero recibir la newsletter en: " + mail)}`;
-  msg.innerHTML = `Para completar el alta, envíanos el correo que se acaba de preparar. Si no se abre, escribe a <b>${esc(to)}</b> con el asunto «Alta newsletter».`;
-  location.href = href;
+  const msg = f.querySelector(".news-msg");
+  const name = f.elements.FIRSTNAME.value.trim();
+  const mail = f.elements.EMAIL.value.trim();
+  const ok = f.elements.OPT_IN.checked;
+  const say = (t, bad) => { msg.textContent = t; msg.classList.toggle("bad", !!bad); };
+  if (f.elements.email_address_check.value) return;                 // robot: se ignora en silencio
+  if (!name) { say("Escribe tu nombre.", 1); f.elements.FIRSTNAME.focus(); return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)) { say("Escribe un correo válido.", 1); f.elements.EMAIL.focus(); return; }
+  if (!ok) { say("Para apuntarte tienes que marcar la casilla de consentimiento.", 1); f.elements.OPT_IN.focus(); return; }
+  const action = f.getAttribute("action");
+  if (!action) {
+    const to = f.dataset.news;
+    const body = `Quiero recibir la newsletter quincenal.\nNombre: ${name}\nCorreo: ${mail}\nHe leído la política de privacidad y doy mi consentimiento (versión ${f.dataset.consent}).`;
+    say(`Para completar el alta, envíanos el correo que se acaba de preparar. Si no se abre, escribe a ${to} con el asunto «Alta newsletter».`);
+    location.href = `mailto:${to}?subject=${encodeURIComponent("Alta en la newsletter")}&body=${encodeURIComponent(body)}`;
+    return;
+  }
+  const btn = f.querySelector("button[type=submit]");
+  btn.disabled = true; say("Enviando…");
+  try {
+    await fetch(action, { method: "POST", body: new FormData(f), mode: "no-cors" });
+    f.classList.add("sent");
+    f.innerHTML = `<div class="nf-sent"><b>¡Casi está, ${esc(name)}!</b><p>Te hemos enviado un correo a <b>${esc(mail)}</b>. Pulsa el botón de confirmación que contiene para completar el alta. Si no lo ves en unos minutos, mira en spam o en promociones.</p></div>`;
+  } catch {
+    btn.disabled = false;
+    say("No hemos podido conectar. Comprueba tu conexión e inténtalo de nuevo.", 1);
+  }
 }));
 
 /* Aviso de cookies: el sitio no usa cookies de seguimiento */

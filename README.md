@@ -56,3 +56,11 @@ Los temas, el buscador, el mapa del sitio y el RSS se generan solos a partir de 
 Pages en un repositorio privado necesita un plan de pago de GitHub; con un repositorio público es gratis.
 
 **Opción B · Alojamiento web de IONOS.** `node build.mjs` y subir el contenido de `dist/` a la raíz del espacio web por SFTP. El fichero `404.html` sirve de página de error (configurarlo en IONOS si no lo toma solo).
+
+## Newsletter quincenal
+
+El formulario de alta está en la portada, en cada sección y en `/newsletter/`. Las altas van a **Brevo** con
+doble confirmación, y la edición se prepara sola los días 1 y 16 (GitHub Actions, «Newsletter quincenal»).
+El circuito completo, la configuración inicial y la lista de comprobación legal están en
+[`docs/newsletter.md`](docs/newsletter.md). El registro de actividades de tratamiento, en
+[`docs/registro-actividades-tratamiento.md`](docs/registro-actividades-tratamiento.md).

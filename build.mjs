@@ -4,6 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import cfg from "./site.config.mjs";
 import { legalPages } from "./src/legal.mjs";
+import { editionFor, pickEdition, emailHtml, subjectFor, preheaderFor } from "./src/newsletter.mjs";
 import { partnerProducts, partnerServices, partnerEvaluation } from "./data/partner-cognifit.mjs";
 
 const EXPLICIT = process.argv.includes("--explicit");
@@ -109,7 +110,7 @@ function layout({ depth, pathname, title, description, body, jsonld = [], active
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(fullTitle)}</title>
 <meta name="claude:search" content="Portal en español sobre salud cognitiva: resúmenes de fuentes oficiales con buscador por temas, directorio de evaluación, profesionales y productos relacionados con la memoria, la atención y el cerebro. Diseño verde azulado con acentos coral.">
-<meta name="description" content="${esc(description)}">
+<meta name="description" content="${esc(description)}">${/^newsletter\/.+/.test(pathname) ? '\n<meta name="robots" content="noindex">' : ""}
 <link rel="canonical" href="${esc(canonical)}">
 <meta property="og:type" content="${type}">
 <meta property="og:site_name" content="${esc(cfg.siteName)}">
@@ -145,7 +146,7 @@ ${body}
       <p style="font-size:13px">Un proyecto de ${esc(cfg.company.name)}.</p>
     </div>
     <div><h3>Explora</h3>${NAV.map(([p, t]) => `<a href="${L(p)}">${t}</a>`).join("")}<a href="${L("buscar/")}">Buscador</a></div>
-    <div><h3>Sobre el portal</h3><a href="${L("sobre-nosotros/")}">Quiénes somos</a><a href="${L("metodologia/")}">Cómo seleccionamos</a><a href="${L("para-empresas/")}">Empresas y profesionales</a><a href="${L("contacto/")}">Contacto</a><a href="${L("feed.xml")}">RSS</a></div>
+    <div><h3>Sobre el portal</h3><a href="${L("sobre-nosotros/")}">Quiénes somos</a><a href="${L("metodologia/")}">Cómo seleccionamos</a><a href="${L("para-empresas/")}">Empresas y profesionales</a><a href="${L("contacto/")}">Contacto</a><a href="${L("newsletter/")}">Newsletter</a><a href="${L("feed.xml")}">RSS</a></div>
     <div><h3>Legal</h3>${legalPages(cfg).map(p => `<a href="${L(`legal/${p.slug}/`)}">${esc(p.short)}</a>`).join("")}</div>
   </div>
   <div class="legal"><span>© ${new Date(cfg.reviewed).getFullYear()} ${esc(cfg.company.name)}. Todos los derechos reservados.</span><span>La información de este sitio es divulgativa y no sustituye la consulta con un profesional sanitario.</span></div>
@@ -259,9 +260,29 @@ function listPage({ id, placeholder, chips, selects, items, emptyText }) {
 </div></div>
 <div class="wrap"><div class="grid" id="${id}" data-filter-list data-input="${id}-q">${items}</div><div class="empty" id="${id}-empty" hidden>${emptyText}</div></div>`;
 }
+const NL = cfg.newsletter || {};
+const newsForm = (depth, dark = false) => `<form class="news-form${dark ? " on-dark" : ""}" method="post" action="${esc(NL.formAction || "")}" data-news="${esc(cfg.email)}" data-consent="${esc(NL.consentVersion || "")}" novalidate>
+  <div class="nf-row">
+    <label class="nf-field"><span>Nombre</span><input name="FIRSTNAME" required autocomplete="given-name" maxlength="60" placeholder="Tu nombre"></label>
+    <label class="nf-field"><span>Correo electrónico</span><input name="EMAIL" type="email" required autocomplete="email" maxlength="120" placeholder="tu@correo.com"></label>
+  </div>
+  <label class="nf-check"><input type="checkbox" name="OPT_IN" value="1" required><span>Quiero recibir la newsletter quincenal de ${esc(cfg.siteName)}, que puede incluir contenido de nuestro socio destacado, siempre señalado como patrocinado. Tengo 14 años o más y he leído la <a href="${link(depth, "legal/privacidad/")}">política de privacidad</a>.</span></label>
+  <input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" class="nf-hp" aria-hidden="true">
+  <input type="hidden" name="locale" value="es"><input type="hidden" name="html_type" value="simple">
+  <button class="btn btn-primary" type="submit">Quiero recibirla</button>
+  <p class="news-msg" aria-live="polite"></p>
+  <details class="nf-info"><summary>Información básica sobre protección de datos</summary><dl>
+    <dt>Responsable</dt><dd>${esc(cfg.company.name)}</dd>
+    <dt>Finalidad</dt><dd>Enviarte la newsletter quincenal (${esc(NL.days || "dos veces al mes")}) y gestionar tu alta y tu baja.</dd>
+    <dt>Legitimación</dt><dd>Tu consentimiento, que confirmas desde tu correo y puedes retirar en cualquier momento.</dd>
+    <dt>Destinatarios</dt><dd>${esc(NL.provider || "Nuestro proveedor de envío")}, como encargado del tratamiento. No cedemos ni vendemos tus datos.</dd>
+    <dt>Derechos</dt><dd>Acceso, rectificación, supresión, oposición, limitación y portabilidad en ${esc(cfg.company.dpoEmail)}. Baja en un clic desde cada correo.</dd>
+    <dt>Más información</dt><dd><a href="${link(depth, "legal/privacidad/")}">Política de privacidad</a>.</dd>
+  </dl></details>
+</form>`;
 const ctaNews = depth => `<section class="band"><div class="wrap"><div class="cta">
-  <div><h2>Una dosis semanal de salud cognitiva</h2><p>Lo más relevante de la semana, resumido en cinco minutos: estudios, recursos para evaluarte y consejos prácticos. Sin publicidad invasiva.</p><p class="small">Al apuntarte aceptas la <a style="color:#fff" href="${link(depth, "legal/privacidad/")}">política de privacidad</a>. Puedes darte de baja cuando quieras.</p></div>
-  <div><form class="news" data-news="${esc(cfg.email)}"><input type="email" required placeholder="tu@correo.com" aria-label="Tu correo electrónico"><button class="btn btn-primary" type="submit">Apuntarme</button></form><p class="news-msg small" aria-live="polite" style="margin-top:10px"></p></div>
+  <div><h2>Tu quincena de salud cognitiva</h2><p>Dos veces al mes, en cinco minutos: lo más importante sobre memoria y cerebro con enlace a la fuente oficial, un recurso para evaluarte y una idea para llevar a la práctica.</p><p class="small">Gratis. Confirmas tu alta desde tu correo y te das de baja con un clic. <a style="color:#fff" href="${link(depth, "newsletter/")}">Qué recibirás</a>.</p></div>
+  <div>${newsForm(depth, true)}</div>
 </div></div></section>`;
 
 /* ---------- socio destacado ---------- */
@@ -585,11 +606,54 @@ prosePage("contacto/", "Contacto", "Dudas, sugerencias, correcciones o colaborac
 <p class="note">Ante una emergencia, llama al 112. Si tienes pensamientos de hacerte daño, llama al 024 (gratuito y disponible las 24 horas).</p>`);
 for (const lp of legalPages(cfg)) prosePage(`legal/${lp.slug}/`, lp.title, lp.intro, lp.html);
 
+/* ---------- newsletter ---------- */
+{
+  const ed = pickEdition({ articles, evaluation, products, ideas: await load("newsletter-ideas.mjs"), date: new Date(), start: NL.start });
+  write("newsletter/ultima/index.html", emailHtml(ed, cfg, { forWeb: true }));
+  write("newsletter/edicion-email.html", emailHtml(ed, cfg));
+  write("newsletter/edicion.json", JSON.stringify({ number: ed.number, date: ed.iso, label: ed.label, subject: subjectFor(ed), preheader: preheaderFor(ed) }, null, 2));
+  const d = 1;
+  const what = [
+    ["book", "Lo más importante de la quincena", "Cuatro resúmenes de estudios y guías de organismos oficiales, en lenguaje claro y con enlace a la fuente."],
+    ["leaf", "Una idea práctica", "Un hábito concreto respaldado por la evidencia para cuidar la memoria, la atención o el sueño."],
+    ["check", "Un recurso para evaluarte", "Un test, cuestionario o servicio en español, con quién lo ofrece, cuánto cuesta y cómo acceder."],
+    ["bag", "Del escaparate", "Tres productos o herramientas seleccionados por criterio editorial. Nadie paga por aparecer."],
+    ["target", "Nuestro socio destacado", "Un espacio de CogniFit, siempre señalado como contenido patrocinado."],
+  ];
+  const body = `<div class="page-head"><div class="wrap">${crumbs(d, [["", "Newsletter"]])}<h1>La newsletter de ${esc(cfg.siteName)}</h1><p>Lo que necesitas saber sobre salud cognitiva, ${esc(NL.days || "dos veces al mes")}, en cinco minutos de lectura. Gratis y sin letra pequeña.</p></div></div>
+<div class="wrap nl-page">
+  <div class="nl-grid">
+    <div>
+      <h2>Qué recibirás</h2>
+      <div class="nl-what">${what.map(([ic, t, x]) => `<div class="nl-item"><span class="ico">${icon(I[ic] ? ic : "book", 20)}</span><div><h3>${t}</h3><p>${x}</p></div></div>`).join("")}</div>
+      <h2>Cómo funciona</h2>
+      <ol class="nl-steps"><li><b>Te apuntas</b> con tu nombre y tu correo.</li><li><b>Confirmas</b> pulsando el botón del correo que te enviamos. Sin ese clic no te escribiremos nunca.</li><li><b>La recibes</b> ${esc(NL.days || "dos veces al mes")}, por la mañana.</li><li><b>Te vas cuando quieras</b>: cada correo trae un enlace de baja de un clic.</li></ol>
+      <p><a class="btn btn-ghost" href="${link(d, "newsletter/ultima/")}" target="_blank" rel="noopener">Ver un ejemplo de la newsletter ${icon("ext", 16)}</a></p>
+    </div>
+    <div class="nl-card" id="alta"><h2>Apúntate</h2>${newsForm(d)}</div>
+  </div>
+  <h2>Preguntas frecuentes</h2>
+  <div class="faq">
+    <details><summary>¿Cuánto cuesta?</summary><p>Nada. La newsletter es gratuita.</p></details>
+    <details><summary>¿Qué hacéis con mis datos?</summary><p>Solo usamos tu nombre y tu correo para enviarte la newsletter. Se guardan en ${esc(NL.provider || "nuestro proveedor de envío")}, que actúa por cuenta de ${esc(cfg.company.name)} con contrato de encargado del tratamiento. No los cedemos ni los vendemos a nadie, tampoco a nuestro socio destacado.</p></details>
+    <details><summary>¿Por qué tengo que confirmar el alta?</summary><p>Para asegurarnos de que el correo es tuyo y de que nadie te apunta sin permiso. Si no confirmas, tus datos se borran.</p></details>
+    <details><summary>¿Medís si abro los correos?</summary><p>Nuestro proveedor registra si se abre el correo y qué enlaces se pulsan, solo para saber qué contenidos interesan. Puedes evitarlo bloqueando las imágenes en tu programa de correo. Lo explicamos en la política de privacidad.</p></details>
+    <details><summary>¿Cómo me doy de baja?</summary><p>Con el enlace «Darme de baja» que aparece al final de cada correo, o escribiendo a ${esc(cfg.company.dpoEmail)}. La baja es inmediata.</p></details>
+    <details><summary>¿Me daréis consejo médico?</summary><p>No. La newsletter es divulgativa y no sustituye la consulta con un profesional sanitario. Por favor, no nos envíes información sobre tu salud.</p></details>
+  </div>
+</div>`;
+  write("newsletter/index.html", layout({ depth: d, pathname: "newsletter/", title: "Newsletter quincenal", description: `Apúntate gratis a la newsletter de ${cfg.siteName}: lo más importante sobre memoria y salud del cerebro, ${NL.days || "dos veces al mes"}.`, body }));
+  const small = (p, title, text, extra = "") => write(p + "index.html", layout({ depth: 2, pathname: p, title, description: text, body: `<div class="wrap nl-done"><span class="nl-done-ico">${icon("check", 34)}</span><h1>${esc(title)}</h1><p>${text}</p>${extra}<p><a class="btn btn-primary" href="${link(2, "actualidad/")}">Ir a la actualidad</a> <a class="btn btn-ghost" href="${link(2, "")}">Volver al inicio</a></p></div>` }));
+  small("newsletter/revisa-tu-correo/", "Revisa tu correo", "Te hemos enviado un mensaje para confirmar tu alta. Pulsa el botón que contiene y listo. Si no lo ves en unos minutos, mira en la carpeta de spam o de promociones.");
+  small("newsletter/confirmada/", "¡Alta confirmada!", `Ya formas parte de la newsletter de ${cfg.siteName}. La recibirás ${NL.days || "dos veces al mes"}. Gracias por tu confianza.`, `<p class="small">Puedes darte de baja cuando quieras desde cualquier correo.</p>`);
+  small("newsletter/baja/", "Te has dado de baja", "No volverás a recibir la newsletter. Solo conservamos tu correo en una lista de exclusión, para asegurarnos de no escribirte por error. Si quieres que lo borremos también, escríbenos.", `<p class="small">¿Te has equivocado? Puedes <a href="${link(2, "newsletter/")}#alta">volver a apuntarte</a>.</p>`);
+}
+
 /* ---------- 404, buscador, mapa, RSS ---------- */
-write("404.html", layout({ depth: 0, pathname: "404.html", title: "Página no encontrada", description: "La página que buscas no existe.", body: `<div class="wrap" style="padding-block:80px;text-align:center"><h1>No encontramos esta página</h1><p style="color:var(--mute)">Puede que se haya movido. Prueba con el buscador o vuelve al inicio.</p><p><button class="btn btn-primary" type="button" data-open-search>${icon("search", 18)} Buscar</button> <a class="btn btn-ghost" href="/">Ir al inicio</a></p></div>` }).replace(/data-root="\.\/"/, 'data-root="/"').replace(/(href|src)="(assets|feed\.xml|actualidad|evaluacion|profesionales|productos|temas|empieza-aqui|buscar|sobre-nosotros|metodologia|para-empresas|contacto|legal)/g, '$1="/$2'));
-[["Actualidad", "actualidad/"], ["Productos", "productos/"], ["Profesionales y servicios", "profesionales/"], ["Evaluación", "evaluacion/"], ["Temas de la A a la Z", "temas/"], ["Quiénes somos", "sobre-nosotros/"], ["Contacto", "contacto/"], ["Para empresas y profesionales", "para-empresas/"]].forEach(([t, u]) => sx("g", t, u, "Sección del portal", [t], "Página"));
+write("404.html", layout({ depth: 0, pathname: "404.html", title: "Página no encontrada", description: "La página que buscas no existe.", body: `<div class="wrap" style="padding-block:80px;text-align:center"><h1>No encontramos esta página</h1><p style="color:var(--mute)">Puede que se haya movido. Prueba con el buscador o vuelve al inicio.</p><p><button class="btn btn-primary" type="button" data-open-search>${icon("search", 18)} Buscar</button> <a class="btn btn-ghost" href="/">Ir al inicio</a></p></div>` }).replace(/data-root="\.\/"/, 'data-root="/"').replace(/(href|src)="(assets|feed\.xml|actualidad|evaluacion|profesionales|productos|temas|empieza-aqui|buscar|sobre-nosotros|metodologia|para-empresas|contacto|newsletter|legal)/g, '$1="/$2'));
+[["Actualidad", "actualidad/"], ["Productos", "productos/"], ["Profesionales y servicios", "profesionales/"], ["Evaluación", "evaluacion/"], ["Temas de la A a la Z", "temas/"], ["Quiénes somos", "sobre-nosotros/"], ["Contacto", "contacto/"], ["Newsletter quincenal", "newsletter/"], ["Para empresas y profesionales", "para-empresas/"]].forEach(([t, u]) => sx("g", t, u, "Sección del portal", [t], "Página"));
 write("assets/search.json", JSON.stringify(searchIndex));
-const urls = ["", "actualidad/", "productos/", "profesionales/", "evaluacion/", "temas/", "buscar/", "empieza-aqui/", "sobre-nosotros/", "metodologia/", "para-empresas/", "contacto/", ...articleCats.map(c => `actualidad/${slug(c)}/`), ...productCats.map(c => `productos/${slug(c)}/`), ...serviceCats.map(c => `profesionales/${slug(c)}/`), ...articles.map(a => `actualidad/${a.slug}/`), ...topics.map(t => `temas/${t.slug}/`), ...legalPages(cfg).map(l => `legal/${l.slug}/`), "cerca-de-ti/", ...CCAA.filter(c => pros.some(x => x.ccaa === c)).map(c => `cerca-de-ti/${slug(c)}/`)];
+const urls = ["", "actualidad/", "productos/", "profesionales/", "evaluacion/", "temas/", "buscar/", "empieza-aqui/", "sobre-nosotros/", "metodologia/", "para-empresas/", "contacto/", "newsletter/", ...articleCats.map(c => `actualidad/${slug(c)}/`), ...productCats.map(c => `productos/${slug(c)}/`), ...serviceCats.map(c => `profesionales/${slug(c)}/`), ...articles.map(a => `actualidad/${a.slug}/`), ...topics.map(t => `temas/${t.slug}/`), ...legalPages(cfg).map(l => `legal/${l.slug}/`), "cerca-de-ti/", ...CCAA.filter(c => pros.some(x => x.ccaa === c)).map(c => `cerca-de-ti/${slug(c)}/`)];
 write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `<url><loc>${cfg.baseUrl}/${u}</loc><lastmod>${cfg.reviewed}</lastmod></url>`).join("\n")}\n</urlset>\n`);
 write("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${cfg.baseUrl}/sitemap.xml\n`);
 write("CNAME", cfg.domain + "\n");
