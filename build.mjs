@@ -142,10 +142,12 @@ function layout({ depth, pathname, title, description, body, jsonld = [], active
 <meta name="twitter:description" content="${esc(description)}">
 <meta name="twitter:image" content="${cfg.baseUrl}/assets/og.jpg">
 <meta name="theme-color" content="#0d6b63">
-<link rel="icon" href="${L("favicon.ico")}" sizes="48x48">
-<link rel="icon" href="${L("assets/favicon.svg")}" type="image/svg+xml">
-<link rel="icon" href="${L("assets/icons/favicon-32.png")}" type="image/png" sizes="32x32">
-<link rel="apple-touch-icon" href="${L("assets/icons/apple-touch-icon.png")}">
+<link rel="icon" href="${L("assets/icons/favicon-32.png")}?v=2" type="image/png" sizes="32x32">
+<link rel="icon" href="${L("assets/icons/favicon-48.png")}?v=2" type="image/png" sizes="48x48">
+<link rel="icon" href="${L("assets/favicon.svg")}?v=2" type="image/svg+xml">
+<link rel="shortcut icon" href="${L("favicon.ico")}?v=2">
+<link rel="apple-touch-icon" sizes="180x180" href="${L("assets/icons/apple-touch-icon.png")}?v=2">
+<link rel="mask-icon" href="${L("assets/favicon.svg")}?v=2" color="#0d6b63">
 <link rel="manifest" href="${L("site.webmanifest")}">
 <link rel="alternate" type="application/rss+xml" title="Actualidad · ${esc(cfg.siteName)}" href="${L("feed.xml")}">
 <link rel="preload" href="${L("assets/fonts/inter.woff2")}" as="font" type="font/woff2" crossorigin>
