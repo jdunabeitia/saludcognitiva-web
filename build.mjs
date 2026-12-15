@@ -15,7 +15,9 @@ const loadAll = async prefix => { const out = []; for (const f of fs.readdirSync
 const dedupe = (list, key) => { const seen = new Set(); return list.filter(x => { const k = key(x); if (seen.has(k)) return false; seen.add(k); return true; }); };
 const normName = x => (x.name || "").toString().normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "");
 const PRODUCT_TARGET = 1001;
-const products = dedupe(dedupe([...partnerProducts, ...await loadAll("products")], x => normName(x) + "/" + normName({ name: x.brand })), x => x.id).filter(x => x.partner || !/^cognifit$/i.test(x.brand || "")).slice(0, PRODUCT_TARGET);
+// Fichas retiradas por decisión editorial (contenido sin respaldo científico, etc.)
+const EXCLUDED = new Set(["w2a-gaia"]);
+const products = dedupe(dedupe([...partnerProducts, ...await loadAll("products")], x => normName(x) + "/" + normName({ name: x.brand })), x => x.id).filter(x => !EXCLUDED.has(x.id) && (x.partner || !/^cognifit$/i.test(x.brand || "")));
 const services = dedupe(dedupe([...partnerServices, ...await loadAll("services")], normName), x => x.id);
 const MAX_TOPICS = process.argv.includes("--max-topics") ? +process.argv[process.argv.indexOf("--max-topics") + 1] : Infinity;
 const evaluation = dedupe([...partnerEvaluation, ...await load("evaluation.mjs")], x => x.id);
@@ -465,18 +467,22 @@ ${listPage({ id: "evals", placeholder: "Busca: memoria, TDAH, test en línea, un
 {
   const SPECS = ["Psicología", "Neuropsicología", "Coaching"];
   const stars = r => { const full = Math.round(r * 2) / 2; return `<span class="stars" aria-hidden="true">${[1, 2, 3, 4, 5].map(i => `<i class="${full >= i ? "f" : full >= i - .5 ? "h" : ""}"></i>`).join("")}</span>`; };
+  const DIRS = { "doctoralia.es": "Doctoralia", "topdoctors.es": "Topdoctors", "psicologiaymente.com": "Psicología y Mente", "masquemedicos.com": "Masquemedicos", "trustlocal.es": "TrustLocal", "paxinasgalegas.es": "Páxinas Galegas", "cronoshare.com": "Cronoshare", "psicologos.com": "Psicologos.com", "terapeutica.es": "Terapeutica", "paginasamarillas.es": "Páginas Amarillas", "malt.es": "Malt", "mallorca.com": "Mallorca.com", "infoisinfo.es": "Infoisinfo", "habitissimo.es": "Habitissimo", "psiquiatria.com": "Psiquiatria.com", "psychologytoday.com": "Psychology Today" };
+  const urlCount = {}; pros.forEach(x => urlCount[x.url] = (urlCount[x.url] || 0) + 1);
+  const ctaFor = x => { const h = host(x.url); const d = Object.keys(DIRS).find(k => h.endsWith(k)); if (urlCount[x.url] > 1) return d ? `Ver en ${DIRS[d]}` : "Ver el listado"; return d ? `Ver ficha en ${DIRS[d]}` : "Visitar su web"; };
   const proCard = x => {
     const specs = x.specialties || [];
     return `<article class="item pro" id="${esc(x.id)}" data-item data-cat="${esc(specs[0] || "")}" data-spec="${esc(specs.join(" "))}" data-city="${esc(x.city || "")}" data-mod="${esc(x.modality || "")}" data-name="${esc(fold(x.name))}" data-hl="${x.score.toFixed(3)}" data-kw="${esc(specs.join(" ") + " " + (x.services || []).join(" ") + " " + x.city)}">
   <div class="row">${coverOf(x.name, colorFor(SPECS, specs[0]))}<div><h3>${esc(x.name)}</h3><div class="brand">${esc(x.kind || "")} · ${esc(x.city || "")}</div></div></div>
-  ${x.rating ? `<div class="rating">${stars(x.rating)}<b>${String(x.rating).replace(".", ",")}</b><span>${x.reviews ? `${x.reviews} opiniones` : "opiniones"} en ${esc(x.ratingSource || "")}</span></div>` : `<div class="rating none">Sin valoraciones públicas recogidas</div>`}
+  ${x.rating ? `<div class="rating">${stars(x.rating)}<b>${String(x.rating).replace(".", ",")}</b><span>${x.reviews ? `${x.reviews} opiniones` : "opiniones"} en ${esc(x.ratingSource || "")}</span></div>` : x.reviews && x.ratingSource ? `<div class="rating none">${x.reviews} opiniones en ${esc(x.ratingSource)}</div>` : `<div class="rating none">Sin valoraciones públicas recogidas</div>`}
   <p>${esc(x.summary)}</p>
   ${(x.services || []).length ? `<ul>${x.services.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
   <div class="facts">${specs.map(t => `<span class="tag alt">${esc(t)}</span>`).join("")}<span class="tag">${esc(x.modality || "Presencial")}</span></div>
-  <div class="actions"><a class="btn btn-primary btn-sm" href="${esc(x.url)}" target="_blank" rel="noopener nofollow">Contactar ${icon("ext", 16)}</a>${x.mapsUrl ? `<a class="btn btn-ghost btn-sm" href="${esc(x.mapsUrl)}" target="_blank" rel="noopener nofollow">Ver en Google Maps</a>` : ""}</div>
+  <div class="actions"><a class="btn btn-primary btn-sm" href="${esc(x.url)}" target="_blank" rel="noopener nofollow">${ctaFor(x)} ${icon("ext", 16)}</a>${x.mapsUrl ? `<a class="btn btn-ghost btn-sm" href="${esc(x.mapsUrl)}" target="_blank" rel="noopener nofollow">Ver en Google Maps</a>` : ""}</div>
 </article>`;
   };
   const present = CCAA.filter(c => pros.some(x => x.ccaa === c));
+  const en = c => ({ "Comunidad de Madrid": "la Comunidad de Madrid", "Comunitat Valenciana": "la Comunitat Valenciana", "Región de Murcia": "la Región de Murcia", "Illes Balears": "las Illes Balears" })[c] || c;
   const note = d => `<section class="band"><div class="wrap"><p class="note">Ordenamos por valoración ponderada: una nota con muchas opiniones pesa más que un 5 con pocas. Indicamos siempre de dónde sale cada nota (Google, Doctoralia, Topdoctors…). Los resúmenes se basan en la información pública de cada centro. Antes de pedir cita, comprueba que el profesional está colegiado. ¿Eres profesional y no apareces, o quieres corregir tu ficha? <a href="${link(d, "para-empresas/")}">Escríbenos</a>.</p></div></section>`;
   const sortSelPro = id => `<select data-sort-for="${id}" aria-label="Ordenar"><option value="hl">Orden: mejor valorados</option><option value="az">Orden: A-Z</option></select>`;
   const hub = `<section class="hero shop"><div class="wrap" style="padding-block:44px 48px"><div>${crumbs(1, [["", "Cerca de ti"]]).replace('class="crumbs"', 'class="crumbs" style="color:#bfe9e2"')}<h1 style="max-width:18ch">Psicología, neuropsicología y coaching cerca de ti</h1><p class="lead">${pros.length} centros y profesionales en ${present.length} comunidades autónomas, ordenados por valoración, con su resumen y enlace directo para contactar.</p>
@@ -494,12 +500,12 @@ ${note(1)}`;
     const list = pros.filter(x => x.ccaa === c);
     const p = `cerca-de-ti/${slug(c)}/`;
     const id = "dir";
-    const body = `<div class="page-head"><div class="wrap">${crumbs(2, [["cerca-de-ti/", "Cerca de ti"], ["", c]])}<h1>Psicología, neuropsicología y coaching en ${esc(c)}</h1><p>${list.length} centros y profesionales en ${uniq(list.map(x => x.city)).length} localidades, ordenados por valoración.</p></div></div>
+    const body = `<div class="page-head"><div class="wrap">${crumbs(2, [["cerca-de-ti/", "Cerca de ti"], ["", c]])}<h1>Psicología, neuropsicología y coaching en ${esc(en(c))}</h1><p>${list.length} centros y profesionales en ${uniq(list.map(x => x.city)).length} localidades, ordenados por valoración.</p></div></div>
 <div class="wrap" style="padding-block:22px 0"><div class="scroll">${present.map(x => `<a class="chip" href="${link(2, `cerca-de-ti/${slug(x)}/`)}"${x === c ? ' aria-pressed="true"' : ""}>${esc(x)}</a>`).join("")}</div></div>
 <div style="height:16px"></div>
 ${listPage({ id, placeholder: `Busca en ${c}: ciudad, especialidad, servicio…`, chips: `<div class="scroll" role="group" aria-label="Especialidad">${SPECS.filter(sp => list.some(x => (x.specialties || []).includes(sp))).map(sp => `<button class="chip" type="button" data-chip-for="${id}" data-chip-key="spec" data-chip-mode="has" data-val="${sp}" aria-pressed="false">${sp}</button>`).join("")}</div>`, selects: select(id, "city", "Ciudad", uniq(list.map(x => x.city)).sort()) + select(id, "mod", "Modalidad", uniq(list.map(x => x.modality || "Presencial")).sort()) + sortSelPro(id), items: list.map(proCard).join(""), emptyText: "Ningún centro coincide. Quita algún filtro." })}
 ${note(2)}`;
-    write(p + "index.html", layout({ depth: 2, pathname: p, title: `Psicólogos, neuropsicólogos y coaches en ${c}`, description: `${list.length} centros de psicología, neuropsicología y coaching en ${c}, con valoraciones, resumen y contacto.`, body, active: "cerca-de-ti/", jsonld: [breadcrumbLd([["cerca-de-ti/", "Cerca de ti"], [p, c]]), ...list.slice(0, 40).map(x => ({ "@context": "https://schema.org", "@type": "MedicalBusiness", name: x.name, url: x.url, address: { "@type": "PostalAddress", addressLocality: x.city, addressRegion: c, addressCountry: "ES" }, ...(x.rating && x.ratingSource === "Google" ? {} : {}) }))] }));
+    write(p + "index.html", layout({ depth: 2, pathname: p, title: `Psicólogos, neuropsicólogos y coaches en ${en(c)}`, description: `${list.length} centros de psicología, neuropsicología y coaching en ${en(c)}, con valoraciones, resumen y contacto.`, body, active: "cerca-de-ti/", jsonld: [breadcrumbLd([["cerca-de-ti/", "Cerca de ti"], [p, c]]), ...list.slice(0, 40).map(x => ({ "@context": "https://schema.org", "@type": "MedicalBusiness", name: x.name, url: x.url, address: { "@type": "PostalAddress", addressLocality: x.city, addressRegion: c, addressCountry: "ES" }, ...(x.rating && x.ratingSource === "Google" ? {} : {}) }))] }));
     sx("g", `Psicólogos y neuropsicólogos en ${c}`, p, `${list.length} centros y profesionales en ${c}`, [c, ...uniq(list.map(x => x.city))], "Directorio");
   }
   pros.forEach(x => sx("d", `${x.name} · ${x.city}`, `cerca-de-ti/${slug(x.ccaa)}/#${x.id}`, `${(x.specialties || []).join(", ")} · ${x.city}. ${x.summary}`, [...(x.specialties || []), x.city, x.ccaa, ...(x.services || [])], x.ccaa));
