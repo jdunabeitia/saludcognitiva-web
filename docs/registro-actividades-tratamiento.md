@@ -1,16 +1,16 @@
 # Registro de actividades de tratamiento (art. 30 RGPD) · KOGNIZIO SL
 
-Responsable: KOGNIZIO SL · NIF: _pendiente_ · Domicilio: _pendiente_ · Contacto: privacidad@saludcognitiva.es
+Responsable: KOGNIZIO SL · CIF: B06789002 · Domicilio: C/ Doctor Areilza 57, 2.º D, 48010 Bilbao (Bizkaia) · Contacto: info@saludcognitiva.es
 Última revisión: 15 de diciembre de 2026. Revisar al menos una vez al año y cada vez que cambie un tratamiento.
 
 ## 1. Newsletter de saludcognitiva.es
 
 | Campo | Contenido |
 |---|---|
-| Finalidad | Enviar la newsletter quincenal informativa de Salud Cognitiva, que incluye un espacio patrocinado del socio destacado identificado como tal; gestionar altas y bajas; medir de forma agregada aperturas y clics |
+| Finalidad | Enviar un correo de bienvenida y la newsletter semanal informativa de Salud Cognitiva, que incluye un espacio patrocinado del socio destacado identificado como tal; gestionar altas y bajas; medir de forma agregada aperturas y clics |
 | Base jurídica | Consentimiento (art. 6.1.a RGPD; art. 21 LSSI-CE), con doble confirmación |
 | Categorías de interesados | Personas de 14 años o más que se suscriben en la web |
-| Categorías de datos | Nombre, correo electrónico, fecha, hora e IP del alta y de la confirmación, estado de la suscripción, aperturas y clics |
+| Categorías de datos | Nombre, correo electrónico, fecha, hora e IP del alta y de la confirmación, fecha de bienvenida, fecha del último envío y última edición recibida, estado de la suscripción, aperturas y clics |
 | Datos especiales | Ninguno. No se piden datos de salud |
 | Destinatarios | Ninguna cesión. Encargado: Sendinblue SAS (Brevo), Francia, con contrato art. 28 RGPD |
 | Transferencias internacionales | No previstas por el responsable; las de subencargados del proveedor, según su DPA (decisiones de adecuación o cláusulas contractuales tipo) |

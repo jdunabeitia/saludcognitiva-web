@@ -1,7 +1,7 @@
-# La newsletter quincenal: el circuito completo
+# La newsletter semanal: el circuito completo
 
-Qué es, cómo funciona de punta a punta, qué hay que configurar una sola vez y qué se hace cada quincena.
-Responsable: **KOGNIZIO SL**. Proveedor de envíos: **Brevo** (Sendinblue SAS, Francia; datos en la UE).
+Responsable: **KOGNIZIO SL** (CIF B06789002). Proveedor de envíos: **Brevo** (Sendinblue SAS, Francia; datos en la UE),
+plan gratuito (300 correos al día). Dominio `saludcognitiva.es` ya autentificado en Brevo (DKIM y marca).
 
 ## 1. El circuito, de un vistazo
 
@@ -9,125 +9,111 @@ Responsable: **KOGNIZIO SL**. Proveedor de envíos: **Brevo** (Sendinblue SAS, F
  Persona en saludcognitiva.es
    │ 1. Rellena nombre + correo y marca la casilla de consentimiento (nunca premarcada)
    ▼
- Formulario de la web ──POST──▶ Brevo (formulario de alta con doble confirmación)
-   │ 2. Brevo guarda el contacto como «pendiente» y le envía el correo de confirmación
+ Formulario de la web ──POST──▶ Brevo (formulario con doble confirmación)
+   │ 2. Brevo le envía el correo «Confirma tu alta»
    ▼
  Bandeja de la persona
-   │ 3. Pulsa «Confirmar» → Brevo lo pasa a la lista «Newsletter» y guarda fecha, hora e IP (prueba del consentimiento)
-   │    y le lleva a saludcognitiva.es/newsletter/confirmada/
+   │ 3. Pulsa «Confirmar» → Brevo la añade a la lista «Newsletter Salud Cognitiva» y guarda fecha, hora e IP
+   │    (prueba del consentimiento) y la lleva a saludcognitiva.es/newsletter/confirmada/
    ▼
- Días 1 y 16, 06:00 UTC: GitHub Actions («Newsletter quincenal»)
-   │ 4. Genera la edición con el contenido del portal (src/newsletter.mjs)
-   │ 5. Crea la campaña en Brevo como BORRADOR y manda una prueba al equipo
-   ▼
- Persona del equipo (editor)
-   │ 6. Revisa la prueba y pulsa «Enviar» en Brevo  (o, si se activa el modo auto, sale sola)
+ Cada hora, GitHub Actions («Newsletter semanal», scripts/brevo-envios.mjs)
+   │ 4. A quien acaba de confirmar: correo de BIENVENIDA (en menos de una hora)
+   │ 5. A quien hace 7 días o más de su último envío: la SIGUIENTE EDICIÓN (semana 1, 2, 3…), desde las 8:00 de Madrid
+   │ 6. Nunca más de 260 correos al día; lo que no cabe sale al día siguiente, empezando por quien más espera
    ▼
  Suscriptores
-   │ 7. Reciben la newsletter. Cada correo lleva «Darme de baja» (un clic) y cabecera List-Unsubscribe
+   │ 7. Cada correo lleva «Darme de baja» (un clic) y la versión web de Brevo
    ▼
- Baja → Brevo la marca como baja al instante, deja de enviar y la persona ve saludcognitiva.es/newsletter/baja/
+ Baja → Brevo la bloquea al instante y el sistema deja de enviarle nada
 ```
 
-**Dónde viven los datos:** solo en Brevo. La web es estática: no tiene base de datos ni guarda nombres ni correos.
-El repositorio de GitHub tampoco. Nadie debe exportar la lista a hojas de cálculo ni a ordenadores personales.
+**Cada persona va a su ritmo**: la semana 1 le llega 7 días después de su bienvenida, la semana 2 a los 14, etc.
+Como las altas llegan en días distintos, los envíos se reparten solos entre los días de la semana.
+Hay 52 ediciones distintas (un año); después vuelven a empezar.
 
-## 2. Configuración inicial (una sola vez, unas 2 horas)
+**Dónde viven los datos:** solo en Brevo. La web es estática: no tiene base de datos. El repositorio de GitHub
+tampoco guarda nombres ni correos. Nadie debe exportar la lista a hojas de cálculo ni a ordenadores personales.
 
-### 2.1 Cuenta de Brevo
-1. Crear la cuenta en brevo.com **a nombre de KOGNIZIO SL** con un correo de la empresa (no personal).
-2. Activar la **verificación en dos pasos** (Ajustes de la cuenta → Seguridad). Obligatorio para todo usuario.
-3. Usuarios: solo las personas que editan la newsletter, cada una con su usuario. Nada de cuentas compartidas.
-4. **Aceptar el contrato de encargado del tratamiento (DPA)** de Brevo, en la parte legal de la cuenta, y
-   guardar una copia en PDF con la fecha. Es el contrato que exige el art. 28 RGPD.
-5. Plan: el gratuito permite 300 correos al día; con más suscriptores, el plan Starter (de pago, por volumen de
-   envíos al mes). Con más de 300 suscriptores hace falta el de pago para enviar todo el mismo día.
+**Cuánto da de sí el plan gratuito:** con una edición por persona y semana, unas **1.800 personas suscritas**
+(260 × 7). Por encima, los envíos se retrasan algún día; entonces conviene pasar al plan Starter de Brevo
+y subir `BREVO_DIARIO`.
 
-### 2.2 Dominio de envío (en IONOS, DNS)
-Para que los correos no vayan a spam y nadie pueda suplantar el dominio:
-1. En Brevo: Remitentes y dominios → añadir `saludcognitiva.es` → Brevo muestra los registros DNS.
-2. En IONOS: Dominios → saludcognitiva.es → DNS, añadir los registros que indique Brevo:
-   - el TXT de verificación de Brevo;
-   - **DKIM** (los registros que dé Brevo);
-   - **SPF**: si ya hay un TXT `v=spf1 …` (el del correo de IONOS), se añade `include:` de Brevo **al mismo registro**; nunca dos registros SPF;
-   - **DMARC**: TXT en `_dmarc.saludcognitiva.es` con `v=DMARC1; p=none; rua=mailto:privacidad@saludcognitiva.es`
-     (pasados unos meses sin problemas, `p=quarantine`).
-3. Crear el remitente `newsletter@saludcognitiva.es` (o `hola@`) con nombre «Salud Cognitiva» y verificarlo.
-   La dirección de respuesta debe ser un buzón que alguien lea.
+## 2. Configuración inicial (lo que falta)
 
-### 2.3 Lista y atributos
-1. Contactos → Listas → crear la lista **«Newsletter Salud Cognitiva»** y apuntar su número (ID).
-2. Comprobar que existen los atributos `FIRSTNAME` (nombre) y `EMAIL` (vienen de serie).
+Ya hecho: cuenta de Brevo y dominio autentificado.
 
-### 2.4 Formulario con doble confirmación
-1. Contactos → Formularios → crear formulario de suscripción vinculado a la lista anterior.
-2. Campos: Email (obligatorio) y Nombre (`FIRSTNAME`, obligatorio). Casilla de consentimiento
-   (`OPT_IN`) obligatoria. El diseño da igual: la web usa su propio formulario y solo le envía los datos.
-3. **Doble confirmación (double opt-in): activada**, con la plantilla de confirmación de Brevo en español.
-   - Asunto: «Confirma tu alta en la newsletter de Salud Cognitiva».
-   - Texto: «Hola, {{ contact.FIRSTNAME }}: pulsa el botón para empezar a recibir la newsletter quincenal de
-     Salud Cognitiva. Si no te has apuntado tú, ignora este correo y no volverás a saber de nosotros.»
-   - URL de redirección tras confirmar: `https://saludcognitiva.es/newsletter/confirmada/`.
-4. URL tras enviar el formulario (sin JavaScript): `https://saludcognitiva.es/newsletter/revisa-tu-correo/`.
-5. Página de baja: en Ajustes → la página de baja de Brevo, redirigir a `https://saludcognitiva.es/newsletter/baja/`
-   (o dejar la de Brevo en español).
-6. Compartir → «Código HTML»: copiar el valor de `action="…"` del `<form>` (del tipo
-   `https://xxxx.sibforms.com/serve/MUIF…`) y pegarlo en `site.config.mjs` → `newsletter.formAction`.
-   Subir el cambio a GitHub. Desde ese momento el formulario de la web da altas reales en Brevo.
-   **Mientras ese campo esté vacío, el formulario prepara un correo de alta a hola@saludcognitiva.es.**
+1. **Seguridad de la cuenta:** activar la verificación en dos pasos (Ajustes de la cuenta → Seguridad) y dar un
+   usuario a cada persona que la use. Nada de cuentas compartidas.
+2. **Contrato de encargado del tratamiento (DPA):** aceptarlo en la sección legal de la cuenta y guardar una copia
+   en PDF con la fecha. Es el contrato que exige el art. 28 RGPD.
+3. **Remitente:** Remitentes, dominios e IP dedicadas → Remitentes → añadir `info@saludcognitiva.es`
+   con el nombre «Salud Cognitiva».
+4. **DMARC (recomendado):** en IONOS, un registro TXT `_dmarc` con
+   `v=DMARC1; p=none; rua=mailto:info@saludcognitiva.es`. Brevo avisa si falta.
+5. **Lista:** Contactos → Listas → crear **«Newsletter Salud Cognitiva»** y apuntar su número (ID).
+6. **Formulario:** Contactos → Formularios → crear un formulario de suscripción:
+   - lista: la anterior;
+   - campos: Email y Nombre (`FIRSTNAME`), los dos obligatorios, y la casilla de consentimiento (`OPT_IN`);
+   - **doble confirmación activada**, con este correo de confirmación:
+     - asunto: «Confirma tu alta en la newsletter de Salud Cognitiva»;
+     - texto: «Hola, {{ contact.FIRSTNAME }}: pulsa el botón para empezar a recibir la newsletter semanal de
+       Salud Cognitiva. Si no te has apuntado tú, ignora este correo y no volverás a saber de nosotros.»;
+   - página tras confirmar: `https://saludcognitiva.es/newsletter/confirmada/`;
+   - página tras enviar el formulario: `https://saludcognitiva.es/newsletter/revisa-tu-correo/`;
+   - **no** activar ningún correo de bienvenida de Brevo: la bienvenida la manda el sistema.
+7. **Conectar la web:** en el formulario, Compartir → «Código HTML» → copiar el valor de `action="…"`
+   (empieza por `https://…sibforms.com/serve/`) y pegarlo en `site.config.mjs` → `newsletter.formAction`.
+   Mientras esté vacío, el formulario prepara un correo de alta dirigido a info@saludcognitiva.es.
+8. **Clave de la API:** SMTP y API → Claves API → crear una clave **solo para esto** («github-newsletter»).
+   Si Brevo tiene activada la restricción por IP, desactivarla para esta clave (GitHub cambia de IP).
+9. **GitHub** (repositorio → Settings → Secrets and variables → Actions):
+   - Secret: `BREVO_API_KEY`.
+   - Variables:
+     - `BREVO_LIST_ID`: el número de la lista;
+     - `BREVO_SENDER_EMAIL`: `info@saludcognitiva.es`;
+     - `BREVO_SENDER_NAME`: `Salud Cognitiva`;
+     - opcionales: `BREVO_DIARIO` (por defecto 260) y `BREVO_HORA` (por defecto 8).
+10. **Probar:**
+    - Actions → «Newsletter semanal» → Run workflow con «Solo mirar» marcado: dice a quién enviaría qué, sin enviar.
+    - Después, apúntate tú desde la web: la bienvenida debe llegarte en menos de una hora.
 
-### 2.5 Seguimiento de aperturas
-Brevo cuenta aperturas y clics. Está explicado en la política de privacidad y en las preguntas frecuentes.
-Si se prefiere no medir, desactivarlo en la configuración de la campaña y quitar el apartado «Medición» de
-`src/legal.mjs` y la pregunta correspondiente de la página `/newsletter/`.
+## 3. El día a día
 
-### 2.6 GitHub (envío automático)
-1. Brevo → SMTP y API → Claves API → crear una clave **solo para esta tarea** («github-newsletter»).
-2. En el repositorio: Settings → Secrets and variables → Actions:
-   - Secrets: `BREVO_API_KEY` (la clave), `BREVO_PRUEBAS` (correos del equipo que reciben la prueba, separados por comas).
-   - Variables: `BREVO_LIST_ID` (el ID de la lista), `BREVO_SENDER_EMAIL` (el remitente verificado),
-     `BREVO_SENDER_NAME` (Salud Cognitiva), `BREVO_ENVIO` (`borrador`, recomendado, o `auto`).
-3. Si en Brevo está activada la restricción de claves por IP, hay que permitir las de GitHub Actions o la llamada fallará.
-4. Probar a mano: Actions → «Newsletter quincenal» → Run workflow → `borrador`. Debe llegar la prueba.
-
-### 2.7 Fecha de la primera edición
-`site.config.mjs` → `newsletter.start` (hoy, `2027-01-01`). Antes de esa fecha la tarea no envía nada y la
-web enseña una «edición de muestra» en `/newsletter/ultima/`.
-
-## 3. Cada quincena (10 minutos)
-
-1. Los días 1 y 16 por la mañana llega al equipo la **prueba** de la edición.
-2. Leerla entera: enlaces, que ningún resumen haya quedado desfasado y que el bloque patrocinado salga marcado.
-3. Si algo no vale, se corrige en el portal (datos de `data/`) y se relanza la tarea, o se edita el borrador en Brevo.
-4. En Brevo → Campañas → el borrador «Newsletter n.º X» → **Enviar ahora** o programar.
-
-El contenido sale solo del portal, rotando sin repetir hasta agotar cada lista:
-4 resúmenes, 1 idea práctica (`data/newsletter-ideas.mjs`, 24 = un año), 1 recurso de evaluación,
-3 productos y el espacio de CogniFit marcado como «Contenido patrocinado · Socio destacado».
-El código está en `src/newsletter.mjs`; para cambiar el diseño o las secciones se cambia ahí.
+- **No hay que hacer nada cada semana**: las ediciones salen solas.
+- Para ver qué recibe la gente: `/newsletter/ultima/` en la web enseña la semana 1. Todas las ediciones se
+  generan en `dist/newsletter/ediciones/` al construir la web.
+- Contenido de cada edición: 3 resúmenes, 1 idea práctica (`data/newsletter-ideas.mjs`, 52), 1 recurso de
+  evaluación, 3 productos y el espacio de CogniFit marcado como «Contenido patrocinado · Socio destacado».
+  Diseño y secciones: `src/newsletter.mjs`. Un cambio ahí se aplica desde la siguiente hora.
+- En Brevo verás campañas con nombres como «Semana 3 · 2027-01-25 09h» y listas temporales en la carpeta
+  «Envíos automáticos», que se borran solas a los 14 días. **No hay que tocarlas.**
+- Atributos que el sistema guarda en cada contacto:
+  - `NL_ALTA`: fecha de la bienvenida;
+  - `NL_ENVIO`: fecha del último envío;
+  - `NL_ULTIMA`: última semana recibida.
+  Para reenviar a alguien una edición, se puede bajar su `NL_ULTIMA` o borrar su `NL_ENVIO`.
 
 ## 4. Cumplimiento normativo (lista de comprobación)
 
 | Requisito | Cómo se cumple |
 |---|---|
-| Consentimiento libre, específico, informado e inequívoco (art. 4.11 y 7 RGPD) | Casilla no premarcada, obligatoria, con el texto de lo que se recibe; separada de cualquier otra aceptación |
+| Consentimiento libre, específico, informado e inequívoco (art. 4.11 y 7 RGPD) | Casilla no premarcada, obligatoria, con el texto de lo que se recibe (bienvenida y newsletter semanal); separada de cualquier otra aceptación |
 | Consentimiento previo y expreso para comunicaciones comerciales (art. 21 LSSI) | El texto de la casilla menciona el contenido patrocinado del socio destacado |
 | Prueba del consentimiento (art. 7.1 RGPD) | Doble confirmación: Brevo guarda fecha, hora e IP del alta y de la confirmación. El texto exacto de cada versión queda en el historial de Git (`consentVersion` en `site.config.mjs`) |
 | Información en dos capas (art. 13 RGPD, art. 11 LOPDGDD) | Primera capa junto al formulario («Información básica sobre protección de datos»); segunda en la política de privacidad, apartado 3 bis |
 | Edad mínima 14 años (art. 7 LOPDGDD) | Declarada en la casilla |
-| Minimización (art. 5.1.c RGPD) | Solo nombre y correo |
+| Minimización (art. 5.1.c RGPD) | Solo nombre y correo, más las fechas de alta y envío que hacen falta para el ritmo semanal |
 | Encargado del tratamiento (art. 28 RGPD) | DPA de Brevo aceptado y archivado |
 | Datos en la UE | Brevo es una empresa francesa con alojamiento en la UE; comprobar en su DPA la lista de subencargados |
 | Comunicación comercial identificable (art. 20 LSSI) | Bloque de CogniFit con «Contenido patrocinado · Socio destacado»; remitente y empresa identificados en el pie |
-| Baja sencilla y gratuita (art. 22 LSSI, art. 21 RGPD) | Enlace «Darme de baja» de un clic en cada correo, y por correo a privacidad@ |
+| Baja sencilla y gratuita (art. 22 LSSI, art. 21 RGPD) | Enlace «Darme de baja» de un clic en cada correo, y por correo a info@ |
 | Seguridad (art. 32 RGPD) | Datos solo en Brevo, cifrado, verificación en dos pasos, usuarios nominales, clave API dedicada y guardada como secreto |
 | Registro de actividades (art. 30 RGPD) | `docs/registro-actividades-tratamiento.md` |
-| Derechos ARSOPL | privacidad@saludcognitiva.es; plazo de respuesta, un mes |
+| Derechos ARSOPL | info@saludcognitiva.es; plazo de respuesta, un mes |
 | Brechas de seguridad (art. 33 RGPD) | Ver apartado 5 |
 | Sin cookies nuevas | El formulario es propio y envía los datos a Brevo sin instalar cookies en la web |
 
-**Antes de lanzar:** completar NIF y domicilio de KOGNIZIO SL en `site.config.mjs` (salen en el pie de cada
-correo y en el aviso legal) y crear los buzones `hola@` y `privacidad@`.
+**Antes de lanzar:** añadir los datos del Registro Mercantil de Bizkaia (tomo, folio, hoja) en `site.config.mjs` → `company.registry`: la ley (art. 10 LSSI) obliga a publicarlos en el aviso legal.
 
 ## 5. Si algo va mal
 
@@ -135,8 +121,9 @@ correo y en el aviso legal) y crear los buzones `hola@` y `privacidad@`.
   Se cambia la contraseña y la clave API, se revisa el registro de accesos de Brevo y, si hay riesgo para las
   personas, se notifica a la AEPD **en 72 horas** (sede.aepd.gob.es) y, si el riesgo es alto, a los afectados.
   Se apunta lo ocurrido aunque no haya que notificarlo.
-- **La tarea de GitHub falla:** Actions → «Newsletter quincenal» → ver el error (normalmente la clave API o el
-  ID de la lista). Se puede relanzar: no duplica la campaña de la misma edición.
+- **La tarea de GitHub falla:** Actions → «Newsletter semanal» → ver el error (normalmente la clave API o el ID de
+  la lista). La siguiente hora vuelve a intentarlo; nadie recibe dos veces la misma edición porque cada envío se
+  apunta en el contacto.
 - **Muchos correos rebotados o quejas de spam:** revisar DKIM, SPF y DMARC y no importar nunca listas compradas
   ni contactos que no hayan confirmado.
 - **Una persona pide sus datos o su borrado:** buscarla en Brevo, exportar su ficha o borrarla (Brevo conserva

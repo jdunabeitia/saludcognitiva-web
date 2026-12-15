@@ -1,23 +1,23 @@
-name: Newsletter quincenal
-# Los días 1 y 16 a las 06:00 UTC (07:00 u 08:00 en la España peninsular) prepara la edición en Brevo.
+name: Newsletter semanal
+# Cada hora: bienvenida a las altas nuevas y, desde las 8 (hora de Madrid), la edición semanal a quien le toque.
 # Circuito y configuración: docs/newsletter.md.
 on:
   schedule:
-    - cron: "0 6 1,16 * *"
+    - cron: "17 * * * *"
   workflow_dispatch:
     inputs:
-      envio:
-        description: "borrador (prueba al equipo) o auto (envío a la lista)"
-        default: borrador
-        type: choice
-        options: [borrador, auto]
+      simular:
+        description: "Solo mirar qué se enviaría, sin enviar nada"
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
   group: newsletter
   cancel-in-progress: false
 jobs:
-  campana:
+  envios:
+    if: vars.BREVO_LIST_ID != ''
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -25,11 +25,11 @@ jobs:
         with:
           node-version: 22
       - run: node build.mjs
-      - run: node scripts/brevo-campana.mjs
+      - run: node scripts/brevo-envios.mjs ${{ inputs.simular && '--simular' || '' }}
         env:
           BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
-          BREVO_PRUEBAS: ${{ secrets.BREVO_PRUEBAS }}
           BREVO_LIST_ID: ${{ vars.BREVO_LIST_ID }}
           BREVO_SENDER_EMAIL: ${{ vars.BREVO_SENDER_EMAIL }}
           BREVO_SENDER_NAME: ${{ vars.BREVO_SENDER_NAME }}
-          BREVO_ENVIO: ${{ inputs.envio || vars.BREVO_ENVIO || 'borrador' }}
+          BREVO_DIARIO: ${{ vars.BREVO_DIARIO }}
+          BREVO_HORA: ${{ vars.BREVO_HORA }}

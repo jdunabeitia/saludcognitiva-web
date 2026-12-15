@@ -41,8 +41,8 @@ Los temas, el buscador, el mapa del sitio y el RSS se generan solos a partir de 
 
 ## Pendiente antes de anunciarlo
 
-1. Rellenar en `site.config.mjs` el **NIF, domicilio y datos registrales** de KOGNIZIO SL (las páginas legales los piden).
-2. Crear los buzones `hola@saludcognitiva.es` y `privacidad@saludcognitiva.es` (en IONOS).
+1. Añadir en `site.config.mjs` los **datos del Registro Mercantil de Bizkaia** de KOGNIZIO SL (tomo, folio, hoja). CIF y domicilio ya están.
+2. Buzón de contacto: `info@saludcognitiva.es`.
 3. Pasar `node scripts/check-links.mjs` y corregir los enlaces que fallen.
 4. Que una persona del ámbito legal revise los textos de `src/legal.mjs`.
 
@@ -57,10 +57,10 @@ Pages en un repositorio privado necesita un plan de pago de GitHub; con un repos
 
 **Opción B · Alojamiento web de IONOS.** `node build.mjs` y subir el contenido de `dist/` a la raíz del espacio web por SFTP. El fichero `404.html` sirve de página de error (configurarlo en IONOS si no lo toma solo).
 
-## Newsletter quincenal
+## Newsletter semanal
 
-El formulario de alta está en la portada, en cada sección y en `/newsletter/`. Las altas van a **Brevo** con
-doble confirmación, y la edición se prepara sola los días 1 y 16 (GitHub Actions, «Newsletter quincenal»).
-El circuito completo, la configuración inicial y la lista de comprobación legal están en
-[`docs/newsletter.md`](docs/newsletter.md). El registro de actividades de tratamiento, en
-[`docs/registro-actividades-tratamiento.md`](docs/registro-actividades-tratamiento.md).
+El formulario de alta está en la portada, en cada sección y en `/newsletter/`. Las altas van a **Brevo** con doble
+confirmación. Cada hora, GitHub Actions («Newsletter semanal») manda la bienvenida a quien acaba de confirmar y la
+edición que le toca a quien cumple 7 días desde su último envío, sin pasar del límite diario. El circuito completo,
+la configuración y la lista de comprobación legal están en [`docs/newsletter.md`](docs/newsletter.md); el registro
+de actividades de tratamiento, en [`docs/registro-actividades-tratamiento.md`](docs/registro-actividades-tratamiento.md).

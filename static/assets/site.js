@@ -222,7 +222,7 @@ document.querySelectorAll("form[data-news]").forEach(f => f.addEventListener("su
   const action = f.getAttribute("action");
   if (!action) {
     const to = f.dataset.news;
-    const body = `Quiero recibir la newsletter quincenal.\nNombre: ${name}\nCorreo: ${mail}\nHe leído la política de privacidad y doy mi consentimiento (versión ${f.dataset.consent}).`;
+    const body = `Quiero recibir la newsletter semanal.\nNombre: ${name}\nCorreo: ${mail}\nHe leído la política de privacidad y doy mi consentimiento (versión ${f.dataset.consent}).`;
     say(`Para completar el alta, envíanos el correo que se acaba de preparar. Si no se abre, escribe a ${to} con el asunto «Alta newsletter».`);
     location.href = `mailto:${to}?subject=${encodeURIComponent("Alta en la newsletter")}&body=${encodeURIComponent(body)}`;
     return;

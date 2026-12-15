@@ -4,24 +4,24 @@ export default {
   domain: "saludcognitiva.es",
   baseUrl: "https://saludcognitiva.es",
   tagline: "El portal de referencia en salud cognitiva en español",
-  email: "hola@saludcognitiva.es",
+  email: "info@saludcognitiva.es",
   company: {
     name: "KOGNIZIO SL",
-    // Completar con los datos registrales reales antes de dar el sitio por publicado.
-    nif: "",
-    address: "",
+    // Falta: datos de inscripción en el Registro Mercantil de Bizkaia (tomo, folio, hoja BI-…).
+    nif: "B06789002",
+    address: "C/ Doctor Areilza 57, 2.º D, 48010 Bilbao (Bizkaia)",
     registry: "",
-    dpoEmail: "privacidad@saludcognitiva.es",
+    dpoEmail: "info@saludcognitiva.es",
   },
   reviewed: "2026-12-15",
-  // Newsletter quincenal (días 1 y 16). El circuito completo está en docs/newsletter.md.
+  // Newsletter semanal: bienvenida al confirmar el alta y una edición cada 7 días desde el alta de cada persona.
+  // El circuito completo está en docs/newsletter.md.
   newsletter: {
     // Dirección del formulario de Brevo (Contactos → Formularios → Compartir → «Código HTML», el atributo action
     // del <form>, del estilo https://xxxx.sibforms.com/serve/MUIF…). Mientras esté vacía, el alta se hace por correo.
     formAction: "",
     provider: "Brevo (Sendinblue SAS, París, Francia), con servidores en la Unión Europea",
-    days: "los días 1 y 16 de cada mes",
-    start: "2027-01-01", // primera edición que se envía; antes, la edición es «de muestra» y no se manda
-    consentVersion: "2026-12-15",
+    days: "cada 7 días desde tu alta",
+    consentVersion: "2026-12-15b",
   },
 };

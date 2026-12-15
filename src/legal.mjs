@@ -6,7 +6,7 @@ export function legalPages(cfg) {
   const c = cfg.company;
   const owner = `<ul>
 <li><b>Titular:</b> ${esc(c.name)}</li>
-<li><b>NIF:</b> ${or(c.nif, "NIF")}</li>
+<li><b>CIF:</b> ${or(c.nif, "CIF")}</li>
 <li><b>Domicilio social:</b> ${or(c.address, "Domicilio")}</li>
 <li><b>Datos registrales:</b> ${or(c.registry, "Inscripción en el Registro Mercantil")}</li>
 <li><b>Correo electrónico:</b> ${esc(cfg.email)}</li>
@@ -31,16 +31,17 @@ export function legalPages(cfg) {
 <h2>2. Qué datos tratamos y para qué</h2><ul>
 <li><b>Navegar por el portal:</b> no pedimos registro, no usamos cookies de analítica ni publicidad y no creamos perfiles. El servidor de alojamiento puede registrar datos técnicos (dirección IP, navegador, fecha) por seguridad, durante el tiempo mínimo necesario.</li>
 <li><b>Contacto por correo:</b> los datos que nos envíes (nombre, correo, mensaje) para responderte. Base jurídica: tu consentimiento y nuestro interés legítimo en atender consultas (art. 6.1.a y f RGPD).</li>
-<li><b>Newsletter quincenal:</b> tu nombre y tu correo, la fecha, la hora y la dirección IP de tu alta y de tu confirmación (para poder demostrar tu consentimiento) y, si no lo bloqueas, si abres el correo y qué enlaces pulsas (para saber qué contenidos interesan, de forma agregada). Base jurídica: tu consentimiento (art. 6.1.a RGPD y art. 21 LSSI-CE), que das al marcar la casilla y confirmas desde tu correo (doble confirmación), y que puedes retirar en cualquier momento con el enlace de baja de cada envío. Detalle en el apartado 3 bis.</li>
+<li><b>Newsletter semanal:</b> tu nombre y tu correo, la fecha, la hora y la dirección IP de tu alta y de tu confirmación (para poder demostrar tu consentimiento) y, si no lo bloqueas, si abres el correo y qué enlaces pulsas (para saber qué contenidos interesan, de forma agregada). Base jurídica: tu consentimiento (art. 6.1.a RGPD y art. 21 LSSI-CE), que das al marcar la casilla y confirmas desde tu correo (doble confirmación), y que puedes retirar en cualquier momento con el enlace de baja de cada envío. Detalle en el apartado 3 bis.</li>
 <li><b>Alta de empresas y profesionales:</b> los datos profesionales que nos facilites para valorar su inclusión en el directorio. Base jurídica: aplicación de medidas precontractuales y nuestro interés legítimo.</li>
 <li><b>Asistente «Empieza aquí» y buscador:</b> funcionan en tu navegador; no recibimos ni guardamos tus respuestas ni tus búsquedas.</li></ul>
 <p>No solicitamos datos de salud. Por favor, no nos envíes información sobre tu salud por correo: no podemos dar consejo médico personal.</p>
 <h2>3. Conservación</h2><p>Conservamos los datos mientras sean necesarios para la finalidad para la que se recogieron y, después, durante los plazos legales de prescripción. Los de la newsletter, como se explica a continuación.</p>
 <h2>3 bis. La newsletter, en detalle</h2><ul>
-<li><b>Qué recibirás:</b> un correo ${esc(cfg.newsletter?.days || "dos veces al mes")} con resúmenes de información publicada por fuentes oficiales y científicas, un recurso de evaluación, una idea práctica, productos seleccionados por criterio editorial y un espacio de nuestro socio destacado, CogniFit, identificado siempre como contenido patrocinado (art. 20 LSSI-CE). No incluimos publicidad de nadie más ni enviamos correos aparte.</li>
+<li><b>Qué recibirás:</b> un correo de bienvenida al confirmar el alta y, después, un correo cada 7 días contados desde tu alta, con resúmenes de información publicada por fuentes oficiales y científicas, un recurso de evaluación, una idea práctica, productos seleccionados por criterio editorial y un espacio de nuestro socio destacado, CogniFit, identificado siempre como contenido patrocinado (art. 20 LSSI-CE). No incluimos publicidad de nadie más ni enviamos otros correos.</li>
 <li><b>Doble confirmación:</b> tras rellenar el formulario te enviamos un correo con un botón de confirmación. Sin ese clic no quedas dado de alta y tus datos se eliminan.</li>
 <li><b>Dónde se guardan:</b> en la plataforma de envíos ${esc(cfg.newsletter?.provider || "de nuestro proveedor")}, que actúa como encargada del tratamiento con contrato conforme al art. 28 RGPD, aplica cifrado en tránsito y en reposo y está certificada en seguridad de la información. El acceso está limitado al personal autorizado de ${esc(c.name)}, con autenticación en dos pasos. No guardamos copias en otros sistemas.</li>
 <li><b>Cuánto tiempo:</b> mientras sigas suscrito. Si no confirmas el alta, se elimina. Al darte de baja dejamos de enviarte correos de inmediato y solo conservamos tu dirección en una lista de exclusión, para no volver a escribirte por error; si quieres que la borremos también, escríbenos. Las pruebas del consentimiento se conservan mientras dure la suscripción y, después, el plazo necesario para atender posibles reclamaciones.</li>
+<li><b>Fecha de alta y envíos:</b> guardamos la fecha de tu alta, la de tu último envío y el número de la última edición recibida, solo para enviarte cada semana la que te toca.</li>
 <li><b>Medición:</b> el proveedor incluye en los correos una imagen y enlaces de seguimiento para contar aperturas y clics. Puedes evitarlo bloqueando la carga de imágenes en tu programa de correo, sin que afecte a la recepción.</li>
 <li><b>Sin cesiones:</b> no vendemos ni cedemos tu nombre ni tu correo a nadie, tampoco al socio destacado. Si pulsas un enlace de la newsletter, la web de destino se rige por su propia política.</li>
 <li><b>Edad:</b> la suscripción es para personas de 14 años o más (art. 7 LOPDGDD).</li></ul>
