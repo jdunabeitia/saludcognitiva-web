@@ -246,6 +246,7 @@ document.querySelectorAll("form[data-news]").forEach(f => f.addEventListener("su
   try {
     await fetch(action, { method: "POST", body: new FormData(f), mode: "no-cors" });
     f.classList.add("sent");
+    store.set("sc-nl", "1");
     f.innerHTML = `<div class="nf-sent"><b>¡Casi está, ${esc(name)}!</b><p>Te hemos enviado un correo a <b>${esc(mail)}</b>. Pulsa el botón de confirmación que contiene para completar el alta. Si no lo ves en unos minutos, mira en spam o en promociones.</p></div>`;
   } catch {
     btn.disabled = false;
@@ -294,5 +295,31 @@ if (wiz) {
     wiz.querySelector("#wiz-out").innerHTML = groups.map(([t, , r]) => r.length ? `<h3>${t}</h3><div class="results" style="padding:0;margin-bottom:18px">${r.map((d, i) => resHtml(d, i + 1)).join("")}</div>` : "").join("");
   }
   show(0);
+}
+
+/* Invitación a la newsletter: una vez, a los 45 s de lectura (sumando páginas) o al ir a salir de la página en ordenador.
+   No sale a quien ya se apuntó, a quien la cerró hace menos de 30 días ni en las páginas de la newsletter o legales. */
+const pop = document.getElementById("nl-pop");
+if (location.pathname.includes("/newsletter/confirmada")) store.set("sc-nl", "1");
+if (pop && !store.get("sc-nl") && !(+store.get("sc-nl-no") > Date.now() - 30 * 864e5) && !document.querySelector(".news-form.sent")) {
+  let shown = false;
+  const show = () => {
+    if (shown || document.querySelector("dialog[open]")) return;
+    shown = true; store.set("sc-nl-no", String(Date.now()));   // cuenta como vista: no vuelve a salir en 30 días
+    pop.showModal();
+  };
+  const close = () => pop.close();
+  pop.querySelector(".nl-pop-x").addEventListener("click", close);
+  pop.querySelector(".nl-pop-no").addEventListener("click", close);
+  pop.addEventListener("click", e => { if (e.target === pop) close(); });
+  // Tiempo de lectura acumulado entre páginas (solo con la pestaña visible)
+  let spent = +(sessionStorage.getItem("sc-nl-t") || 0);
+  const tick = setInterval(() => {
+    if (document.hidden) return;
+    spent += 1; try { sessionStorage.setItem("sc-nl-t", String(spent)); } catch {}
+    if (spent >= 45) { clearInterval(tick); show(); }
+  }, 1000);
+  // En ordenador, al llevar el ratón fuera de la ventana por arriba (intención de salir), tras 15 s de lectura
+  if (matchMedia("(pointer:fine)").matches) document.addEventListener("mouseout", e => { if (!e.relatedTarget && e.clientY <= 0 && spent >= 15) show(); });
 }
 }

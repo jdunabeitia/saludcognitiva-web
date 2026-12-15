@@ -191,6 +191,14 @@ ${body}
   <div class="dlg-top"><div class="cover"></div><div><h2 class="dlg-title" style="color:#fff;font-size:24px;margin:0"></h2><div class="dlg-sub" style="opacity:.85"></div></div><button class="icon-btn dlg-close" type="button" aria-label="Cerrar">${icon("x")}</button></div>
   <div class="dlg-body"><p class="dlg-desc"></p><ul class="dlg-list"></ul><p class="dlg-evidence note" hidden></p><div class="facts dlg-facts" style="margin:14px 0 20px"></div><a class="btn btn-primary dlg-go" target="_blank" rel="noopener nofollow">Ir a la web oficial</a> <span class="dlg-host" style="font-size:13px;color:var(--mute);margin-left:8px"></span><p class="note" style="margin-top:18px">Te llevamos a la web oficial. ${esc(cfg.siteName)} no vende este producto ni servicio ni recibe comisión por él, salvo lo indicado para el socio destacado.</p></div>
 </dialog>
+${/^(newsletter|legal)\//.test(pathname) ? "" : `<dialog id="nl-pop" class="nl-pop" aria-labelledby="nl-pop-t">
+  <button class="icon-btn nl-pop-x" type="button" aria-label="Cerrar">${icon("x")}</button>
+  <div class="nl-pop-in" tabindex="-1" autofocus style="outline:none"><span class="badge" style="position:static">Gratis · 1 correo a la semana</span>
+  <h2 id="nl-pop-t">Cuida tu cerebro, una idea cada semana</h2>
+  <p>Recibe lo más útil sobre memoria, atención, sueño y bienestar mental: resúmenes de fuentes fiables, un consejo práctico y recursos para evaluarte. Te das de baja con un clic.</p>
+  ${newsForm(depth)}
+  <button class="nl-pop-no" type="button">No, gracias</button></div>
+</dialog>`}
 <div class="cookie" id="cookie" role="region" aria-label="Aviso de cookies"><span><b>Sin cookies de seguimiento.</b> Solo recordamos que has leído este aviso. <a href="${L("legal/cookies/")}">Más información</a></span><div class="row"><button class="btn btn-primary btn-sm" type="button">Entendido</button></div></div>
 <script src="${L("assets/site.js")}"></script>
 </body>

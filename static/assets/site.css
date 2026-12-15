@@ -359,3 +359,16 @@ footer .logo small{color:#8fb0ab}
 @keyframes hot-pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 60%,transparent)}70%{box-shadow:0 0 0 8px transparent}100%{box-shadow:0 0 0 0 transparent}}
 @media(prefers-reduced-motion:reduce){.nav a.nav-hot .hot-dot{animation:none}}
 
+
+/* Invitación a la newsletter */
+dialog.nl-pop{max-width:560px;position:fixed}
+.nl-pop-in{padding:30px 30px 22px}
+.nl-pop-in h2{font-size:clamp(22px,3vw,28px);margin:12px 0 8px}
+.nl-pop-in>p{color:var(--mute);margin:0 0 16px}
+.nl-pop-x{position:absolute;top:12px;right:12px}
+.nl-pop-no{display:block;margin:12px auto 0;background:none;border:0;color:var(--mute);text-decoration:underline;cursor:pointer;font:inherit;font-size:14px;padding:8px}
+@media(max-width:640px){
+  dialog.nl-pop{margin:auto 0 0;width:100%;max-width:none;border-radius:22px 22px 0 0;max-height:92vh;overflow:auto}
+  .nl-pop-in{padding:26px 20px 18px}
+}
+@media(prefers-reduced-motion:no-preference){dialog.nl-pop[open]{animation:nl-in .35s ease-out}@keyframes nl-in{from{opacity:0;transform:translateY(24px)}}}
