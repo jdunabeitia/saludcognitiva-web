@@ -277,3 +277,23 @@ footer .logo small{color:#8fb0ab}
 .type-results:empty{display:none}
 .type-results .res{color:var(--ink)}
 .ico-s{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;color:#fff}
+
+/* Socio destacado */
+.item.partner{border:2px solid var(--accent);background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 7%,var(--card)),var(--card) 40%)}
+.badge.partner-b{background:var(--deep);color:#fff}
+.partner-banner{display:grid;grid-template-columns:minmax(0,1.5fr) auto;gap:18px 28px;align-items:center;border:2px solid var(--accent);border-radius:24px;padding:28px;background:color-mix(in srgb,var(--accent) 8%,var(--bg))}
+.partner-banner h2{font-size:clamp(22px,2.6vw,30px);margin:10px 0 6px}
+.partner-banner p{margin:0;color:var(--mute)}
+.pb-actions{display:flex;gap:10px;flex-wrap:wrap}
+.pb-note{grid-column:1/-1;font-size:13px}
+@media(max-width:760px){.partner-banner{grid-template-columns:1fr;padding:22px}}
+
+/* Directorio */
+.rating{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute)}
+.rating b{color:var(--ink);font-size:16px}
+.rating.none{font-size:13px}
+.stars{display:inline-flex;gap:2px}
+.stars i{width:15px;height:15px;background:var(--line);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.stars i.f{background:#f5a524}
+.stars i.h{background:linear-gradient(90deg,#f5a524 50%,var(--line) 50%)}
+.mosaic small{font:500 12px Inter,sans-serif;opacity:.85}

@@ -4,6 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import cfg from "./site.config.mjs";
 import { legalPages } from "./src/legal.mjs";
+import { partnerProducts, partnerServices, partnerEvaluation } from "./data/partner-cognifit.mjs";
 
 const EXPLICIT = process.argv.includes("--explicit");
 const OUT = path.resolve(process.argv.includes("--out") ? process.argv[process.argv.indexOf("--out") + 1] : "dist");
@@ -13,10 +14,21 @@ const articles = [...await load("articles-a.mjs"), ...await load("articles-b.mjs
 const loadAll = async prefix => { const out = []; for (const f of fs.readdirSync("data").filter(f => f.startsWith(prefix) && f.endsWith(".mjs")).sort()) out.push(...await load(f)); return out; };
 const dedupe = (list, key) => { const seen = new Set(); return list.filter(x => { const k = key(x); if (seen.has(k)) return false; seen.add(k); return true; }); };
 const normName = x => (x.name || "").toString().normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "");
-const products = dedupe(dedupe(await loadAll("products"), x => normName(x) + "/" + normName({ name: x.brand })), x => x.id);
-const services = dedupe(dedupe(await loadAll("services"), normName), x => x.id);
+const PRODUCT_TARGET = 1001;
+const products = dedupe(dedupe([...partnerProducts, ...await loadAll("products")], x => normName(x) + "/" + normName({ name: x.brand })), x => x.id).filter(x => x.partner || !/^cognifit$/i.test(x.brand || "")).slice(0, PRODUCT_TARGET);
+const services = dedupe(dedupe([...partnerServices, ...await loadAll("services")], normName), x => x.id);
 const MAX_TOPICS = process.argv.includes("--max-topics") ? +process.argv[process.argv.indexOf("--max-topics") + 1] : Infinity;
-const evaluation = await load("evaluation.mjs");
+const evaluation = dedupe([...partnerEvaluation, ...await load("evaluation.mjs")], x => x.id);
+// Directorio de profesionales por comunidad autónoma, ordenado por valoración (Google si se ha descargado)
+const googleRatings = fs.existsSync("data/ratings-google.json") ? JSON.parse(fs.readFileSync("data/ratings-google.json", "utf8")) : {};
+const pros = dedupe(await loadAll("pros"), x => normName(x) + "/" + (x.city || "")).map(x => {
+  const g = googleRatings[x.id];
+  if (g && g.rating) Object.assign(x, { rating: g.rating, reviews: g.reviews, ratingSource: "Google", mapsUrl: g.mapsUrl });
+  // Media bayesiana: una nota con muchas opiniones pesa más que un 5 con una sola
+  x.score = x.rating ? (x.rating * (x.reviews || 1) + 4.2 * 10) / ((x.reviews || 1) + 10) : 0;
+  return x;
+}).sort((a, b) => b.score - a.score || a.name.localeCompare(b.name));
+const CCAA = ["Andalucía", "Aragón", "Asturias", "Illes Balears", "Canarias", "Cantabria", "Castilla-La Mancha", "Castilla y León", "Cataluña", "Comunitat Valenciana", "Extremadura", "Galicia", "La Rioja", "Comunidad de Madrid", "Región de Murcia", "Navarra", "País Vasco", "Ceuta", "Melilla"];
 
 /* ---------- utilidades ---------- */
 const esc = s => (s ?? "").toString().replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -78,9 +90,10 @@ const LOGO = `<svg width="38" height="38" viewBox="0 0 48 48" aria-hidden="true"
 const NAV = [
   ["actualidad/", "Actualidad"],
   ["evaluacion/", "Evaluación"],
+  ["cerca-de-ti/", "Cerca de ti"],
   ["profesionales/", "Profesionales"],
   ["productos/", "Productos"],
-  ["temas/", "Temas A-Z"],
+  ["temas/", "Temas"],
   ["empieza-aqui/", "Empieza aquí"],
 ];
 function layout({ depth, pathname, title, description, body, jsonld = [], active = "", type = "website" }) {
@@ -144,7 +157,7 @@ ${body}
 </div>
 <dialog id="preview" aria-label="Vista previa">
   <div class="dlg-top"><div class="cover"></div><div><h2 class="dlg-title" style="color:#fff;font-size:24px;margin:0"></h2><div class="dlg-sub" style="opacity:.85"></div></div><button class="icon-btn dlg-close" type="button" aria-label="Cerrar">${icon("x")}</button></div>
-  <div class="dlg-body"><p class="dlg-desc"></p><ul class="dlg-list"></ul><p class="dlg-evidence note" hidden></p><div class="facts dlg-facts" style="margin:14px 0 20px"></div><a class="btn btn-primary dlg-go" target="_blank" rel="noopener nofollow">Ir a la web oficial</a> <span class="dlg-host" style="font-size:13px;color:var(--mute);margin-left:8px"></span><p class="note" style="margin-top:18px">Te llevamos a la web oficial. ${esc(cfg.siteName)} no vende este producto ni servicio ni recibe comisión por él.</p></div>
+  <div class="dlg-body"><p class="dlg-desc"></p><ul class="dlg-list"></ul><p class="dlg-evidence note" hidden></p><div class="facts dlg-facts" style="margin:14px 0 20px"></div><a class="btn btn-primary dlg-go" target="_blank" rel="noopener nofollow">Ir a la web oficial</a> <span class="dlg-host" style="font-size:13px;color:var(--mute);margin-left:8px"></span><p class="note" style="margin-top:18px">Te llevamos a la web oficial. ${esc(cfg.siteName)} no vende este producto ni servicio ni recibe comisión por él, salvo lo indicado para el socio destacado.</p></div>
 </dialog>
 <div class="cookie" id="cookie" role="region" aria-label="Aviso de cookies"><span><b>Sin cookies de seguimiento.</b> Solo recordamos que has leído este aviso. <a href="${L("legal/cookies/")}">Más información</a></span><div class="row"><button class="btn btn-primary btn-sm" type="button">Entendido</button></div></div>
 <script src="${L("assets/site.js")}"></script>
@@ -200,8 +213,8 @@ const coverOf = (name, color) => `<div class="cover" style="background:${color}"
 function productCard(p) {
   const color = colorFor(productCats, p.category);
   const data = { name: p.name, sub: `${p.brand} · ${p.sub}`, description: p.description, list: p.features, facts: [p.price, p.type, p.spanish ? "En español" : "En inglés", p.goodFor], evidence: p.evidence, url: p.url, color, initials: initials(p.name) };
-  return `<article class="item${p.highlight ? " hl" : ""}" id="${esc(p.id)}" data-item data-cat="${esc(p.category)}" data-sub="${esc(p.sub)}" data-type="${esc(p.type)}" data-price="${esc(p.price)}" data-lang="${p.spanish ? "En español" : "Solo en inglés"}" data-name="${esc(fold(p.name))}" data-hl="${p.highlight ? 1 : 0}" data-kw="${esc((p.tags || []).join(" ") + " " + p.brand + " " + p.sub)}">
-  ${p.highlight ? '<span class="badge">Selección</span>' : ""}
+  return `<article class="item${p.partner ? " partner" : p.highlight ? " hl" : ""}" id="${esc(p.id)}" data-item data-cat="${esc(p.category)}" data-sub="${esc(p.sub)}" data-type="${esc(p.type)}" data-price="${esc(p.price)}" data-lang="${p.spanish ? "En español" : "Solo en inglés"}" data-name="${esc(fold(p.name))}" data-hl="${p.partner ? 2 : p.highlight ? 1 : 0}" data-kw="${esc((p.tags || []).join(" ") + " " + p.brand + " " + p.sub)}">
+  ${p.partner ? '<span class="badge partner-b">Socio destacado</span>' : p.highlight ? '<span class="badge">Selección</span>' : ""}
   <div class="row">${coverOf(p.name, color)}<div><h3>${esc(p.name)}</h3><div class="brand">${esc(p.brand)} · ${esc(p.sub)}</div></div></div>
   <p>${esc(p.description)}</p>
   <p class="good"><b>Ideal para:</b> ${esc(p.goodFor)}</p>
@@ -213,8 +226,8 @@ function productCard(p) {
 function serviceCard(s) {
   const color = colorFor(serviceCats, s.category);
   const data = { name: s.name, sub: `${s.kind} · ${s.scope}`, description: s.description, list: s.phone ? [`Teléfono: ${s.phone}`] : [], facts: [s.kind, s.scope, ...(s.tags || []).slice(0, 3)], url: s.url, color, initials: initials(s.name), cta: "Ir a su web" };
-  return `<article class="item" id="${esc(s.id)}" data-item data-cat="${esc(s.category)}" data-kind="${esc(s.kind)}" data-scope="${esc(s.scope)}" data-name="${esc(fold(s.name))}" data-kw="${esc((s.tags || []).join(" "))}">
-  <div class="row">${coverOf(s.name, color)}<div><h3>${esc(s.name)}</h3><div class="brand">${esc(s.kind)} · ${esc(s.scope)}</div></div></div>
+  return `<article class="item${s.partner ? " partner" : ""}" id="${esc(s.id)}" data-item data-hl="${s.partner ? 2 : 0}" data-cat="${esc(s.category)}" data-kind="${esc(s.kind)}" data-scope="${esc(s.scope)}" data-name="${esc(fold(s.name))}" data-kw="${esc((s.tags || []).join(" "))}">
+  ${s.partner ? '<span class="badge partner-b">Socio destacado</span>' : ""}<div class="row">${coverOf(s.name, color)}<div><h3>${esc(s.name)}</h3><div class="brand">${esc(s.kind)} · ${esc(s.scope)}</div></div></div>
   <p>${esc(s.description)}</p>
   ${s.phone ? `<p><b>${icon("phone", 16)} <a href="tel:${esc(s.phone.replace(/\s/g, ""))}">${esc(s.phone)}</a></b></p>` : ""}
   <div class="facts"><span class="tag alt">${esc(s.category)}</span></div>
@@ -225,8 +238,8 @@ function serviceCard(s) {
 function evalCard(e) {
   const color = colorFor(evalAreas, e.area);
   const data = { name: e.name, sub: `${e.institution} · ${e.region}`, description: e.description, list: e.steps, facts: [e.channel, e.cost, e.audience], url: e.url, color, initials: initials(e.institution || e.name), cta: "Ir al recurso" };
-  return `<article class="item" id="${esc(e.id)}" data-item data-cat="${esc(e.area)}" data-channel="${esc(e.channel)}" data-cost="${esc(e.cost)}" data-audience="${esc(e.audience)}" data-region="${esc(e.region)}" data-kw="${esc((e.tags || []).join(" "))}">
-  <div class="row">${coverOf(e.institution || e.name, color)}<div><h3>${esc(e.name)}</h3><div class="brand">${esc(e.institution)} · ${esc(e.region)}</div></div></div>
+  return `<article class="item${e.partner ? " partner" : ""}" id="${esc(e.id)}" data-item data-cat="${esc(e.area)}" data-channel="${esc(e.channel)}" data-cost="${esc(e.cost)}" data-audience="${esc(e.audience)}" data-region="${esc(e.region)}" data-kw="${esc((e.tags || []).join(" "))}">
+  ${e.partner ? '<span class="badge partner-b">Socio destacado</span>' : ""}<div class="row">${coverOf(e.institution || e.name, color)}<div><h3>${esc(e.name)}</h3><div class="brand">${esc(e.institution)} · ${esc(e.region)}</div></div></div>
   <p>${esc(e.description)}</p>
   <div class="facts"><span class="tag">${esc(e.channel)}</span><span class="tag">${esc(e.cost)}</span><span class="tag alt">${esc(e.audience)}</span></div>
   <div class="actions"><button class="btn btn-ghost btn-sm" type="button" data-preview>Cómo acceder</button><a class="btn btn-primary btn-sm" href="${esc(e.url)}" target="_blank" rel="noopener nofollow">Ir al recurso ${icon("ext", 16)}</a></div>
@@ -248,6 +261,9 @@ const ctaNews = depth => `<section class="band"><div class="wrap"><div class="ct
   <div><h2>Una dosis semanal de salud cognitiva</h2><p>Lo más relevante de la semana, resumido en cinco minutos: estudios, recursos para evaluarte y consejos prácticos. Sin publicidad invasiva.</p><p class="small">Al apuntarte aceptas la <a style="color:#fff" href="${link(depth, "legal/privacidad/")}">política de privacidad</a>. Puedes darte de baja cuando quieras.</p></div>
   <div><form class="news" data-news="${esc(cfg.email)}"><input type="email" required placeholder="tu@correo.com" aria-label="Tu correo electrónico"><button class="btn btn-primary" type="submit">Apuntarme</button></form><p class="news-msg small" aria-live="polite" style="margin-top:10px"></p></div>
 </div></div></section>`;
+
+/* ---------- socio destacado ---------- */
+const partnerBanner = (depth, title, text) => `<div class="partner-banner"><div><span class="badge partner-b" style="position:static">Socio destacado</span><h2>${title}</h2><p>${text}</p></div><div class="pb-actions"><a class="btn btn-primary" href="https://www.cognifit.com/es" target="_blank" rel="noopener">Ir a CogniFit ${icon("ext", 18)}</a><a class="btn btn-ghost" href="${link(depth, "productos/entrenamiento-cognitivo-apps/")}">Ver sus soluciones</a></div><p class="pb-note">CogniFit es socio destacado de ${esc(cfg.siteName)}. <a href="${link(depth, "legal/transparencia/")}">Qué significa</a>.</p></div>`;
 
 /* ---------- arte de la portada ---------- */
 function heroArt() {
@@ -292,6 +308,7 @@ const sx = (y, title, url, text, kw, cat) => searchIndex.push({ y, title, url, t
   <div class="sec-head"><div><h2>Todo lo que necesitas, en cuatro pasos</h2><p>Empieza por donde quieras. Si no sabes por dónde, el asistente te orienta en tres preguntas.</p></div><a class="btn btn-primary" href="${link(0, "empieza-aqui/")}">${icon("compass", 18)} Empieza aquí</a></div>
   <div class="grid-4">${pillars.map(([p, ic, n, t, d]) => `<a class="pillar" href="${link(0, p)}"><span class="ico">${icon(ic, 26)}</span><b>${n}</b><h3>${t}</h3><p style="color:var(--mute);margin:0">${d}</p><span class="more">Entrar →</span></a>`).join("")}</div>
 </div></section>
+<section class="band" style="padding-top:0"><div class="wrap">${partnerBanner(0, "Conoce tu mente en minutos con CogniFit", "Evalúa más de veinte habilidades cognitivas desde casa y entrena con un plan personalizado diseñado por neurocientíficos. En español, en el móvil o en el ordenador.")}</div></section>
 <section class="band soft"><div class="wrap">
   <div class="sec-head"><div><h2>Lo último en actualidad</h2><p>Revisado por la redacción el ${fmtDate(cfg.reviewed)}. Cada resumen enlaza a su fuente original.</p></div><a class="btn btn-ghost" href="${link(0, "actualidad/")}">Ver los ${articles.length} resúmenes</a></div>
   <div class="grid">${featured.map(a => articleCard(a, 0)).join("")}</div>
@@ -370,9 +387,9 @@ ${ctaNews(1)}`;
 {
   const tile = (c, depth, n, extra = "") => `<a class="pillar tile" href="${link(depth, `productos/${slug(c)}/`)}"><span class="ico" style="background:${colorFor(productCats, c)};color:#fff">${icon(CAT_ICON[c] || "bag", 22)}</span><h3 style="margin:0">${esc(c)}</h3><span style="color:var(--mute);font-size:14px">${n} productos${extra}</span></a>`;
   const subsOf = c => uniq(products.filter(p => p.category === c).map(p => p.sub));
-  const prodNote = d => `<section class="band"><div class="wrap"><p class="note">Ninguna marca paga por aparecer aquí y no cobramos comisiones. Los productos no sustituyen el diagnóstico ni el tratamiento de un profesional. Antes de tomar un suplemento, consulta con tu médico o farmacéutico, sobre todo si tomas otros medicamentos. <a href="${link(d, "legal/transparencia/")}">Política de transparencia</a>. ¿Eres una empresa? <a href="${link(d, "para-empresas/")}">Propón tu producto</a>.</p></div></section>`;
+  const prodNote = d => `<section class="band"><div class="wrap"><p class="note">CogniFit es nuestro socio destacado y aparece señalado como tal; ninguna otra marca paga por aparecer aquí y no cobramos comisiones. Los productos no sustituyen el diagnóstico ni el tratamiento de un profesional. Antes de tomar un suplemento, consulta con tu médico o farmacéutico, sobre todo si tomas otros medicamentos. <a href="${link(d, "legal/transparencia/")}">Política de transparencia</a>. ¿Eres una empresa? <a href="${link(d, "para-empresas/")}">Propón tu producto</a>.</p></div></section>`;
   const filters = (id, list) => select(id, "sub", "Subcategoría", uniq(list.map(p => p.sub)).sort()) + select(id, "type", "Tipo", uniq(list.map(p => p.type)).sort()) + select(id, "price", "Precio", uniq(list.map(p => p.price)).sort()) + select(id, "lang", "Idioma", ["En español", "Solo en inglés"]) + sortSel(id);
-  const picks = products.filter(p => p.highlight).slice(0, 12);
+  const picks = [...products.filter(p => p.partner), ...products.filter(p => p.highlight && !p.partner)].slice(0, 12);
   const body = `<section class="hero shop"><div class="wrap" style="padding-block:48px 52px">
   <div><h1 style="max-width:20ch">El escaparate de la salud cognitiva</h1><p class="lead">${products.length} productos de ${uniq(products.map(p => p.brand)).length} marcas, en ${productCats.length} categorías: apps, gadgets, suplementos, libros, juegos y ayudas para cada etapa de la vida. Compara aquí y compra en la web oficial.</p>
   <form class="big-search" role="search" data-type-search="p" data-target="prod-results"><input type="search" placeholder="Busca: omega-3, anillo de sueño, ajedrez, audífonos…" aria-label="Buscar productos" autocomplete="off"><button class="btn btn-primary" type="submit">${icon("search", 18)} Buscar</button></form>
@@ -383,12 +400,12 @@ ${ctaNews(1)}`;
 <div class="grid tiles">${productCats.map(c => tile(c, 1, products.filter(p => p.category === c).length, ` · ${subsOf(c).length} tipos`)).join("")}</div></div></section>
 ${picks.length ? `<section class="band soft"><div class="wrap"><div class="sec-head"><div><h2>Selección de la redacción</h2><p>Opciones destacadas por su utilidad, su transparencia y su disponibilidad en español.</p></div></div><div class="grid">${picks.map(productCard).join("")}</div></div></section>` : ""}
 <section class="band"><div class="wrap"><div class="sec-head"><div><h2>Lo mejor de cada categoría</h2><p>Tres propuestas por categoría. Entra en cada una para ver todas, con filtros.</p></div></div>
-${productCats.map(c => { const l = products.filter(p => p.category === c); const top = [...l.filter(p => p.highlight), ...l.filter(p => !p.highlight)].slice(0, 3); return `<div class="cat-row"><div class="sec-head" style="margin:34px 0 14px"><h3 style="font-size:22px;margin:0;display:flex;gap:10px;align-items:center"><span class="ico-s" style="background:${colorFor(productCats, c)}">${icon(CAT_ICON[c] || "bag", 18)}</span>${esc(c)}</h3><a class="btn btn-ghost btn-sm" href="${link(1, `productos/${slug(c)}/`)}">Ver los ${l.length} →</a></div><div class="grid">${top.map(productCard).join("")}</div></div>`; }).join("")}
+${productCats.map(c => { const l = products.filter(p => p.category === c); const top = [...l.filter(p => p.partner), ...l.filter(p => p.highlight && !p.partner), ...l.filter(p => !p.highlight && !p.partner)].slice(0, 3); return `<div class="cat-row"><div class="sec-head" style="margin:34px 0 14px"><h3 style="font-size:22px;margin:0;display:flex;gap:10px;align-items:center"><span class="ico-s" style="background:${colorFor(productCats, c)}">${icon(CAT_ICON[c] || "bag", 18)}</span>${esc(c)}</h3><a class="btn btn-ghost btn-sm" href="${link(1, `productos/${slug(c)}/`)}">Ver los ${l.length} →</a></div><div class="grid">${top.map(productCard).join("")}</div></div>`; }).join("")}
 </div></section>
 ${prodNote(1)}`;
   write("productos/index.html", layout({ depth: 1, pathname: "productos/", title: "Productos", description: `Escaparate de ${products.length} productos para la salud cognitiva: apps, gadgets, wearables, suplementos, libros, juegos y ayudas para mayores, con enlace a la web oficial.`, body, active: "productos/", jsonld: [breadcrumbLd([["productos/", "Productos"]])] }));
   for (const c of productCats) {
-    const list = products.filter(p => p.category === c);
+    const list = products.filter(p => p.category === c).sort((a, b) => (b.partner ? 2 : b.highlight ? 1 : 0) - (a.partner ? 2 : a.highlight ? 1 : 0));
     const p = `productos/${slug(c)}/`;
     const id = "pc";
     const toks2 = uniq([...toks(c), ...list.flatMap(x => x.tokens)]);
@@ -435,12 +452,57 @@ ${note(2)}`;
   const body = `<div class="page-head"><div class="wrap">${crumbs(1, [["", "Evaluación"]])}<h1>Evalúa tu salud cognitiva</h1><p>${evaluation.length} recursos en español de ${uniq(evaluation.map(e => e.institution)).length} instituciones: pruebas en línea, unidades de memoria, servicios públicos y asociaciones, ordenados por área y por canal.</p></div></div>
 <div class="wrap" style="padding-top:26px"><div class="grid-4">
   ${[["1", "Observa", "Anota qué te preocupa, desde cuándo y en qué situaciones pasa."], ["2", "Orienta", "Una prueba en línea o un cuestionario te ayudan a ordenar las dudas; no diagnostican."], ["3", "Consulta", "Tu médico de familia valora el caso y, si hace falta, te deriva a neurología o neuropsicología."], ["4", "Acompaña", "Asociaciones y servicios públicos apoyan a la persona y a su familia en todo el proceso."]].map(([n, t, d]) => `<div class="pillar"><b>${n}</b><h3>${t}</h3><p style="color:var(--mute);margin:0">${d}</p></div>`).join("")}
-</div></div>
+</div>
+${partnerBanner(1, "Empieza por una evaluación cognitiva online", "CogniFit mide en unos minutos tu memoria, atención, razonamiento y coordinación y te entrega un informe en español. Te ayuda a orientarte y a hablar con tu profesional; no es un diagnóstico.")}</div>
 <div style="height:26px"></div>
 ${listPage({ id: "evals", placeholder: "Busca: memoria, TDAH, test en línea, unidad de memoria, Madrid…", chips: chipRow("evals", evalAreas), selects: select("evals", "channel", "Canal", uniq(evaluation.map(e => e.channel)).sort()) + select("evals", "cost", "Coste", uniq(evaluation.map(e => e.cost)).sort()) + select("evals", "audience", "Para", uniq(evaluation.map(e => e.audience)).sort()) + select("evals", "region", "Dónde", uniq(evaluation.map(e => e.region)).sort()), items: evaluation.map(evalCard).join(""), emptyText: "Ningún recurso coincide. Quita algún filtro." })}
 <section class="band"><div class="wrap"><p class="note">Ninguna prueba en línea sustituye una evaluación clínica. Si notas cambios bruscos (confusión repentina, dificultad para hablar, pérdida de fuerza en un lado del cuerpo) llama al 112 de inmediato.</p></div></section>`;
   write("evaluacion/index.html", layout({ depth: 1, pathname: "evaluacion/", title: "Evaluación", description: "Recursos en español para evaluar la memoria, la atención, el ánimo, el sueño y el desarrollo infantil: pruebas en línea, unidades de memoria y servicios públicos.", body, active: "evaluacion/", jsonld: [breadcrumbLd([["evaluacion/", "Evaluación"]])] }));
   evaluation.forEach(e => sx("e", e.name, `evaluacion/#${e.id}`, `${e.institution} · ${e.channel} · ${e.cost}. ${e.description}`, e.tags, e.area));
+}
+
+/* ---------- CERCA DE TI: directorio por comunidad ---------- */
+{
+  const SPECS = ["Psicología", "Neuropsicología", "Coaching"];
+  const stars = r => { const full = Math.round(r * 2) / 2; return `<span class="stars" aria-hidden="true">${[1, 2, 3, 4, 5].map(i => `<i class="${full >= i ? "f" : full >= i - .5 ? "h" : ""}"></i>`).join("")}</span>`; };
+  const proCard = x => {
+    const specs = x.specialties || [];
+    return `<article class="item pro" id="${esc(x.id)}" data-item data-cat="${esc(specs[0] || "")}" data-spec="${esc(specs.join(" "))}" data-city="${esc(x.city || "")}" data-mod="${esc(x.modality || "")}" data-name="${esc(fold(x.name))}" data-hl="${x.score.toFixed(3)}" data-kw="${esc(specs.join(" ") + " " + (x.services || []).join(" ") + " " + x.city)}">
+  <div class="row">${coverOf(x.name, colorFor(SPECS, specs[0]))}<div><h3>${esc(x.name)}</h3><div class="brand">${esc(x.kind || "")} · ${esc(x.city || "")}</div></div></div>
+  ${x.rating ? `<div class="rating">${stars(x.rating)}<b>${String(x.rating).replace(".", ",")}</b><span>${x.reviews ? `${x.reviews} opiniones` : "opiniones"} en ${esc(x.ratingSource || "")}</span></div>` : `<div class="rating none">Sin valoraciones públicas recogidas</div>`}
+  <p>${esc(x.summary)}</p>
+  ${(x.services || []).length ? `<ul>${x.services.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
+  <div class="facts">${specs.map(t => `<span class="tag alt">${esc(t)}</span>`).join("")}<span class="tag">${esc(x.modality || "Presencial")}</span></div>
+  <div class="actions"><a class="btn btn-primary btn-sm" href="${esc(x.url)}" target="_blank" rel="noopener nofollow">Contactar ${icon("ext", 16)}</a>${x.mapsUrl ? `<a class="btn btn-ghost btn-sm" href="${esc(x.mapsUrl)}" target="_blank" rel="noopener nofollow">Ver en Google Maps</a>` : ""}</div>
+</article>`;
+  };
+  const present = CCAA.filter(c => pros.some(x => x.ccaa === c));
+  const note = d => `<section class="band"><div class="wrap"><p class="note">Ordenamos por valoración ponderada: una nota con muchas opiniones pesa más que un 5 con pocas. Indicamos siempre de dónde sale cada nota (Google, Doctoralia, Topdoctors…). Los resúmenes se basan en la información pública de cada centro. Antes de pedir cita, comprueba que el profesional está colegiado. ¿Eres profesional y no apareces, o quieres corregir tu ficha? <a href="${link(d, "para-empresas/")}">Escríbenos</a>.</p></div></section>`;
+  const sortSelPro = id => `<select data-sort-for="${id}" aria-label="Ordenar"><option value="hl">Orden: mejor valorados</option><option value="az">Orden: A-Z</option></select>`;
+  const hub = `<section class="hero shop"><div class="wrap" style="padding-block:44px 48px"><div>${crumbs(1, [["", "Cerca de ti"]]).replace('class="crumbs"', 'class="crumbs" style="color:#bfe9e2"')}<h1 style="max-width:18ch">Psicología, neuropsicología y coaching cerca de ti</h1><p class="lead">${pros.length} centros y profesionales en ${present.length} comunidades autónomas, ordenados por valoración, con su resumen y enlace directo para contactar.</p>
+  <form class="big-search" role="search" data-type-search="d" data-target="pro-results"><input type="search" placeholder="Busca: neuropsicólogo infantil Sevilla, coach Bilbao…" aria-label="Buscar profesionales" autocomplete="off"><button class="btn btn-primary" type="submit">${icon("search", 18)} Buscar</button></form><div class="results type-results" id="pro-results" aria-live="polite"></div></div>
+  <div class="mosaic">${SPECS.map((sp, i) => `<a href="#todas" style="background:${PALETTE[i]}">${icon(["people", "compass", "target"][i], 30)}<span>${sp}<br><small>${pros.filter(x => (x.specialties || []).includes(sp)).length} fichas</small></span></a>`).join("")}${present.slice(0, 6).map((c, i) => `<a href="${link(1, `cerca-de-ti/${slug(c)}/`)}" style="background:${PALETTE[(i + 3) % PALETTE.length]}">${icon("compass", 26)}<span>${esc(c)}</span></a>`).join("")}</div>
+</div></section>
+<section class="band" id="todas"><div class="wrap"><div class="sec-head"><div><h2>Elige tu comunidad autónoma</h2><p>Cada comunidad tiene su página, con filtros por especialidad, ciudad y modalidad.</p></div></div>
+<div class="grid tiles">${CCAA.map(c => { const n = pros.filter(x => x.ccaa === c).length; return n ? `<a class="pillar tile" href="${link(1, `cerca-de-ti/${slug(c)}/`)}"><span class="ico" style="background:${colorFor(CCAA, c)};color:#fff">${icon("compass", 22)}</span><h3 style="margin:0">${esc(c)}</h3><span style="color:var(--mute);font-size:14px">${n} centros y profesionales</span></a>` : ""; }).join("")}</div></div></section>
+<section class="band soft"><div class="wrap"><div class="sec-head"><div><h2>Mejor valorados</h2><p>Los centros con mejor valoración ponderada de toda España.</p></div></div><div class="grid">${pros.filter(x => x.rating).slice(0, 9).map(proCard).join("")}</div></div></section>
+<section class="band"><div class="wrap">${partnerBanner(1, "¿Eres profesional? Evalúa y estimula a tus pacientes con CogniFit", "La plataforma de CogniFit para psicólogos y neuropsicólogos permite evaluar más de veinte habilidades cognitivas, asignar entrenamiento personalizado y seguir la evolución de cada paciente.")}</div></section>
+${note(1)}`;
+  write("cerca-de-ti/index.html", layout({ depth: 1, pathname: "cerca-de-ti/", title: "Psicólogos, neuropsicólogos y coaches cerca de ti", description: `Directorio de ${pros.length} centros de psicología, neuropsicología y coaching en España por comunidad autónoma, ordenados por valoración.`, body: hub, active: "cerca-de-ti/", jsonld: [breadcrumbLd([["cerca-de-ti/", "Cerca de ti"]])] }));
+  sx("g", "Cerca de ti: psicólogos, neuropsicólogos y coaches por comunidad", "cerca-de-ti/", "Directorio por comunidad autónoma", ["psicologo", "neuropsicologo", "coach", "cerca de mi"], "Directorio");
+  for (const c of present) {
+    const list = pros.filter(x => x.ccaa === c);
+    const p = `cerca-de-ti/${slug(c)}/`;
+    const id = "dir";
+    const body = `<div class="page-head"><div class="wrap">${crumbs(2, [["cerca-de-ti/", "Cerca de ti"], ["", c]])}<h1>Psicología, neuropsicología y coaching en ${esc(c)}</h1><p>${list.length} centros y profesionales en ${uniq(list.map(x => x.city)).length} localidades, ordenados por valoración.</p></div></div>
+<div class="wrap" style="padding-block:22px 0"><div class="scroll">${present.map(x => `<a class="chip" href="${link(2, `cerca-de-ti/${slug(x)}/`)}"${x === c ? ' aria-pressed="true"' : ""}>${esc(x)}</a>`).join("")}</div></div>
+<div style="height:16px"></div>
+${listPage({ id, placeholder: `Busca en ${c}: ciudad, especialidad, servicio…`, chips: `<div class="scroll" role="group" aria-label="Especialidad">${SPECS.filter(sp => list.some(x => (x.specialties || []).includes(sp))).map(sp => `<button class="chip" type="button" data-chip-for="${id}" data-chip-key="spec" data-chip-mode="has" data-val="${sp}" aria-pressed="false">${sp}</button>`).join("")}</div>`, selects: select(id, "city", "Ciudad", uniq(list.map(x => x.city)).sort()) + select(id, "mod", "Modalidad", uniq(list.map(x => x.modality || "Presencial")).sort()) + sortSelPro(id), items: list.map(proCard).join(""), emptyText: "Ningún centro coincide. Quita algún filtro." })}
+${note(2)}`;
+    write(p + "index.html", layout({ depth: 2, pathname: p, title: `Psicólogos, neuropsicólogos y coaches en ${c}`, description: `${list.length} centros de psicología, neuropsicología y coaching en ${c}, con valoraciones, resumen y contacto.`, body, active: "cerca-de-ti/", jsonld: [breadcrumbLd([["cerca-de-ti/", "Cerca de ti"], [p, c]]), ...list.slice(0, 40).map(x => ({ "@context": "https://schema.org", "@type": "MedicalBusiness", name: x.name, url: x.url, address: { "@type": "PostalAddress", addressLocality: x.city, addressRegion: c, addressCountry: "ES" }, ...(x.rating && x.ratingSource === "Google" ? {} : {}) }))] }));
+    sx("g", `Psicólogos y neuropsicólogos en ${c}`, p, `${list.length} centros y profesionales en ${c}`, [c, ...uniq(list.map(x => x.city))], "Directorio");
+  }
+  pros.forEach(x => sx("d", `${x.name} · ${x.city}`, `cerca-de-ti/${slug(x.ccaa)}/#${x.id}`, `${(x.specialties || []).join(", ")} · ${x.city}. ${x.summary}`, [...(x.specialties || []), x.city, x.ccaa, ...(x.services || [])], x.ccaa));
 }
 
 /* ---------- TEMAS ---------- */
@@ -496,7 +558,7 @@ const sourcesCount = uniq(articles.map(a => a.source.name)).length;
 prosePage("sobre-nosotros/", "Quiénes somos", `${cfg.siteName} es un proyecto de ${cfg.company.name} para que cualquier persona encuentre, en español y en un solo sitio, información fiable y recursos útiles sobre la salud de su cerebro.`, `
 <h2>Nuestra misión</h2><p>La información sobre memoria, demencias, atención o sueño está repartida entre cientos de organismos, hospitales, sociedades científicas y empresas. Nosotros la ordenamos: resumimos lo esencial en lenguaje claro, te llevamos siempre a la fuente original y te ayudamos a dar el siguiente paso, ya sea evaluarte, pedir ayuda o elegir una herramienta.</p>
 <h2>Qué encontrarás</h2><ul><li><b>${articles.length} resúmenes</b> de ${sourcesCount} fuentes oficiales y científicas.</li><li><b>${evaluation.length} recursos de evaluación</b> en español, con su canal de acceso y su coste.</li><li><b>${services.length} servicios profesionales</b> y de apoyo.</li><li><b>${products.length} productos</b> de ${uniq(products.map(p => p.brand)).length} marcas.</li><li><b>${topics.length} temas</b> que lo conectan todo.</li></ul>
-<h2>Lo que no somos</h2><p>No somos un servicio sanitario ni diagnosticamos. No vendemos productos ni cobramos por aparecer en el portal. Cuando algo cambie, lo diremos en nuestra <a href="${link(1, "legal/transparencia/")}">política de transparencia</a>.</p>
+<h2>Lo que no somos</h2><p>No somos un servicio sanitario ni diagnosticamos. No vendemos productos. CogniFit es nuestro socio destacado y aparece señalado como tal; nadie más paga por aparecer. Lo explicamos en nuestra <a href="${link(1, "legal/transparencia/")}">política de transparencia</a>.</p>
 <h2>Quién está detrás</h2><p>${esc(cfg.siteName)} es propiedad de <b>${esc(cfg.company.name)}</b>. Puedes escribirnos a <b>${esc(cfg.email)}</b>.</p>
 <p><a class="btn btn-primary" href="${link(1, "contacto/")}">Contactar</a></p>`);
 prosePage("metodologia/", "Cómo seleccionamos y resumimos", "Criterios editoriales para que lo que lees aquí sea fiable, útil y transparente.", `
@@ -521,7 +583,7 @@ for (const lp of legalPages(cfg)) prosePage(`legal/${lp.slug}/`, lp.title, lp.in
 write("404.html", layout({ depth: 0, pathname: "404.html", title: "Página no encontrada", description: "La página que buscas no existe.", body: `<div class="wrap" style="padding-block:80px;text-align:center"><h1>No encontramos esta página</h1><p style="color:var(--mute)">Puede que se haya movido. Prueba con el buscador o vuelve al inicio.</p><p><button class="btn btn-primary" type="button" data-open-search>${icon("search", 18)} Buscar</button> <a class="btn btn-ghost" href="/">Ir al inicio</a></p></div>` }).replace(/data-root="\.\/"/, 'data-root="/"').replace(/(href|src)="(assets|feed\.xml|actualidad|evaluacion|profesionales|productos|temas|empieza-aqui|buscar|sobre-nosotros|metodologia|para-empresas|contacto|legal)/g, '$1="/$2'));
 [["Actualidad", "actualidad/"], ["Productos", "productos/"], ["Profesionales y servicios", "profesionales/"], ["Evaluación", "evaluacion/"], ["Temas de la A a la Z", "temas/"], ["Quiénes somos", "sobre-nosotros/"], ["Contacto", "contacto/"], ["Para empresas y profesionales", "para-empresas/"]].forEach(([t, u]) => sx("g", t, u, "Sección del portal", [t], "Página"));
 write("assets/search.json", JSON.stringify(searchIndex));
-const urls = ["", "actualidad/", "productos/", "profesionales/", "evaluacion/", "temas/", "buscar/", "empieza-aqui/", "sobre-nosotros/", "metodologia/", "para-empresas/", "contacto/", ...articleCats.map(c => `actualidad/${slug(c)}/`), ...productCats.map(c => `productos/${slug(c)}/`), ...serviceCats.map(c => `profesionales/${slug(c)}/`), ...articles.map(a => `actualidad/${a.slug}/`), ...topics.map(t => `temas/${t.slug}/`), ...legalPages(cfg).map(l => `legal/${l.slug}/`)];
+const urls = ["", "actualidad/", "productos/", "profesionales/", "evaluacion/", "temas/", "buscar/", "empieza-aqui/", "sobre-nosotros/", "metodologia/", "para-empresas/", "contacto/", ...articleCats.map(c => `actualidad/${slug(c)}/`), ...productCats.map(c => `productos/${slug(c)}/`), ...serviceCats.map(c => `profesionales/${slug(c)}/`), ...articles.map(a => `actualidad/${a.slug}/`), ...topics.map(t => `temas/${t.slug}/`), ...legalPages(cfg).map(l => `legal/${l.slug}/`), "cerca-de-ti/", ...CCAA.filter(c => pros.some(x => x.ccaa === c)).map(c => `cerca-de-ti/${slug(c)}/`)];
 write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `<url><loc>${cfg.baseUrl}/${u}</loc><lastmod>${cfg.reviewed}</lastmod></url>`).join("\n")}\n</urlset>\n`);
 write("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${cfg.baseUrl}/sitemap.xml\n`);
 write("CNAME", cfg.domain + "\n");

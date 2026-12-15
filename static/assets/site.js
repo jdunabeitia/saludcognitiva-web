@@ -23,7 +23,7 @@ menuBtn?.addEventListener("click", () => {
 /* Índice de búsqueda: se carga una vez, cuando hace falta */
 let indexPromise = null;
 const loadIndex = () => indexPromise ||= fetch(root + "assets/search.json").then(r => r.json()).then(list => list.map(d => ({ ...d, _t: fold(d.title), _k: fold((d.kw || []).join(" ")), _x: fold(d.text + " " + (d.cat || "")) }))).catch(() => []);
-const TYPE = { a: "Artículo", p: "Producto", s: "Profesionales", e: "Evaluación", t: "Tema", g: "Página" };
+const TYPE = { a: "Artículo", p: "Producto", s: "Profesionales", d: "Cerca de ti", e: "Evaluación", t: "Tema", g: "Página" };
 function search(list, q, max = 40) {
   const ts = terms(q);
   if (!ts.length) return [];
@@ -141,11 +141,12 @@ document.querySelectorAll("[data-filter-list]").forEach(box => {
   items.forEach(it => it._x = fold(it.textContent + " " + (it.dataset.kw || "")));
   let chipVal = "";
   const chipKey = chips[0]?.dataset.chipKey || "cat";
+  const chipMode = chips[0]?.dataset.chipMode || "eq";
   items.forEach((it, i) => it._i = i);
   const sorter = document.querySelector(`select[data-sort-for="${box.id}"]`);
   const sortNow = () => {
     const v = sorter.value;
-    const cmp = { hl: (a, b) => (b.dataset.hl || 0) - (a.dataset.hl || 0) || a._i - b._i, az: (a, b) => (a.dataset.name || "").localeCompare(b.dataset.name || ""), za: (a, b) => (b.dataset.name || "").localeCompare(a.dataset.name || "") }[v];
+    const cmp = { hl: (a, b) => (+b.dataset.hl || 0) - (+a.dataset.hl || 0) || a._i - b._i, az: (a, b) => (a.dataset.name || "").localeCompare(b.dataset.name || ""), za: (a, b) => (b.dataset.name || "").localeCompare(a.dataset.name || "") }[v];
     [...items].sort(cmp).forEach(it => box.appendChild(it));
   };
   sorter?.addEventListener("change", sortNow);
@@ -155,7 +156,7 @@ document.querySelectorAll("[data-filter-list]").forEach(box => {
     for (const it of items) {
       let ok = ts.every(t => it._x.includes(t));
       for (const s of selects) if (s.value && it.dataset[s.dataset.key] !== s.value) ok = false;
-      if (chipVal && it.dataset[chipKey] !== chipVal) ok = false;
+      if (chipVal && (chipMode === "has" ? !(it.dataset[chipKey] || "").split(" ").includes(chipVal) : it.dataset[chipKey] !== chipVal)) ok = false;
       it.hidden = !ok;
       if (ok) n++;
     }
