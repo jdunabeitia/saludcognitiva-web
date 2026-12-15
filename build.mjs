@@ -341,8 +341,9 @@ const sx = (y, title, url, text, kw, cat) => searchIndex.push({ y, title, url, t
   const quick = ["memoria", "alzhéimer", "sueño", "TDAH", "estrés", "test de memoria", "ictus", "dieta mediterránea"];
   const pillars = [
     ["actualidad/", "book", articles.length, "Aprende", "Resúmenes claros de lo que dicen la OMS, el NIH, sociedades científicas y fundaciones, con enlace a la fuente."],
+    ["cerca-de-ti/", "compass", pros.length, "Encuentra profesional", "Psicólogos, neuropsicólogos y coaches de toda España, ordenados por sus valoraciones en Google."],
     ["evaluacion/", "check", evaluation.length, "Evalúa", "Pruebas en línea, unidades de memoria y servicios públicos para valorar tu memoria, atención o ánimo."],
-    ["profesionales/", "people", services.length, "Encuentra ayuda", "Neuropsicología, psicología, neurología, logopedia, asociaciones y líneas de ayuda."],
+    ["profesionales/", "people", services.length, "Recursos y apoyo", "Colegios profesionales, asociaciones, unidades de memoria, formación y líneas de ayuda."],
     ["productos/", "bag", products.length, "Descubre", "Apps, libros, juegos y dispositivos de muchas marcas, ordenados para que elijas con criterio."],
   ];
   const body = `
@@ -352,13 +353,13 @@ const sx = (y, title, url, text, kw, cat) => searchIndex.push({ y, title, url, t
     <p class="lead">El portal de referencia en salud cognitiva en español: aprende, evalúate y encuentra a quién acudir, todo en un mismo sitio y siempre con la fuente oficial a un clic.</p>
     <form class="big-search" role="search" data-search-form><input type="search" placeholder="¿Qué te preocupa? Olvidos, sueño, concentración…" aria-label="Buscar en el portal"><button class="btn btn-primary" type="submit">${icon("search", 18)} Buscar</button></form>
     <div class="chips">${quick.map(q => `<a class="chip" href="${link(0, "buscar/")}?q=${encodeURIComponent(q)}">${esc(q)}</a>`).join("")}</div>
-    <div class="stats"><span><b>${articles.length}</b>resúmenes</span><span><b>${uniq(articles.map(a => a.source.name)).length}</b>fuentes</span><span><b>${evaluation.length}</b>recursos de evaluación</span><span><b>${products.length}</b>productos</span><span><b>${services.length}</b>profesionales y servicios</span></div>
+    <div class="stats"><span><b>${miles(articles.length)}</b>resúmenes</span><span><b>${miles(pros.length)}</b>profesionales cerca de ti</span><span><b>${miles(evaluation.length)}</b>recursos de evaluación</span><span><b>${miles(services.length)}</b>recursos y apoyo</span><span><b>${miles(products.length)}</b>productos</span></div>
   </div>
   ${heroArt()}
 </div></section>
 <section class="band"><div class="wrap">
-  <div class="sec-head"><div><h2>Todo lo que necesitas, en cuatro pasos</h2><p>Empieza por donde quieras. Si no sabes por dónde, el asistente te orienta en tres preguntas.</p></div><a class="btn btn-primary" href="${link(0, "empieza-aqui/")}">${icon("compass", 18)} Empieza aquí</a></div>
-  <div class="grid-4">${pillars.map(([p, ic, n, t, d]) => `<a class="pillar" href="${link(0, p)}"><span class="ico">${icon(ic, 26)}</span><b>${n}</b><h3>${t}</h3><p style="color:var(--mute);margin:0">${d}</p><span class="more">Entrar →</span></a>`).join("")}</div>
+  <div class="sec-head"><div><h2>Todo lo que necesitas, en cinco pasos</h2><p>Empieza por donde quieras. Si no sabes por dónde, el asistente te orienta en tres preguntas.</p></div><a class="btn btn-primary" href="${link(0, "empieza-aqui/")}">${icon("compass", 18)} Empieza aquí</a></div>
+  <div class="grid-5">${pillars.map(([p, ic, n, t, d]) => `<a class="pillar" href="${link(0, p)}"><span class="ico">${icon(ic, 26)}</span><b>${miles(n)}</b><h3>${t}</h3><p style="color:var(--mute);margin:0">${d}</p><span class="more">Entrar →</span></a>`).join("")}</div>
 </div></section>
 <section class="band" style="padding-top:0"><div class="wrap">${partnerBanner(0, "Conoce tu mente en minutos con CogniFit", "Evalúa más de veinte habilidades cognitivas desde casa y entrena con un plan personalizado diseñado por neurocientíficos. En español, en el móvil o en el ordenador.")}</div></section>
 <section class="band soft"><div class="wrap">
