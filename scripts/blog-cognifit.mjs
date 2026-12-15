@@ -1,10 +1,12 @@
 // Trae las publicaciones de salud cognitiva del blog de CogniFit (https://blog.cognifit.com/es/) desde su RSS y las
-// guarda en data/blog-cognifit.json. La web las enseña como enlaces al blog (título, fecha, extracto breve), nunca
-// copia el artículo. Lo lanza GitHub Actions cada día («Blog de CogniFit»).
+// guarda como MATERIAL DE TRABAJO en data/fuentes/blog-cognifit.json (no se publica tal cual). La selección y el
+// resumen los hace la incorporación quincenal (scripts/incorporaciones/INSTRUCCIONES.md), que los mete en Actualidad
+// como un resumen más, con el blog como fuente. Lo lanza GitHub Actions cada día («Blog de CogniFit»).
 // Uso: node scripts/blog-cognifit.mjs [--paginas N]   (por defecto 2 páginas del RSS, unas 20 entradas; la primera vez, más)
 import fs from "node:fs";
 
-const FILE = "data/blog-cognifit.json";
+const FILE = "data/fuentes/blog-cognifit.json";
+fs.mkdirSync("data/fuentes", { recursive: true });
 const FEED = process.env.BLOG_FEED || "https://blog.cognifit.com/es/feed/";
 const pages = process.argv.includes("--paginas") ? +process.argv[process.argv.indexOf("--paginas") + 1] : 2;
 const fold = s => (s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
@@ -35,7 +37,9 @@ for (let page = 1; page <= pages; page++) {
     if (!url.startsWith("https://blog.cognifit.com/") || !title) continue;
     if (!ON_TOPIC.test(fold(`${title} ${cats.join(" ")} ${excerpt}`))) { offTopic++; continue; }
     if (!byLink.has(url)) added++;
-    byLink.set(url, { id: "blog-" + slugOf(url), url, title, date: new Date(tag(it, "pubDate")).toISOString().slice(0, 10), categories: cats.slice(0, 4), excerpt, image });
+    const headings = [...html.matchAll(/<h[23][^>]*>([\s\S]*?)<\/h[23]>/g)].map(m => text(m[1])).filter(Boolean).slice(0, 8);
+    const body = text(html).slice(0, 2500);
+    byLink.set(url, { id: "blog-" + slugOf(url), url, title, date: new Date(tag(it, "pubDate")).toISOString().slice(0, 10), categories: cats.slice(0, 4), excerpt, headings, body });
   }
 }
 const posts = [...byLink.values()].sort((a, b) => b.date.localeCompare(a.date));

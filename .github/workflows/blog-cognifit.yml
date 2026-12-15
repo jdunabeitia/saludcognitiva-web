@@ -1,5 +1,6 @@
 name: Blog de CogniFit
-# Cada día trae las publicaciones nuevas de salud cognitiva de blog.cognifit.com/es y publica la web si hay alguna.
+# Cada día guarda las publicaciones nuevas de salud cognitiva de blog.cognifit.com/es como material de trabajo
+# (data/fuentes/blog-cognifit.json). La incorporación quincenal elige y resume las mejores para Actualidad.
 on:
   schedule:
     - cron: "37 6 * * *"
@@ -25,15 +26,13 @@ jobs:
         with:
           node-version: 22
       - run: node scripts/blog-cognifit.mjs --paginas ${{ inputs.paginas || 2 }}
-      - run: node build.mjs
-      - name: Guardar y publicar si hay novedades
+      - name: Guardar si hay novedades
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add data/blog-cognifit.json
+          git add data/fuentes/blog-cognifit.json
           if git diff --cached --quiet; then echo "Sin novedades."; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Blog de CogniFit: novedades"
           git push
-          gh workflow run deploy.yml --ref main
