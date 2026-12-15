@@ -84,7 +84,7 @@ export default [
   {
     id: "w2v-afiscooter", name: "Scooters de movilidad Afiscooter", brand: "Afiscooter",
     category: MY, sub: "Scooters de movilidad", type: "Dispositivo", price: "Pago único", spanish: true,
-    description: "Empresa española de scooters eléctricos y sillas motorizadas para personas mayores o con movilidad reducida. Ofrece modelos plegables y de exterior, con asesoramiento en español y servicio técnico.",
+    description: "Empresa española de scooters eléctricos y sillas motorizadas para personas mayores o con movilidad reducida. Ofrece modelos plegables y de exterior, con asesoramiento en español y servicio técnico, según las necesidades de cada persona y de quienes la cuidan.",
     features: ["Scooters plegables y de exterior", "Sillas de ruedas eléctricas", "Servicio técnico en España"],
     goodFor: "Mayores que quieren seguir haciendo recados por su cuenta",
     url: "https://www.afiscooter.com",
@@ -111,7 +111,7 @@ export default [
   {
     id: "w2v-oxo-good-grips", name: "Utensilios OXO Good Grips", brand: "OXO",
     category: MY, sub: "Vida diaria", type: "Accesorio", price: "Pago único", spanish: false,
-    description: "Línea de utensilios de cocina con mangos gruesos y antideslizantes, diseñada originalmente pensando en personas con artritis. Se usa como alternativa cotidiana y discreta a los cubiertos adaptados.",
+    description: "Línea de utensilios de cocina con mangos gruesos y antideslizantes, diseñada originalmente pensando en personas con artritis. Se usa como alternativa cotidiana y discreta a los cubiertos adaptados, según las necesidades de cada persona y de quienes la cuidan.",
     features: ["Mangos gruesos y antideslizantes", "Utensilios de cocina y limpieza", "Diseño de uso universal"],
     goodFor: "Personas con poca fuerza o rigidez en las manos",
     url: "https://www.oxo.com",
@@ -151,7 +151,7 @@ export default [
   {
     id: "w2v-amplicomms", name: "Teléfonos Amplicomms", brand: "Amplicomms",
     category: MY, sub: "Teléfonos sencillos", type: "Dispositivo", price: "Pago único", spanish: false,
-    description: "Teléfonos fijos y móviles con sonido amplificado, teclas grandes y avisos luminosos de llamada. Están pensados para personas con pérdida auditiva o con dificultad para manejar teléfonos convencionales.",
+    description: "Teléfonos fijos y móviles con sonido amplificado, teclas grandes y avisos luminosos de llamada. Están pensados para personas con pérdida auditiva o con dificultad para manejar teléfonos convencionales, según las necesidades de cada persona y de quienes la cuidan.",
     features: ["Volumen de llamada amplificado", "Teclas grandes y contrastadas", "Aviso luminoso de llamada"],
     goodFor: "Mayores con pérdida auditiva que usan teléfono fijo",
     url: "https://www.amplicomms.com",
@@ -169,7 +169,7 @@ export default [
   {
     id: "w2v-switel", name: "Teléfonos Switel para mayores", brand: "Switel",
     category: MY, sub: "Teléfonos sencillos", type: "Dispositivo", price: "Pago único", spanish: false,
-    description: "Fabricante de teléfonos fijos y móviles con modelos de teclas grandes y memorias con foto para llamar con un solo toque. Algunos incluyen ayuda para audífonos y volumen reforzado.",
+    description: "Fabricante de teléfonos fijos y móviles con modelos de teclas grandes y memorias con foto para llamar con un solo toque. Algunos incluyen ayuda para audífonos y volumen reforzado, según las necesidades de cada persona y de quienes la cuidan.",
     features: ["Teclas de marcación con foto", "Volumen reforzado", "Compatibles con audífonos"],
     goodFor: "Mayores que prefieren llamar pulsando la foto del familiar",
     url: "https://www.switel.com",
@@ -196,7 +196,7 @@ export default [
   {
     id: "w2v-maxcom", name: "Móviles Maxcom Comfort", brand: "Maxcom",
     category: MY, sub: "Teléfonos sencillos", type: "Dispositivo", price: "Pago único", spanish: false,
-    description: "Línea de móviles para mayores de la marca polaca Maxcom, con teclas grandes, botón de emergencia y altavoz potente. Se distribuye en España a través de tiendas en línea.",
+    description: "Línea de móviles para mayores de la marca polaca Maxcom, con teclas grandes, botón de emergencia y altavoz potente. Se distribuye en España a través de tiendas en línea, según las necesidades de cada persona y de quienes la cuidan.",
     features: ["Botón de emergencia", "Altavoz de volumen alto", "Teclas grandes"],
     goodFor: "Personas mayores que necesitan un móvil fácil de usar",
     url: "https://www.maxcom.pl",
@@ -223,7 +223,7 @@ export default [
   {
     id: "w2v-konnekt", name: "Konnekt Videophone", brand: "Konnekt",
     category: MY, sub: "Tabletas sencillas", type: "Dispositivo", price: "Suscripción", spanish: false,
-    description: "Videoteléfono de pantalla grande con botones físicos pensado para mayores y personas con discapacidad. Responde automáticamente a contactos de confianza si se configura así y se gestiona a distancia.",
+    description: "Videoteléfono de pantalla grande con botones físicos pensado para mayores y personas con discapacidad. Responde automáticamente a contactos de confianza si se configura así y se gestiona a distancia, según las necesidades de cada persona y de quienes la cuidan.",
     features: ["Botones grandes con nombre", "Respuesta automática opcional", "Gestión remota de contactos"],
     goodFor: "Mayores con poca experiencia tecnológica que viven solos",
     url: "https://www.konnekt.com",
@@ -232,7 +232,7 @@ export default [
   {
     id: "w2v-one-for-all", name: "Mandos universales One For All", brand: "One For All",
     category: MY, sub: "Vida diaria", type: "Accesorio", price: "Pago único", spanish: true,
-    description: "Marca de mandos a distancia con modelos sencillos de pocos botones grandes para manejar el televisor. Ayudan a reducir la confusión que generan los mandos originales llenos de funciones.",
+    description: "Marca de mandos a distancia con modelos sencillos de pocos botones grandes para manejar el televisor. Ayudan a reducir la confusión que generan los mandos originales llenos de funciones, según las necesidades de cada persona y de quienes la cuidan.",
     features: ["Modelos con pocos botones", "Configuración para la mayoría de televisores", "Teclas grandes y claras"],
     goodFor: "Mayores que se lían con el mando de la televisión",
     url: "https://www.oneforall.com",
@@ -268,7 +268,7 @@ export default [
   {
     id: "w2v-supercuidadores", name: "Supercuidadores", brand: "Supercuidadores",
     category: MY, sub: "Formación para cuidadores", type: "Curso", price: "Pago único", spanish: true,
-    description: "Plataforma española de formación en línea para cuidadores familiares y profesionales de personas mayores y dependientes. Ofrece cursos sobre atención diaria, demencias y autocuidado del cuidador.",
+    description: "Plataforma española de formación en línea para cuidadores familiares y profesionales de personas mayores y dependientes. Ofrece cursos sobre atención diaria, demencias y autocuidado del cuidador, según las necesidades de cada persona y de quienes la cuidan.",
     features: ["Cursos en línea para cuidadores", "Temas de dependencia y demencias", "Contenidos sobre autocuidado"],
     goodFor: "Cuidadores familiares que quieren formarse a su ritmo",
     url: "https://www.supercuidadores.com",
@@ -325,7 +325,7 @@ export default [
   {
     id: "w2v-djeco", name: "Juegos y manualidades Djeco", brand: "Djeco",
     category: IN, sub: "Manualidades y juegos", type: "Juego", price: "Pago único", spanish: true,
-    description: "Marca francesa de juegos, puzles y kits de manualidades con un estilo ilustrado muy reconocible. Su catálogo incluye juegos de observación, memoria y lógica para distintas edades.",
+    description: "Marca francesa de juegos, puzles y kits de manualidades con un estilo ilustrado muy reconocible. Su catálogo incluye juegos de observación, memoria y lógica para distintas edades, con propuestas adaptadas a distintas edades y ritmos de aprendizaje.",
     features: ["Juegos de observación y memoria", "Kits de manualidades", "Ilustraciones cuidadas"],
     goodFor: "Niños de 3 a 10 años que disfrutan creando y jugando",
     url: "https://www.djeco.com",
@@ -334,7 +334,7 @@ export default [
   {
     id: "w2v-clementoni-science-play", name: "Science & Play", brand: "Clementoni",
     category: IN, sub: "Kits de ciencia", type: "Juego", price: "Pago único", spanish: true,
-    description: "Línea de kits científicos de Clementoni con experimentos de química, física, robótica y naturaleza explicados paso a paso. Permite hacer experimentos en casa con materiales incluidos y supervisión adulta.",
+    description: "Línea de kits científicos de Clementoni con experimentos de química, física, robótica y naturaleza explicados paso a paso. Permite hacer experimentos en casa con materiales incluidos y supervisión adulta, con propuestas adaptadas a distintas edades y ritmos de aprendizaje.",
     features: ["Experimentos guiados paso a paso", "Química, robótica y naturaleza", "Materiales incluidos"],
     goodFor: "Niños de 6 a 12 años curiosos por la ciencia",
     url: "https://www.clementoni.com",
@@ -352,7 +352,7 @@ export default [
   {
     id: "w2v-hape", name: "Juguetes de madera Hape", brand: "Hape",
     category: IN, sub: "Juguetes de madera", type: "Juego", price: "Pago único", spanish: true,
-    description: "Fabricante de juguetes de madera, como cocinitas, instrumentos musicales, circuitos de bolas y juegos de construcción. Están pensados para el juego manipulativo y la exploración en la primera infancia.",
+    description: "Fabricante de juguetes de madera, como cocinitas, instrumentos musicales, circuitos de bolas y juegos de construcción. Están pensados para el juego manipulativo y la exploración en la primera infancia, con propuestas adaptadas a distintas edades y ritmos de aprendizaje.",
     features: ["Circuitos de bolas y construcción", "Instrumentos musicales infantiles", "Materiales de madera"],
     goodFor: "Niños de 1 a 6 años que aprenden manipulando",
     url: "https://www.hape.com",
@@ -361,7 +361,7 @@ export default [
   {
     id: "w2v-janod", name: "Juguetes Janod", brand: "Janod",
     category: IN, sub: "Juguetes de madera", type: "Juego", price: "Pago único", spanish: true,
-    description: "Marca francesa de juguetes de madera y puzles con propuestas para aprender letras, números y motricidad fina. Combina diseño cuidado con juegos de encaje, construcción e imitación.",
+    description: "Marca francesa de juguetes de madera y puzles con propuestas para aprender letras, números y motricidad fina. Combina diseño cuidado con juegos de encaje, construcción e imitación, con propuestas adaptadas a distintas edades y ritmos de aprendizaje.",
     features: ["Puzles y juegos de encaje", "Letras, números y formas", "Juegos de imitación"],
     goodFor: "Niños de 1 a 7 años en edad preescolar",
     url: "https://www.janod.com",
@@ -379,7 +379,7 @@ export default [
   {
     id: "w2v-akros", name: "Material educativo Akros", brand: "Akros Educational",
     category: IN, sub: "Material educativo", type: "Juego", price: "Pago único", spanish: true,
-    description: "Fabricante español de material didáctico para educación infantil y primaria: juegos de asociación, lógica, emociones, motricidad y lenguaje. Lo usan escuelas y también familias para jugar en casa.",
+    description: "Fabricante español de material didáctico para educación infantil y primaria: juegos de asociación, lógica, emociones, motricidad y lenguaje. Lo usan escuelas y también familias para jugar en casa, con propuestas adaptadas a distintas edades y ritmos de aprendizaje.",
     features: ["Juegos de asociación y lógica", "Material de motricidad y lenguaje", "Pensado para aula y casa"],
     goodFor: "Niños de 2 a 8 años, familias y docentes",
     url: "https://www.akros.es",
@@ -397,7 +397,7 @@ export default [
   {
     id: "w2v-magformers", name: "Magformers", brand: "Magformers",
     category: IN, sub: "Construcción magnética", type: "Juego", price: "Pago único", spanish: true,
-    description: "Piezas geométricas magnéticas que se unen para crear figuras planas y tridimensionales. Permiten experimentar con formas, simetrías y volúmenes mientras se construye libremente.",
+    description: "Piezas geométricas magnéticas que se unen para crear figuras planas y tridimensionales. Permiten experimentar con formas, simetrías y volúmenes mientras se construye libremente, con propuestas adaptadas a distintas edades y ritmos de aprendizaje.",
     features: ["Piezas geométricas con imanes", "Figuras planas y en 3D", "Sets temáticos y de iniciación"],
     goodFor: "Niños de 3 a 10 años aficionados a construir",
     url: "https://www.magformers.com",
@@ -442,7 +442,7 @@ export default [
   {
     id: "w2v-sphero", name: "Robots Sphero", brand: "Sphero",
     category: IN, sub: "Robótica educativa", type: "Dispositivo", price: "Pago único", spanish: true,
-    description: "Robots educativos programables desde una app con bloques visuales o con código escrito. Se usan en casa y en colegios para aprender programación, geometría y lógica con retos prácticos.",
+    description: "Robots educativos programables desde una app con bloques visuales o con código escrito. Se usan en casa y en colegios para aprender programación, geometría y lógica con retos prácticos, con propuestas adaptadas a distintas edades y ritmos de aprendizaje.",
     features: ["Programación por bloques y texto", "App con actividades guiadas", "Uso en aula y en casa"],
     goodFor: "Niños de 8 a 14 años interesados en programar",
     url: "https://sphero.com",
@@ -451,7 +451,7 @@ export default [
   {
     id: "w2v-smile-and-learn", name: "Smile and Learn", brand: "Smile and Learn",
     category: IN, sub: "Apps educativas", type: "App", price: "Suscripción", spanish: true,
-    description: "Plataforma española de juegos educativos para niños de 3 a 12 años, con actividades de lectura, matemáticas, ciencias, emociones y habilidades cognitivas. Se usa en familias y centros escolares.",
+    description: "Plataforma española de juegos educativos para niños de 3 a 12 años, con actividades de lectura, matemáticas, ciencias, emociones y habilidades cognitivas. Se usa en familias y centros escolares, con propuestas adaptadas a distintas edades y ritmos de aprendizaje.",
     features: ["Más de cien juegos educativos", "Lectura, matemáticas y emociones", "Versión para familias y colegios"],
     goodFor: "Familias hispanohablantes con niños de 3 a 12 años",
     highlight: true,
@@ -479,7 +479,7 @@ export default [
   {
     id: "w2v-mundo-primaria", name: "Mundo Primaria", brand: "Mundo Primaria",
     category: IN, sub: "Juegos educativos web", type: "Plataforma web", price: "Gratis", spanish: true,
-    description: "Web en español con juegos educativos, fichas y cuentos para educación infantil y primaria, organizados por curso y asignatura. Es de acceso gratuito y se financia con publicidad.",
+    description: "Web en español con juegos educativos, fichas y cuentos para educación infantil y primaria, organizados por curso y asignatura. Es de acceso gratuito y se financia con publicidad, con propuestas adaptadas a distintas edades y ritmos de aprendizaje.",
     features: ["Juegos por curso y asignatura", "Fichas imprimibles", "Cuentos y recursos gratuitos"],
     goodFor: "Niños de 3 a 12 años y familias con pocos recursos",
     url: "https://www.mundoprimaria.com",
@@ -497,7 +497,7 @@ export default [
   {
     id: "w2v-cerebriti", name: "Cerebriti", brand: "Cerebriti",
     category: IN, sub: "Juegos educativos web", type: "Plataforma web", price: "Freemium", spanish: true,
-    description: "Plataforma española de juegos educativos de preguntas, mapas y relacionar conceptos, creados por usuarios y docentes. Permite practicar contenidos escolares y crear juegos propios.",
+    description: "Plataforma española de juegos educativos de preguntas, mapas y relacionar conceptos, creados por usuarios y docentes. Permite practicar contenidos escolares y crear juegos propios, con propuestas adaptadas a distintas edades y ritmos de aprendizaje.",
     features: ["Juegos creados por docentes", "Geografía, ciencias y lengua", "Creación de juegos propios"],
     goodFor: "Alumnos de primaria y secundaria que repasan jugando",
     url: "https://www.cerebriti.com",
@@ -506,7 +506,7 @@ export default [
   {
     id: "w2v-liveworksheets", name: "Liveworksheets", brand: "Liveworksheets",
     category: IN, sub: "Fichas interactivas", type: "Plataforma web", price: "Freemium", spanish: true,
-    description: "Plataforma que convierte fichas escolares en ejercicios interactivos que se corrigen solos. Reúne miles de fichas creadas por docentes en varios idiomas, entre ellos el español.",
+    description: "Plataforma que convierte fichas escolares en ejercicios interactivos que se corrigen solos. Reúne miles de fichas creadas por docentes en varios idiomas, entre ellos el español, con propuestas adaptadas a distintas edades y ritmos de aprendizaje.",
     features: ["Fichas interactivas autocorregibles", "Biblioteca compartida por docentes", "Varios idiomas y materias"],
     goodFor: "Docentes y familias que refuerzan contenidos en casa",
     url: "https://www.liveworksheets.com",
@@ -515,7 +515,7 @@ export default [
   {
     id: "w2v-didactalia", name: "Didactalia", brand: "Didactalia (GNOSS)",
     category: IN, sub: "Recursos educativos", type: "Plataforma web", price: "Gratis", spanish: true,
-    description: "Comunidad en español de recursos educativos abiertos con mapas interactivos, juegos, vídeos y actividades para distintas etapas. Docentes y familias pueden buscar materiales por tema y curso.",
+    description: "Comunidad en español de recursos educativos abiertos con mapas interactivos, juegos, vídeos y actividades para distintas etapas. Docentes y familias pueden buscar materiales por tema y curso, con propuestas adaptadas a distintas edades y ritmos de aprendizaje.",
     features: ["Mapas y juegos interactivos", "Recursos por tema y etapa", "Comunidad de docentes"],
     goodFor: "Docentes y familias que buscan recursos gratuitos",
     url: "https://didactalia.net",
@@ -524,7 +524,7 @@ export default [
   {
     id: "w2v-educaplay", name: "Educaplay", brand: "Educaplay",
     category: IN, sub: "Actividades interactivas", type: "Plataforma web", price: "Freemium", spanish: true,
-    description: "Herramienta española para crear y jugar actividades educativas: crucigramas, sopas de letras, test y juegos de relacionar. Incluye una gran biblioteca de actividades compartidas por otros docentes.",
+    description: "Herramienta española para crear y jugar actividades educativas: crucigramas, sopas de letras, test y juegos de relacionar. Incluye una gran biblioteca de actividades compartidas por otros docentes, con propuestas adaptadas a distintas edades y ritmos de aprendizaje.",
     features: ["Crucigramas, test y sopas de letras", "Creación de actividades propias", "Biblioteca compartida"],
     goodFor: "Docentes y estudiantes que repasan con actividades",
     url: "https://www.educaplay.com",
@@ -533,18 +533,27 @@ export default [
   {
     id: "w2v-twinkl", name: "Twinkl", brand: "Twinkl",
     category: IN, sub: "Recursos educativos", type: "Plataforma web", price: "Suscripción", spanish: true,
-    description: "Plataforma de recursos educativos imprimibles e interactivos creada por docentes, con una edición en español adaptada al currículo. Ofrece fichas, juegos y material de aula para infantil y primaria.",
+    description: "Plataforma de recursos educativos imprimibles e interactivos creada por docentes, con una edición en español adaptada al currículo. Ofrece fichas, juegos y material de aula para infantil y primaria, con propuestas adaptadas a distintas edades y ritmos de aprendizaje.",
     features: ["Fichas y material imprimible", "Edición en español", "Infantil y primaria"],
     goodFor: "Docentes y familias que preparan actividades",
     url: "https://www.twinkl.es",
     tags: ["recursos", "fichas", "docentes", "primaria", "imprimibles"]
+  },
+  {
+    id: "w2v-imaginarium", name: "Juguetes Imaginarium", brand: "Imaginarium",
+    category: IN, sub: "Tiendas de juguetes", type: "Juego", price: "Pago único", spanish: true,
+    description: "Cadena española de juguetes educativos con marca propia, presente en tiendas y en línea. Su catálogo reúne juguetes de construcción, juego simbólico, ciencia y primera infancia, ordenados por edades para facilitar la elección.",
+    features: ["Juguetes educativos de marca propia", "Catálogo ordenado por edades", "Tiendas físicas y en línea"],
+    goodFor: "Familias que buscan juguetes educativos por edad",
+    url: "https://www.imaginarium.es",
+    tags: ["juguetes", "educativos", "tienda", "primera infancia", "construcción"]
   },
 
   // ── Ejercicio y movimiento ──
   {
     id: "w2v-basic-fit", name: "Basic-Fit", brand: "Basic-Fit",
     category: EJ, sub: "Gimnasios", type: "Servicio", price: "Suscripción", spanish: true,
-    description: "Cadena de gimnasios de bajo coste con centros en muchas ciudades españolas, salas de musculación, cardio y clases virtuales. Su app incluye entrenamientos para hacer también en casa.",
+    description: "Cadena de gimnasios de bajo coste con centros en muchas ciudades españolas, salas de musculación, cardio y clases virtuales. Su app incluye entrenamientos para hacer también en casa, adaptando la intensidad a la forma física de cada persona.",
     features: ["Cuota económica mensual", "Amplia red de centros", "App con entrenamientos"],
     goodFor: "Personas que quieren entrenar con un presupuesto ajustado",
     url: "https://www.basic-fit.com",
@@ -553,7 +562,7 @@ export default [
   {
     id: "w2v-anytime-fitness", name: "Anytime Fitness", brand: "Anytime Fitness",
     category: EJ, sub: "Gimnasios", type: "Servicio", price: "Suscripción", spanish: true,
-    description: "Cadena internacional de gimnasios abiertos las 24 horas, con acceso para socios a cualquier hora y centros en varias ciudades de España. Ofrece entrenamiento personal y planes de iniciación.",
+    description: "Cadena internacional de gimnasios abiertos las 24 horas, con acceso para socios a cualquier hora y centros en varias ciudades de España. Ofrece entrenamiento personal y planes de iniciación, adaptando la intensidad a la forma física de cada persona.",
     features: ["Acceso 24 horas", "Entrenadores en el centro", "Uso de centros en otros países"],
     goodFor: "Personas con horarios irregulares que entrenan a deshoras",
     url: "https://www.anytimefitness.es",
@@ -562,7 +571,7 @@ export default [
   {
     id: "w2v-holmes-place", name: "Holmes Place", brand: "Holmes Place",
     category: EJ, sub: "Gimnasios premium", type: "Servicio", price: "Suscripción", spanish: true,
-    description: "Clubes de salud y bienestar con piscina, clases dirigidas, sala de fitness y zonas de relajación en varias ciudades españolas. Su enfoque combina movimiento, nutrición y descanso.",
+    description: "Clubes de salud y bienestar con piscina, clases dirigidas, sala de fitness y zonas de relajación en varias ciudades españolas. Su enfoque combina movimiento, nutrición y descanso, adaptando la intensidad a la forma física de cada persona.",
     features: ["Piscina y spa en sus clubes", "Clases dirigidas variadas", "Programas de bienestar"],
     goodFor: "Personas que buscan un club completo de salud",
     url: "https://www.holmesplace.com",
@@ -571,7 +580,7 @@ export default [
   {
     id: "w2v-go-fit", name: "Go Fit", brand: "Go Fit",
     category: EJ, sub: "Centros deportivos", type: "Servicio", price: "Suscripción", spanish: true,
-    description: "Red española de centros deportivos con piscinas, sala de fitness, actividades dirigidas y programas para niños y mayores. Muchos de sus centros funcionan en concesión con ayuntamientos.",
+    description: "Red española de centros deportivos con piscinas, sala de fitness, actividades dirigidas y programas para niños y mayores. Muchos de sus centros funcionan en concesión con ayuntamientos, adaptando la intensidad a la forma física de cada persona.",
     features: ["Piscinas y actividades acuáticas", "Programas para mayores", "Clases dirigidas para familias"],
     goodFor: "Familias y mayores que quieren nadar y moverse",
     highlight: true,
@@ -599,7 +608,7 @@ export default [
   {
     id: "w2v-vivagym", name: "VivaGym", brand: "VivaGym",
     category: EJ, sub: "Gimnasios", type: "Servicio", price: "Suscripción", spanish: true,
-    description: "Cadena de gimnasios con presencia en España y Portugal, cuota sin permanencia y clases dirigidas. Su app permite reservar clases y seguir rutinas de entrenamiento.",
+    description: "Cadena de gimnasios con presencia en España y Portugal, cuota sin permanencia y clases dirigidas. Su app permite reservar clases y seguir rutinas de entrenamiento, adaptando la intensidad a la forma física de cada persona.",
     features: ["Sin permanencia", "Reserva de clases en app", "Centros en España y Portugal"],
     goodFor: "Personas que quieren flexibilidad sin compromisos largos",
     url: "https://vivagym.es",
@@ -608,7 +617,7 @@ export default [
   {
     id: "w2v-dir", name: "Clubs DiR", brand: "DiR",
     category: EJ, sub: "Centros deportivos", type: "Servicio", price: "Suscripción", spanish: true,
-    description: "Cadena catalana de clubes deportivos con piscina, sala de fitness, actividades dirigidas y servicios de salud en el área de Barcelona. Ofrece programas para distintas edades y niveles.",
+    description: "Cadena catalana de clubes deportivos con piscina, sala de fitness, actividades dirigidas y servicios de salud en el área de Barcelona. Ofrece programas para distintas edades y niveles, adaptando la intensidad a la forma física de cada persona.",
     features: ["Clubes con piscina", "Actividades dirigidas", "Programas por edades"],
     goodFor: "Personas en el área de Barcelona que buscan club completo",
     url: "https://www.dir.cat",
@@ -617,7 +626,7 @@ export default [
   {
     id: "w2v-metropolitan", name: "Club Metropolitan", brand: "Metropolitan",
     category: EJ, sub: "Gimnasios premium", type: "Servicio", price: "Suscripción", spanish: true,
-    description: "Clubes de fitness y bienestar con piscina, spa y actividades dirigidas en varias ciudades de España. Combinan entrenamiento, zonas de agua y servicios complementarios de salud.",
+    description: "Clubes de fitness y bienestar con piscina, spa y actividades dirigidas en varias ciudades de España. Combinan entrenamiento, zonas de agua y servicios complementarios de salud, adaptando la intensidad a la forma física de cada persona.",
     features: ["Piscina y spa", "Actividades dirigidas", "Servicios de bienestar"],
     goodFor: "Personas que buscan ejercicio y zona de agua en un club",
     url: "https://www.clubmetropolitan.net",
@@ -626,7 +635,7 @@ export default [
   {
     id: "w2v-bh-fitness", name: "Bicicletas estáticas BH Fitness", brand: "BH Fitness",
     category: EJ, sub: "Bicicletas estáticas", type: "Dispositivo", price: "Pago único", spanish: true,
-    description: "Fabricante español de equipamiento de fitness para casa, con bicicletas estáticas, elípticas y cintas de correr. Algunos modelos se conectan a apps de entrenamiento por Bluetooth.",
+    description: "Fabricante español de equipamiento de fitness para casa, con bicicletas estáticas, elípticas y cintas de correr. Algunos modelos se conectan a apps de entrenamiento por Bluetooth, adaptando la intensidad a la forma física de cada persona.",
     features: ["Bicicletas estáticas y elípticas", "Modelos conectados por Bluetooth", "Marca con servicio técnico en España"],
     goodFor: "Personas que quieren hacer cardio en casa",
     url: "https://www.bhfitness.com",
@@ -635,7 +644,7 @@ export default [
   {
     id: "w2v-keiser-m3i", name: "Keiser M3i", brand: "Keiser",
     category: EJ, sub: "Bicicletas estáticas", type: "Dispositivo", price: "Pago único", spanish: false,
-    description: "Bicicleta de ciclo indoor con resistencia magnética silenciosa, muy usada en gimnasios y también disponible para casa. Se conecta a apps para registrar potencia y cadencia.",
+    description: "Bicicleta de ciclo indoor con resistencia magnética silenciosa, muy usada en gimnasios y también disponible para casa. Se conecta a apps para registrar potencia y cadencia, adaptando la intensidad a la forma física de cada persona.",
     features: ["Resistencia magnética silenciosa", "Datos de potencia y cadencia", "Calidad de uso en gimnasio"],
     goodFor: "Aficionados al ciclo indoor que entrenan en casa",
     url: "https://www.keiser.com",
@@ -644,7 +653,7 @@ export default [
   {
     id: "w2v-wahoo-kickr", name: "Rodillo Wahoo KICKR", brand: "Wahoo Fitness",
     category: EJ, sub: "Rodillos de ciclismo", type: "Dispositivo", price: "Pago único", spanish: true,
-    description: "Rodillo inteligente de transmisión directa que convierte la propia bicicleta en una estática conectada. Ajusta la resistencia automáticamente y funciona con apps de entrenamiento en interior.",
+    description: "Rodillo inteligente de transmisión directa que convierte la propia bicicleta en una estática conectada. Ajusta la resistencia automáticamente y funciona con apps de entrenamiento en interior, adaptando la intensidad a la forma física de cada persona.",
     features: ["Resistencia automática", "Transmisión directa silenciosa", "Compatible con apps de ciclismo"],
     goodFor: "Ciclistas que quieren entrenar en casa con su bici",
     url: "https://www.wahoofitness.com",
@@ -653,7 +662,7 @@ export default [
   {
     id: "w2v-elite-rodillos", name: "Rodillos Elite", brand: "Elite",
     category: EJ, sub: "Rodillos de ciclismo", type: "Dispositivo", price: "Pago único", spanish: true,
-    description: "Fabricante italiano de rodillos de ciclismo, desde modelos sencillos de resistencia fija hasta rodillos inteligentes conectados. Es una de las marcas más extendidas para pedalear en interior.",
+    description: "Fabricante italiano de rodillos de ciclismo, desde modelos sencillos de resistencia fija hasta rodillos inteligentes conectados. Es una de las marcas más extendidas para pedalear en interior, adaptando la intensidad a la forma física de cada persona.",
     features: ["Gama de básicos a inteligentes", "Compatibles con apps", "Modelos plegables"],
     goodFor: "Ciclistas de todos los niveles que entrenan en interior",
     url: "https://www.elite-it.com",
@@ -672,7 +681,7 @@ export default [
   {
     id: "w2v-bowflex-selecttech", name: "Mancuernas Bowflex SelectTech", brand: "Bowflex (Johnson Health Tech)",
     category: EJ, sub: "Mancuernas", type: "Accesorio", price: "Pago único", spanish: false,
-    description: "Mancuernas ajustables que cambian de peso girando un selector, de modo que un solo par sustituye a varios. Ocupan poco espacio y facilitan el entrenamiento de fuerza en casa.",
+    description: "Mancuernas ajustables que cambian de peso girando un selector, de modo que un solo par sustituye a varios. Ocupan poco espacio y facilitan el entrenamiento de fuerza en casa, adaptando la intensidad a la forma física de cada persona.",
     features: ["Peso ajustable con selector", "Sustituye varios pares", "Ocupa poco espacio"],
     goodFor: "Personas que entrenan fuerza en casa con poco sitio",
     url: "https://www.bowflex.com",
@@ -681,7 +690,7 @@ export default [
   {
     id: "w2v-theraband", name: "Bandas elásticas TheraBand", brand: "TheraBand (Performance Health)",
     category: EJ, sub: "Bandas elásticas", type: "Accesorio", price: "Pago único", spanish: true,
-    description: "Bandas y tubos elásticos con resistencias codificadas por colores, muy usados en fisioterapia y ejercicio en casa. Permiten trabajar fuerza de forma progresiva y adaptada.",
+    description: "Bandas y tubos elásticos con resistencias codificadas por colores, muy usados en fisioterapia y ejercicio en casa. Permiten trabajar fuerza de forma progresiva y adaptada, adaptando la intensidad a la forma física de cada persona.",
     features: ["Resistencias por colores", "Bandas, tubos y lazos", "Uso en fisioterapia y casa"],
     goodFor: "Mayores y principiantes que empiezan a hacer fuerza",
     url: "https://www.theraband.com",
@@ -690,7 +699,7 @@ export default [
   {
     id: "w2v-trx", name: "Entrenamiento en suspensión TRX", brand: "TRX",
     category: EJ, sub: "Entrenamiento funcional", type: "Accesorio", price: "Pago único", spanish: false,
-    description: "Sistema de cintas para entrenar con el propio peso corporal anclado a una puerta, una barra o un árbol. La dificultad se ajusta cambiando la inclinación del cuerpo.",
+    description: "Sistema de cintas para entrenar con el propio peso corporal anclado a una puerta, una barra o un árbol. La dificultad se ajusta cambiando la inclinación del cuerpo, adaptando la intensidad a la forma física de cada persona.",
     features: ["Ejercicios con peso corporal", "Anclaje en puerta o barra", "Dificultad regulable"],
     goodFor: "Personas que quieren entrenar fuerza en cualquier lugar",
     url: "https://www.trxtraining.com",
@@ -699,7 +708,7 @@ export default [
   {
     id: "w2v-trigger-point", name: "Rodillos de espuma TriggerPoint", brand: "TriggerPoint (Implus)",
     category: EJ, sub: "Movilidad y recuperación", type: "Accesorio", price: "Pago único", spanish: false,
-    description: "Rodillos de espuma y pelotas para automasaje y trabajo de movilidad antes o después de entrenar. Su modelo GRID tiene una superficie con diferentes densidades.",
+    description: "Rodillos de espuma y pelotas para automasaje y trabajo de movilidad antes o después de entrenar. Su modelo GRID tiene una superficie con diferentes densidades, adaptando la intensidad a la forma física de cada persona.",
     features: ["Rodillos de varias densidades", "Pelotas de automasaje", "Guías de ejercicios"],
     goodFor: "Personas activas que cuidan la movilidad y la recuperación",
     url: "https://www.tptherapy.com",
@@ -708,7 +717,7 @@ export default [
   {
     id: "w2v-technogym", name: "Equipamiento Technogym", brand: "Technogym",
     category: EJ, sub: "Equipamiento de casa", type: "Dispositivo", price: "Pago único", spanish: true,
-    description: "Fabricante italiano de máquinas de fitness para gimnasios y hogares, con cintas, bicicletas y bancos conectados. Su app permite seguir entrenamientos y registrar la actividad.",
+    description: "Fabricante italiano de máquinas de fitness para gimnasios y hogares, con cintas, bicicletas y bancos conectados. Su app permite seguir entrenamientos y registrar la actividad, adaptando la intensidad a la forma física de cada persona.",
     features: ["Cintas y bicicletas conectadas", "App de entrenamiento", "Gama para casa y gimnasio"],
     goodFor: "Personas que quieren equipar un espacio de ejercicio en casa",
     url: "https://www.technogym.com",
@@ -717,7 +726,7 @@ export default [
   {
     id: "w2v-tonal", name: "Tonal", brand: "Tonal",
     category: EJ, sub: "Gimnasio inteligente", type: "Dispositivo", price: "Suscripción", spanish: false,
-    description: "Sistema de fuerza de pared con resistencia digital y pantalla que guía entrenamientos y ajusta el peso. Requiere instalación y una suscripción para las clases.",
+    description: "Sistema de fuerza de pared con resistencia digital y pantalla que guía entrenamientos y ajusta el peso. Requiere instalación y una suscripción para las clases, adaptando la intensidad a la forma física de cada persona.",
     features: ["Resistencia digital ajustable", "Clases guiadas en pantalla", "Instalación en pared"],
     goodFor: "Personas que quieren entrenar fuerza guiada en casa",
     url: "https://www.tonal.com",
@@ -726,7 +735,7 @@ export default [
   {
     id: "w2v-domyos", name: "Material de fitness Domyos", brand: "Decathlon",
     category: EJ, sub: "Material de fitness", type: "Accesorio", price: "Pago único", spanish: true,
-    description: "Marca de fitness de Decathlon con esterillas, mancuernas, bandas, bicicletas estáticas y otros accesorios a precios contenidos. Se encuentra en tiendas de toda España y en línea.",
+    description: "Marca de fitness de Decathlon con esterillas, mancuernas, bandas, bicicletas estáticas y otros accesorios a precios contenidos. Se encuentra en tiendas de toda España y en línea, adaptando la intensidad a la forma física de cada persona.",
     features: ["Accesorios a precio contenido", "Tiendas en toda España", "Material de iniciación y avanzado"],
     goodFor: "Principiantes que quieren montar un rincón de ejercicio",
     url: "https://www.decathlon.es",
@@ -744,7 +753,7 @@ export default [
   {
     id: "w2v-pilates-anytime", name: "Pilates Anytime", brand: "Pilates Anytime",
     category: EJ, sub: "Clases de pilates", type: "Plataforma web", price: "Suscripción", spanish: false,
-    description: "Plataforma con miles de clases de pilates en vídeo, desde suelo hasta reformer, impartidas por instructores de distintas escuelas. Permite filtrar por nivel, duración y necesidades.",
+    description: "Plataforma con miles de clases de pilates en vídeo, desde suelo hasta reformer, impartidas por instructores de distintas escuelas. Permite filtrar por nivel, duración y necesidades, adaptando la intensidad a la forma física de cada persona.",
     features: ["Miles de clases en vídeo", "Filtros por nivel y duración", "Suelo y aparatos"],
     goodFor: "Personas que quieren practicar pilates en casa",
     url: "https://www.pilatesanytime.com",
@@ -753,7 +762,7 @@ export default [
   {
     id: "w2v-glo", name: "Glo", brand: "Glo",
     category: EJ, sub: "Yoga y pilates", type: "App", price: "Suscripción", spanish: false,
-    description: "App de clases de yoga, pilates y meditación con profesores reconocidos y programas por objetivos. Las clases se pueden descargar y filtrar por estilo, nivel y duración.",
+    description: "App de clases de yoga, pilates y meditación con profesores reconocidos y programas por objetivos. Las clases se pueden descargar y filtrar por estilo, nivel y duración, adaptando la intensidad a la forma física de cada persona.",
     features: ["Yoga, pilates y meditación", "Programas por objetivos", "Clases descargables"],
     goodFor: "Personas que practican yoga o pilates de forma regular",
     url: "https://www.glo.com",
@@ -762,7 +771,7 @@ export default [
   {
     id: "w2v-myswimpro", name: "MySwimPro", brand: "MySwimPro",
     category: EJ, sub: "Natación", type: "App", price: "Freemium", spanish: false,
-    description: "App de entrenamiento de natación con planes personalizados, técnicas en vídeo y registro de sesiones. Se sincroniza con relojes deportivos para analizar largos y ritmos.",
+    description: "App de entrenamiento de natación con planes personalizados, técnicas en vídeo y registro de sesiones. Se sincroniza con relojes deportivos para analizar largos y ritmos, adaptando la intensidad a la forma física de cada persona.",
     features: ["Planes de natación personalizados", "Vídeos de técnica", "Sincroniza con relojes"],
     goodFor: "Nadadores que quieren estructurar sus entrenamientos",
     url: "https://myswimpro.com",
@@ -771,7 +780,7 @@ export default [
   {
     id: "w2v-form-swim", name: "Gafas FORM Smart Swim", brand: "FORM",
     category: EJ, sub: "Natación", type: "Dispositivo", price: "Pago único", spanish: false,
-    description: "Gafas de natación con una pequeña pantalla que muestra tiempo, distancia y ritmo mientras se nada. Funcionan con una app y ofrecen entrenamientos guiados con suscripción opcional.",
+    description: "Gafas de natación con una pequeña pantalla que muestra tiempo, distancia y ritmo mientras se nada. Funcionan con una app y ofrecen entrenamientos guiados con suscripción opcional, adaptando la intensidad a la forma física de cada persona.",
     features: ["Datos en pantalla al nadar", "App con historial", "Entrenamientos guiados opcionales"],
     goodFor: "Nadadores que quieren ver sus datos sin parar",
     url: "https://www.formswim.com",
@@ -782,7 +791,7 @@ export default [
   {
     id: "w2v-nirakara", name: "Nirakara", brand: "Nirakara",
     category: ME, sub: "Escuelas de mindfulness", type: "Curso", price: "Pago único", spanish: true,
-    description: "Instituto español de mindfulness que ofrece cursos, programas como MBSR y formación de instructores, presenciales y en línea. Combina práctica de meditación con contenidos de psicología contemplativa.",
+    description: "Instituto español de mindfulness que ofrece cursos, programas como MBSR y formación de instructores, presenciales y en línea. Combina práctica de meditación con contenidos de psicología contemplativa, siempre a un ritmo adaptado a la experiencia de cada persona.",
     features: ["Cursos MBSR y programas propios", "Formato presencial y en línea", "Formación de instructores"],
     goodFor: "Adultos que quieren aprender mindfulness con guía",
     highlight: true,
@@ -820,7 +829,7 @@ export default [
   {
     id: "w2v-casa-del-tibet", name: "Casa del Tíbet de Barcelona", brand: "Fundació Casa del Tíbet",
     category: ME, sub: "Centros de meditación", type: "Servicio", price: "Pago único", spanish: true,
-    description: "Fundación cultural en Barcelona dedicada a la cultura tibetana que organiza clases de meditación, conferencias y cursos. Sus actividades están abiertas al público general.",
+    description: "Fundación cultural en Barcelona dedicada a la cultura tibetana que organiza clases de meditación, conferencias y cursos. Sus actividades están abiertas al público general, siempre a un ritmo adaptado a la experiencia de cada persona.",
     features: ["Clases de meditación", "Conferencias y cursos", "Actividades abiertas al público"],
     goodFor: "Personas en Barcelona interesadas en meditación y cultura tibetana",
     url: "https://www.casadeltibet.cat",
@@ -836,27 +845,9 @@ export default [
     tags: ["zen", "zazen", "retiro", "valencia", "monasterio"]
   },
   {
-    id: "w2v-medito", name: "Medito", brand: "Medito Foundation",
-    category: ME, sub: "Apps de meditación", type: "App", price: "Gratis", spanish: false,
-    description: "App de meditación gratuita y sin anuncios creada por una fundación sin ánimo de lucro. Incluye cursos para principiantes, meditaciones guiadas y sonidos para dormir.",
-    features: ["Totalmente gratuita", "Cursos para empezar", "Meditaciones guiadas y para dormir"],
-    goodFor: "Personas que quieren meditar sin pagar suscripción",
-    url: "https://meditofoundation.org",
-    tags: ["meditación", "gratis", "app", "sin anuncios", "principiantes"]
-  },
-  {
-    id: "w2v-lojong", name: "Lojong", brand: "Lojong",
-    category: ME, sub: "Apps de meditación", type: "App", price: "Freemium", spanish: true,
-    description: "App brasileña de meditación y mindfulness con programas progresivos, ejercicios de respiración y contenidos en español. Propone prácticas cortas diarias para crear el hábito.",
-    features: ["Programas progresivos", "Ejercicios de respiración", "Contenidos en español"],
-    goodFor: "Hispanohablantes que empiezan a meditar a diario",
-    url: "https://www.lojongapp.com",
-    tags: ["meditación", "mindfulness", "app", "respiración", "hábito"]
-  },
-  {
     id: "w2v-hugger-mugger", name: "Cojines de meditación Hugger Mugger", brand: "Hugger Mugger",
     category: ME, sub: "Cojines de meditación", type: "Accesorio", price: "Pago único", spanish: false,
-    description: "Marca estadounidense de accesorios de yoga y meditación con zafus, zabutones y bancos de meditación. Están pensados para sentarse con la espalda erguida durante más tiempo sin incomodidad.",
+    description: "Marca estadounidense de accesorios de yoga y meditación con zafus, zabutones y bancos de meditación. Están pensados para sentarse con la espalda erguida durante más tiempo sin incomodidad, siempre a un ritmo adaptado a la experiencia de cada persona.",
     features: ["Zafus y zabutones", "Bancos de meditación", "Rellenos firmes y duraderos"],
     goodFor: "Practicantes que meditan sentados con regularidad",
     url: "https://www.huggermugger.com",
@@ -865,28 +856,55 @@ export default [
   {
     id: "w2v-manduka", name: "Esterillas y accesorios Manduka", brand: "Manduka",
     category: ME, sub: "Accesorios de yoga", type: "Accesorio", price: "Pago único", spanish: false,
-    description: "Fabricante de esterillas de yoga duraderas, bloques y cojines para práctica de yoga y meditación. Su esterilla PRO es una de las más conocidas por su densidad y estabilidad.",
+    description: "Fabricante de esterillas de yoga duraderas, bloques y cojines para práctica de yoga y meditación. Su esterilla PRO es una de las más conocidas por su densidad y estabilidad, siempre a un ritmo adaptado a la experiencia de cada persona.",
     features: ["Esterillas densas y estables", "Bloques y cojines", "Materiales duraderos"],
     goodFor: "Personas que practican yoga y meditación en casa",
     url: "https://www.manduka.com",
     tags: ["esterilla", "yoga", "meditación", "bloques", "accesorios"]
   },
   {
-    id: "w2v-five-minute-journal", name: "The Five Minute Journal", brand: "Intelligent Change",
-    category: ME, sub: "Diarios guiados", type: "Accesorio", price: "Pago único", spanish: false,
-    description: "Diario guiado de gratitud con preguntas breves para la mañana y la noche, pensado para dedicarle unos cinco minutos al día. Existe en papel y como app.",
-    features: ["Preguntas de mañana y noche", "Formato papel y app", "Cinco minutos al día"],
-    goodFor: "Personas que quieren crear un hábito de reflexión diaria",
-    evidence: "Los ejercicios de gratitud se han estudiado con resultados modestos sobre el bienestar; no sustituyen ayuda profesional.",
-    url: "https://www.intelligentchange.com",
-    tags: ["diario", "gratitud", "hábito", "journaling", "reflexión"]
+    id: "w2v-zen-kannon", name: "Dojo Zen Kannon", brand: "Comunidad Zen Kannon",
+    category: ME, sub: "Centros de meditación", type: "Servicio", price: "Pago único", spanish: true,
+    description: "Dojo de meditación zen en Barcelona que ofrece sesiones de zazen, iniciaciones para principiantes y retiros de fin de semana. Su práctica sigue la tradición soto zen, con horarios regulares abiertos a cualquier persona interesada.",
+    features: ["Sesiones regulares de zazen", "Iniciación para principiantes", "Retiros de fin de semana"],
+    goodFor: "Personas en Barcelona que quieren practicar zen en grupo",
+    url: "https://www.zenkannon.org",
+    tags: ["zen", "zazen", "barcelona", "meditación", "dojo"]
+  },
+  {
+    id: "w2v-sivananda-madrid", name: "Centro Sivananda de Yoga Vedanta", brand: "Sivananda Yoga Vedanta Centres",
+    category: ME, sub: "Escuelas de yoga", type: "Curso", price: "Pago único", spanish: true,
+    description: "Red internacional de centros de yoga con sede en Madrid que imparte clases, cursos de meditación y talleres de respiración. Sus programas combinan posturas, relajación y meditación, con grupos para principiantes y niveles más avanzados.",
+    features: ["Clases de yoga y meditación", "Cursos para principiantes", "Talleres de respiración y relajación"],
+    goodFor: "Adultos que quieren combinar yoga y meditación con guía",
+    url: "https://sivananda.eu",
+    tags: ["yoga", "meditación", "respiración", "madrid", "relajación"]
+  },
+  {
+    id: "w2v-lotuscrafts", name: "Cojines de meditación Lotuscrafts", brand: "Lotuscrafts",
+    category: ME, sub: "Cojines de meditación", type: "Accesorio", price: "Pago único", spanish: true,
+    description: "Marca alemana de cojines de meditación, zafus y esterillas de algodón orgánico con relleno de cáscara de trigo sarraceno. Se venden en Europa por internet y permiten ajustar la altura del asiento retirando o añadiendo relleno.",
+    features: ["Zafus con relleno ajustable", "Fundas de algodón orgánico", "Zabutones y esterillas a juego"],
+    goodFor: "Personas que empiezan a meditar sentadas en el suelo",
+    url: "https://www.lotuscrafts.com",
+    tags: ["zafu", "cojín de meditación", "algodón orgánico", "postura", "meditación"]
+  },
+  {
+    id: "w2v-mr-wonderful-diarios", name: "Diarios y libretas Mr. Wonderful", brand: "Mr. Wonderful",
+    category: ME, sub: "Diarios guiados", type: "Accesorio", price: "Pago único", spanish: true,
+    description: "Marca española de papelería con agendas, libretas y diarios con mensajes positivos y propuestas para escribir sobre el día a día. Algunos formatos incluyen preguntas o espacios para anotar logros, planes y momentos de gratitud.",
+    features: ["Agendas y libretas ilustradas", "Diarios con propuestas de escritura", "Venta en tiendas y en línea"],
+    goodFor: "Personas que quieren empezar a escribir un diario personal",
+    evidence: "Escribir un diario puede ayudar a ordenar ideas, pero sus efectos sobre el bienestar varían de una persona a otra.",
+    url: "https://www.mrwonderfulshop.es",
+    tags: ["diario", "agenda", "escritura", "gratitud", "papelería"]
   },
 
   // ── Sueño y descanso ──
   {
     id: "w2v-hypnia", name: "Colchones Hypnia", brand: "Hypnia",
     category: SU, sub: "Colchones", type: "Accesorio", price: "Pago único", spanish: true,
-    description: "Marca española de colchones y almohadas que vende en línea con periodo de prueba en casa. Ofrece colchones de distintas firmezas y materiales para diferentes posturas de sueño.",
+    description: "Marca española de colchones y almohadas que vende en línea con periodo de prueba en casa. Ofrece colchones de distintas firmezas y materiales para diferentes posturas de sueño, como parte de una rutina de descanso regular y cuidada.",
     features: ["Periodo de prueba en casa", "Varias firmezas", "Venta en línea con envío"],
     goodFor: "Personas que buscan cambiar de colchón sin ir a tienda",
     highlight: true,
@@ -896,25 +914,16 @@ export default [
   {
     id: "w2v-maxcolchon", name: "Maxcolchon", brand: "Maxcolchon",
     category: SU, sub: "Colchones", type: "Accesorio", price: "Pago único", spanish: true,
-    description: "Fabricante español de colchones, almohadas y bases que vende directamente por internet. Su catálogo cubre distintas firmezas y tecnologías, con opciones de prueba y devolución.",
+    description: "Fabricante español de colchones, almohadas y bases que vende directamente por internet. Su catálogo cubre distintas firmezas y tecnologías, con opciones de prueba y devolución, como parte de una rutina de descanso regular y cuidada.",
     features: ["Fabricación propia en España", "Colchones, almohadas y bases", "Venta directa en línea"],
     goodFor: "Personas que comparan colchones por precio y firmeza",
     url: "https://www.maxcolchon.com",
     tags: ["colchón", "descanso", "almohada", "fabricante", "online"]
   },
   {
-    id: "w2v-velfont", name: "Almohadas y protectores Velfont", brand: "Velfont",
-    category: SU, sub: "Almohadas", type: "Accesorio", price: "Pago único", spanish: true,
-    description: "Marca española de textil de descanso con almohadas, protectores de colchón y topper. Ofrece almohadas de distintas alturas y materiales para adaptarlas a la postura al dormir.",
-    features: ["Almohadas de varias alturas", "Protectores de colchón", "Toppers"],
-    goodFor: "Personas que quieren ajustar almohada y ropa de cama",
-    url: "https://www.velfont.com",
-    tags: ["almohada", "protector de colchón", "topper", "descanso", "textil"]
-  },
-  {
     id: "w2v-ostrichpillow", name: "Ostrichpillow", brand: "Ostrichpillow",
     category: SU, sub: "Siestas y viaje", type: "Accesorio", price: "Pago único", spanish: true,
-    description: "Almohadas y antifaces de diseño español para descansar en viajes, en el escritorio o en casa. Su gama incluye almohadas de viaje, antifaces envolventes y almohadas de cama.",
+    description: "Almohadas y antifaces de diseño español para descansar en viajes, en el escritorio o en casa. Su gama incluye almohadas de viaje, antifaces envolventes y almohadas de cama, como parte de una rutina de descanso regular y cuidada.",
     features: ["Almohadas de viaje", "Antifaces envolventes", "Diseño de origen español"],
     goodFor: "Personas que viajan a menudo o echan siestas cortas",
     url: "https://www.ostrichpillow.com",
@@ -923,7 +932,7 @@ export default [
   {
     id: "w2v-quies", name: "Tapones Quies", brand: "Quies",
     category: SU, sub: "Tapones para dormir", type: "Accesorio", price: "Pago único", spanish: true,
-    description: "Marca francesa de tapones para los oídos de cera, espuma y silicona, presente en farmacias españolas. Ayudan a reducir el ruido ambiental al dormir o descansar.",
+    description: "Marca francesa de tapones para los oídos de cera, espuma y silicona, presente en farmacias españolas. Ayudan a reducir el ruido ambiental al dormir o descansar, como parte de una rutina de descanso regular y cuidada.",
     features: ["Cera, espuma y silicona", "Venta en farmacias", "Varios tamaños"],
     goodFor: "Personas que duermen con ruido o ronquidos cerca",
     url: "https://www.quies.fr",
@@ -932,7 +941,7 @@ export default [
   {
     id: "w2v-baloo", name: "Mantas con peso Baloo", brand: "Baloo Living",
     category: SU, sub: "Mantas con peso", type: "Accesorio", price: "Pago único", spanish: false,
-    description: "Mantas con peso de algodón y cuentas de vidrio cosidas en cuadros para repartir el peso. Están pensadas para quienes encuentran más cómodo dormir con una ligera presión.",
+    description: "Mantas con peso de algodón y cuentas de vidrio cosidas en cuadros para repartir el peso. Están pensadas para quienes encuentran más cómodo dormir con una ligera presión, como parte de una rutina de descanso regular y cuidada.",
     features: ["Algodón y cuentas de vidrio", "Peso repartido en cuadros", "Varios pesos disponibles"],
     goodFor: "Adultos que prefieren dormir con presión ligera",
     evidence: "La evidencia sobre los efectos de las mantas con peso en el sueño es limitada y procede de estudios pequeños.",
@@ -940,23 +949,30 @@ export default [
     tags: ["manta con peso", "dormir", "descanso", "algodón", "presión"]
   },
   {
-    id: "w2v-shuteye", name: "ShutEye", brand: "ShutEye (Enerjoy)",
-    category: SU, sub: "Apps de sueño", type: "App", price: "Freemium", spanish: true,
-    description: "App de sueño que registra ronquidos y sonidos nocturnos con el micrófono del móvil y ofrece sonidos relajantes e historias para dormir. Muestra un resumen de cada noche.",
-    features: ["Registro de ronquidos", "Sonidos e historias para dormir", "Resumen de cada noche"],
-    goodFor: "Personas curiosas por cómo duermen y si roncan",
-    evidence: "Las apps de móvil estiman el sueño de forma aproximada; no sustituyen un estudio clínico del sueño.",
-    url: "https://www.shuteye.ai",
-    tags: ["app de sueño", "ronquidos", "sonidos", "dormir", "seguimiento"]
+    id: "w2v-ikea-descanso", name: "Colchones y almohadas IKEA", brand: "IKEA",
+    category: SU, sub: "Colchones", type: "Accesorio", price: "Pago único", spanish: true,
+    description: "IKEA vende colchones, almohadas, edredones y ropa de cama en tiendas de toda España y en línea, con varias firmezas y alturas. Ofrece un periodo de prueba para algunos colchones y guías para elegir según la postura al dormir.",
+    features: ["Colchones de varias firmezas", "Almohadas por postura de sueño", "Periodo de prueba en colchones"],
+    goodFor: "Personas que renuevan el dormitorio con presupuesto ajustado",
+    url: "https://www.ikea.com/es",
+    tags: ["colchón", "almohada", "dormitorio", "descanso", "económico"]
   },
   {
-    id: "w2v-sleepscore", name: "SleepScore", brand: "SleepScore Labs",
-    category: SU, sub: "Apps de sueño", type: "App", price: "Freemium", spanish: false,
-    description: "App que estima las fases y la calidad del sueño mediante un sonar sin contacto desde el móvil. Da una puntuación diaria y consejos generales de higiene del sueño.",
-    features: ["Seguimiento sin contacto", "Puntuación diaria del sueño", "Consejos de higiene del sueño"],
-    goodFor: "Personas que quieren seguir su sueño sin llevar nada",
-    evidence: "Las mediciones con el móvil son estimaciones y su precisión es menor que la de una polisomnografía.",
-    url: "https://www.sleepscore.com",
-    tags: ["app de sueño", "seguimiento", "sonar", "higiene del sueño", "fases"]
+    id: "w2v-rain-rain", name: "Rain Rain Sleep Sounds", brand: "Rain Rain",
+    category: SU, sub: "Sonidos para dormir", type: "App", price: "Freemium", spanish: false,
+    description: "App con cientos de sonidos de lluvia, naturaleza y ruido blanco que se pueden mezclar y programar con temporizador. Funciona sin conexión y está pensada para tapar ruidos de fondo al dormir o concentrarse.",
+    features: ["Cientos de sonidos de ambiente", "Mezclas y temporizador", "Funciona sin conexión"],
+    goodFor: "Personas que duermen mejor con un sonido de fondo",
+    url: "https://rainrainapp.com",
+    tags: ["sonidos para dormir", "ruido blanco", "lluvia", "app", "relajación"]
+  },
+  {
+    id: "w2v-alpine-sleepsoft", name: "Tapones Alpine SleepSoft", brand: "Alpine Hearing Protection",
+    category: SU, sub: "Tapones para dormir", type: "Accesorio", price: "Pago único", spanish: true,
+    description: "Tapones reutilizables para dormir con filtro que reduce el ruido sin aislar por completo, de modo que se puede oír una alarma. Son de un material blando pensado para dormir de lado con más comodidad.",
+    features: ["Reutilizables con filtro", "Material blando para dormir de lado", "Permiten oír alarmas"],
+    goodFor: "Personas que duermen con ronquidos o ruido de calle",
+    url: "https://www.alpinehearingprotection.com",
+    tags: ["tapones", "dormir", "ruido", "ronquidos", "reutilizables"]
   }
 ];
