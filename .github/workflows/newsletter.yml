@@ -39,3 +39,4 @@ jobs:
           BREVO_DIARIO: ${{ vars.BREVO_DIARIO }}
           BREVO_HORA: ${{ vars.BREVO_HORA }}
           BREVO_BIENVENIDA: ${{ vars.BREVO_BIENVENIDA }}
+          NEWSLETTER_PAUSA: ${{ vars.NEWSLETTER_PAUSA }}

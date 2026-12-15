@@ -17,6 +17,7 @@
 //
 // Antes hay que ejecutar `node build.mjs`, que escribe las ediciones en dist/newsletter/ediciones/.
 // Uso: node scripts/brevo-envios.mjs [--simular]   (--simular lee Brevo pero no envía ni cambia nada)
+// Pausa: con la variable NEWSLETTER_PAUSA=1 no sale ninguna edición (las altas se siguen apuntando).
 // Variables: BREVO_API_KEY (secreto), BREVO_LIST_ID, BREVO_SENDER_EMAIL, BREVO_SENDER_NAME, BREVO_DIARIO, BREVO_HORA.
 import fs from "node:fs";
 
@@ -76,7 +77,9 @@ if (!welcomeByScript && fresh.length) {
   console.log(`${fresh.length} alta(s) nueva(s) apuntada(s); su bienvenida la envió Brevo al confirmar.`);
 }
 const welcomes = welcomeByScript ? fresh.map(c => ({ c, number: 0 })) : [];
-const due = hour < HOUR ? [] : active
+const paused = env("NEWSLETTER_PAUSA") === "1";
+if (paused) console.log("NEWSLETTER_PAUSA=1: las ediciones semanales están en pausa (las altas se siguen apuntando).");
+const due = hour < HOUR || paused ? [] : active
   .filter(c => at(c, "NL_ALTA") && at(c, "NL_ENVIO") && days(at(c, "NL_ENVIO"), today) >= 7)
   .sort((a, b) => at(a, "NL_ENVIO").localeCompare(at(b, "NL_ENVIO")))
   .map(c => ({ c, number: Number(at(c, "NL_ULTIMA") || 0) + 1 }));

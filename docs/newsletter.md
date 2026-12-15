@@ -128,3 +128,16 @@ Ya hecho: cuenta de Brevo y dominio autentificado.
   ni contactos que no hayan confirmado.
 - **Una persona pide sus datos o su borrado:** buscarla en Brevo, exportar su ficha o borrarla (Brevo conserva
   solo la marca de baja si se quiere evitar volver a escribirle) y contestar en menos de un mes.
+
+## Avance para revisar y pausa
+
+- **Cada jueves** («Newsletter: avance para revisar», `scripts/brevo-avance.mjs`), la persona responsable recibe una copia
+  de cada edición que sale **por primera vez** entre el lunes y el domingo siguientes, con un aviso arriba que dice qué
+  día sale y a cuántas personas. Va a la variable `BREVO_AVANCE_EMAIL` (si no existe, al remitente). Si esa semana no
+  sale ninguna edición nueva, no llega nada.
+- **Si no hace falta cambiar nada, no se hace nada**: la edición sale sola.
+- **Para cambiar algo**, se le pide a Claude en una sesión de este proyecto; el cambio se publica y sale ya corregido.
+- **Para parar los envíos** mientras tanto: variable `NEWSLETTER_PAUSA` = `1` en GitHub (Settings → Secrets and
+  variables → Actions → Variables). Las altas se siguen apuntando. Al borrarla, lo pendiente sale en la siguiente hora.
+- Para ver un avance en cualquier momento: Actions → «Newsletter: avance para revisar» → Run workflow, con «todas»
+  marcado.

@@ -1,0 +1,31 @@
+name: "Newsletter: avance para revisar"
+# Cada jueves, copia de las ediciones que salen por primera vez la semana siguiente (lunes a domingo).
+# Va a BREVO_AVANCE_EMAIL (o, si no existe, al remitente). Circuito: docs/newsletter.md.
+on:
+  schedule:
+    - cron: "23 7 * * 4"
+  workflow_dispatch:
+    inputs:
+      todas:
+        description: "Mandar ya la próxima edición como avance, aunque no toque esta semana"
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  avance:
+    if: vars.BREVO_LIST_ID != ''
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node build.mjs
+      - run: node scripts/brevo-avance.mjs ${{ inputs.todas && '--todas' || '' }}
+        env:
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+          BREVO_LIST_ID: ${{ vars.BREVO_LIST_ID }}
+          BREVO_SENDER_EMAIL: ${{ vars.BREVO_SENDER_EMAIL }}
+          BREVO_SENDER_NAME: ${{ vars.BREVO_SENDER_NAME }}
+          BREVO_AVANCE_EMAIL: ${{ vars.BREVO_AVANCE_EMAIL }}
