@@ -34,7 +34,7 @@ export default [
     slug: "salud-mental-adolescentes-claves-para-familias",
     title: "Salud mental en la adolescencia: qué vigilar y cómo acompañar",
     category: "Salud mental y emociones",
-    source: { name: "Organización Mundial de la Salud (OMS)", url: "https://www.who.int/es/news-room/fact-sheets/detail/mental-health-of-adolescents" },
+    source: { name: "Organización Mundial de la Salud (OMS)", url: "https://www.who.int/es/news-room/fact-sheets/detail/adolescent-mental-health" },
     summary: "La adolescencia es una etapa decisiva para la salud mental: muchos trastornos empiezan antes de los veinte años y a menudo pasan desapercibidos. La OMS subraya la importancia de entornos protectores en casa y en el centro educativo, de enseñar a gestionar emociones y de buscar ayuda profesional pronto cuando aparecen cambios persistentes en el ánimo o la conducta.",
     keyPoints: [
       "Muchos problemas de salud mental comienzan en la adolescencia y no se detectan a tiempo",
@@ -246,7 +246,7 @@ export default [
     slug: "niebla-mental-covid-persistente",
     title: "Niebla mental tras la COVID-19: qué se sabe de la COVID persistente",
     category: "Estrés, ansiedad y bienestar",
-    source: { name: "MedlinePlus en español", url: "https://medlineplus.gov/spanish/covid19.html" },
+    source: { name: "MedlinePlus en español", url: "https://medlineplus.gov/spanish/longcovid.html" },
     summary: "Algunas personas mantienen síntomas semanas o meses después de la infección por COVID-19. Entre ellos destaca la llamada niebla mental: dificultad para concentrarse, lentitud al pensar y olvidos, a menudo junto con fatiga. MedlinePlus recoge que la investigación sigue en marcha y que conviene consultar para descartar otras causas y adaptar la actividad y el descanso a cada caso.",
     keyPoints: [
       "La niebla mental incluye dificultad para concentrarse, lentitud mental y olvidos",
@@ -304,8 +304,8 @@ export default [
     slug: "tdah-en-adultos-como-se-manifiesta",
     title: "TDAH en adultos: cuando la desatención sigue tras la infancia",
     category: "Infancia, TDAH y aprendizaje",
-    source: { name: "Fundación CADAH", url: "https://www.fundacioncadah.org" },
-    summary: "El TDAH no siempre desaparece con la edad. La Fundación CADAH explica que en la vida adulta la hiperactividad suele transformarse en inquietud interna, mientras persisten la desorganización, los olvidos, la dificultad para gestionar el tiempo y la impulsividad. Muchas personas reciben el diagnóstico tarde. Un tratamiento adecuado y estrategias de organización mejoran el trabajo y las relaciones.",
+    source: { name: "Centros para el Control y la Prevención de Enfermedades (CDC), en español", url: "https://www.cdc.gov/adhd/es/articles/el-tdah-en-los-adultos-resumen.html" },
+    summary: "El TDAH no siempre desaparece con la edad. Los CDC explican que en la vida adulta la hiperactividad suele transformarse en inquietud interna, mientras persisten la desorganización, los olvidos, la dificultad para gestionar el tiempo y la impulsividad. Muchas personas reciben el diagnóstico tarde. Un tratamiento adecuado y estrategias de organización mejoran el trabajo y las relaciones.",
     keyPoints: [
       "En adultos la hiperactividad suele convertirse en inquietud interna y desorganización",
       "Olvidos y mala gestión del tiempo pueden afectar al trabajo y a las relaciones",
@@ -318,8 +318,8 @@ export default [
     slug: "dislexia-senales-y-apoyo-escolar",
     title: "Dislexia: señales tempranas y cómo apoyar al alumno",
     category: "Infancia, TDAH y aprendizaje",
-    source: { name: "MedlinePlus en español", url: "https://medlineplus.gov/spanish/dyslexia.html" },
-    summary: "La dislexia es una dificultad específica del aprendizaje que afecta a la lectura precisa y fluida y a la ortografía, sin relación con la inteligencia. MedlinePlus explica que suele detectarse en los primeros cursos y que la intervención temprana, centrada en la conciencia fonológica y la lectura guiada, junto con adaptaciones en clase, ayuda a que el niño progrese y mantenga su autoestima.",
+    source: { name: "Mayo Clinic, en español", url: "https://www.mayoclinic.org/es-es/diseases-conditions/dyslexia/symptoms-causes/syc-20353552" },
+    summary: "La dislexia es una dificultad específica del aprendizaje que afecta a la lectura precisa y fluida y a la ortografía, sin relación con la inteligencia. Mayo Clinic explica que suele detectarse en los primeros cursos y que la intervención temprana, centrada en la conciencia fonológica y la lectura guiada, junto con adaptaciones en clase, ayuda a que el niño progrese y mantenga su autoestima.",
     keyPoints: [
       "La dislexia afecta a la lectura y la ortografía, no a la inteligencia",
       "Detectarla en los primeros cursos permite una intervención más eficaz",
@@ -388,8 +388,8 @@ export default [
     slug: "funciones-ejecutivas-en-ninos",
     title: "Funciones ejecutivas: el «director de orquesta» del cerebro infantil",
     category: "Infancia, TDAH y aprendizaje",
-    source: { name: "Fundación CADAH", url: "https://www.fundacioncadah.org" },
-    summary: "Las funciones ejecutivas son habilidades mentales como planificar, controlar impulsos, mantener información en la memoria de trabajo y cambiar de estrategia. La Fundación CADAH explica que se desarrollan durante toda la infancia y adolescencia y que se pueden apoyar con rutinas claras, juegos de reglas, tareas divididas en pasos y refuerzo positivo, especialmente en niños con TDAH.",
+    source: { name: "Center on the Developing Child, Universidad de Harvard (en español)", url: "https://developingchild.harvard.edu/translation/en-breve-la-funcion-ejecutiva-habilidades-para-la-vida-y-el-aprendizaje/" },
+    summary: "Las funciones ejecutivas son habilidades mentales como planificar, controlar impulsos, mantener información en la memoria de trabajo y cambiar de estrategia. El Center on the Developing Child de la Universidad de Harvard explica que se desarrollan durante toda la infancia y la adolescencia y que se pueden apoyar con rutinas claras, juegos de reglas y actividades adecuadas a cada edad; en niños con TDAH este apoyo es especialmente útil.",
     keyPoints: [
       "Planificar, inhibir impulsos y la memoria de trabajo son funciones ejecutivas",
       "Maduran poco a poco durante la infancia y la adolescencia",
