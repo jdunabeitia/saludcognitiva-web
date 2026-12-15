@@ -38,3 +38,4 @@ jobs:
           BREVO_SENDER_NAME: ${{ vars.BREVO_SENDER_NAME }}
           BREVO_DIARIO: ${{ vars.BREVO_DIARIO }}
           BREVO_HORA: ${{ vars.BREVO_HORA }}
+          BREVO_BIENVENIDA: ${{ vars.BREVO_BIENVENIDA }}

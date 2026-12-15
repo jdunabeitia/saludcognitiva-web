@@ -1,7 +1,9 @@
 // Envíos de la newsletter en Brevo. Lo lanza GitHub Actions cada hora («Newsletter semanal»).
 //
 // Cada suscriptor de la lista recibe:
-//   - la bienvenida (edición 0) en la primera pasada tras confirmar su alta;
+//   - la bienvenida, que manda Brevo al instante al confirmar el alta («E-mail de confirmación final» del formulario,
+//     plantilla docs/brevo/bienvenida.html). Este script solo apunta su fecha de alta. Con BREVO_BIENVENIDA=script
+//     la manda este script (edición 0), en la primera pasada tras el alta;
 //   - una edición cada 7 días desde su último envío (semana 1, 2, 3…, en el mismo orden para todos),
 //     a partir de la hora BREVO_HORA (hora de Madrid, por defecto las 8).
 // No pasa nunca de BREVO_DIARIO correos al día (por defecto 260; el plan gratuito permite 300 y se dejan 40 para
@@ -66,7 +68,14 @@ const sentToday = active.filter(c => at(c, "NL_ENVIO") === today).length;
 let budget = Math.max(0, DAILY - sentToday);
 
 // 3. Quién recibe qué
-const welcomes = active.filter(c => !at(c, "NL_ALTA")).map(c => ({ c, number: 0 }));
+const fresh = active.filter(c => !at(c, "NL_ALTA"));
+const welcomeByScript = env("BREVO_BIENVENIDA") === "script";
+if (!welcomeByScript && fresh.length) {
+  // La bienvenida ya la mandó Brevo al confirmar: solo se apunta el alta para empezar a contar los 7 días.
+  for (const c of fresh) await write(`/contacts/${encodeURIComponent(c.email)}`, "PUT", { attributes: { NL_ALTA: today, NL_ENVIO: today, NL_ULTIMA: 0 } });
+  console.log(`${fresh.length} alta(s) nueva(s) apuntada(s); su bienvenida la envió Brevo al confirmar.`);
+}
+const welcomes = welcomeByScript ? fresh.map(c => ({ c, number: 0 })) : [];
 const due = hour < HOUR ? [] : active
   .filter(c => at(c, "NL_ALTA") && at(c, "NL_ENVIO") && days(at(c, "NL_ENVIO"), today) >= 7)
   .sort((a, b) => at(a, "NL_ENVIO").localeCompare(at(b, "NL_ENVIO")))

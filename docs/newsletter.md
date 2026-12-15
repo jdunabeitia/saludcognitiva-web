@@ -60,7 +60,7 @@ Ya hecho: cuenta de Brevo y dominio autentificado.
        Salud Cognitiva. Si no te has apuntado tú, ignora este correo y no volverás a saber de nosotros.»;
    - página tras confirmar: `https://saludcognitiva.es/newsletter/confirmada/`;
    - página tras enviar el formulario: `https://saludcognitiva.es/newsletter/revisa-tu-correo/`;
-   - **no** activar ningún correo de bienvenida de Brevo: la bienvenida la manda el sistema.
+   - **«E-mail de confirmación final»** activado, con la plantilla de bienvenida (`docs/brevo/bienvenida.html`): así llega al instante.
 7. **Conectar la web:** en el formulario, Compartir → «Código HTML» → copiar el valor de `action="…"`
    (empieza por `https://…sibforms.com/serve/`) y pegarlo en `site.config.mjs` → `newsletter.formAction`.
    Mientras esté vacío, el formulario prepara un correo de alta dirigido a info@saludcognitiva.es.
