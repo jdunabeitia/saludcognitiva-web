@@ -89,6 +89,21 @@ document.querySelectorAll("form[data-search-form]").forEach(f => f.addEventListe
   if (q) location.href = searchUrl(q);
 }));
 
+/* Buscador instantáneo dentro de una sección (p. ej. productos) */
+document.querySelectorAll("form[data-type-search]").forEach(f => {
+  const out = document.getElementById(f.dataset.target);
+  const input = f.querySelector("input");
+  const run = async () => {
+    const q = input.value.trim();
+    if (!q) { out.innerHTML = ""; return; }
+    const list = (await loadIndex()).filter(d => d.y === f.dataset.typeSearch);
+    const r = search(list, q, 8);
+    out.innerHTML = r.length ? r.map((d, i) => resHtml(d, i + 1)).join("") : `<p class="res"><span>Nada con «${esc(q)}». Prueba otra palabra o el <a href="${searchUrl(q)}">buscador general</a>.</span></p>`;
+  };
+  input.addEventListener("input", run);
+  f.addEventListener("submit", e => { e.preventDefault(); run(); });
+});
+
 /* Página de resultados */
 const searchPage = document.getElementById("search-page");
 if (searchPage) {

@@ -13,7 +13,7 @@ const articles = [...await load("articles-a.mjs"), ...await load("articles-b.mjs
 const loadAll = async prefix => { const out = []; for (const f of fs.readdirSync("data").filter(f => f.startsWith(prefix) && f.endsWith(".mjs")).sort()) out.push(...await load(f)); return out; };
 const dedupe = (list, key) => { const seen = new Set(); return list.filter(x => { const k = key(x); if (seen.has(k)) return false; seen.add(k); return true; }); };
 const normName = x => (x.name || "").toString().normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "");
-const products = dedupe(dedupe(await loadAll("products"), normName), x => x.id);
+const products = dedupe(dedupe(await loadAll("products"), x => normName(x) + "/" + normName({ name: x.brand })), x => x.id);
 const services = dedupe(dedupe(await loadAll("services"), normName), x => x.id);
 const MAX_TOPICS = process.argv.includes("--max-topics") ? +process.argv[process.argv.indexOf("--max-topics") + 1] : Infinity;
 const evaluation = await load("evaluation.mjs");
@@ -375,14 +375,16 @@ ${ctaNews(1)}`;
   const picks = products.filter(p => p.highlight).slice(0, 12);
   const body = `<section class="hero shop"><div class="wrap" style="padding-block:48px 52px">
   <div><h1 style="max-width:20ch">El escaparate de la salud cognitiva</h1><p class="lead">${products.length} productos de ${uniq(products.map(p => p.brand)).length} marcas, en ${productCats.length} categorías: apps, gadgets, suplementos, libros, juegos y ayudas para cada etapa de la vida. Compara aquí y compra en la web oficial.</p>
-  <form class="big-search" role="search" onsubmit="event.preventDefault();var q=document.getElementById('prods-q');q.value=this.querySelector('input').value;q.dispatchEvent(new Event('input'));q.scrollIntoView({behavior:'smooth'})"><input type="search" placeholder="Busca: omega-3, anillo de sueño, ajedrez, audífonos…" aria-label="Buscar productos"><button class="btn btn-primary" type="submit">${icon("search", 18)} Buscar</button></form></div>
+  <form class="big-search" role="search" data-type-search="p" data-target="prod-results"><input type="search" placeholder="Busca: omega-3, anillo de sueño, ajedrez, audífonos…" aria-label="Buscar productos" autocomplete="off"><button class="btn btn-primary" type="submit">${icon("search", 18)} Buscar</button></form>
+  <div class="results type-results" id="prod-results" aria-live="polite"></div></div>
   <div class="mosaic">${productCats.slice(0, 9).map(c => `<a href="${link(1, `productos/${slug(c)}/`)}" style="background:${colorFor(productCats, c)}">${icon(CAT_ICON[c] || "bag", 30)}<span>${esc(c.replace(/ \(apps\)/, ""))}</span></a>`).join("")}</div>
 </div></section>
 <section class="band" style="padding-bottom:20px"><div class="wrap"><div class="sec-head"><div><h2>Compra por categoría</h2><p>Cada categoría tiene su propia página con filtros por subcategoría.</p></div></div>
 <div class="grid tiles">${productCats.map(c => tile(c, 1, products.filter(p => p.category === c).length, ` · ${subsOf(c).length} tipos`)).join("")}</div></div></section>
 ${picks.length ? `<section class="band soft"><div class="wrap"><div class="sec-head"><div><h2>Selección de la redacción</h2><p>Opciones destacadas por su utilidad, su transparencia y su disponibilidad en español.</p></div></div><div class="grid">${picks.map(productCard).join("")}</div></div></section>` : ""}
-<section class="band" style="padding-bottom:0"><div class="wrap"><h2>Todo el catálogo</h2></div></section>
-${listPage({ id: "prods", placeholder: "Filtra por nombre, marca o uso…", chips: chipRow("prods", productCats), selects: filters("prods", products), items: products.map(productCard).join(""), emptyText: "Ningún producto coincide con tu búsqueda." })}
+<section class="band"><div class="wrap"><div class="sec-head"><div><h2>Lo mejor de cada categoría</h2><p>Tres propuestas por categoría. Entra en cada una para ver todas, con filtros.</p></div></div>
+${productCats.map(c => { const l = products.filter(p => p.category === c); const top = [...l.filter(p => p.highlight), ...l.filter(p => !p.highlight)].slice(0, 3); return `<div class="cat-row"><div class="sec-head" style="margin:34px 0 14px"><h3 style="font-size:22px;margin:0;display:flex;gap:10px;align-items:center"><span class="ico-s" style="background:${colorFor(productCats, c)}">${icon(CAT_ICON[c] || "bag", 18)}</span>${esc(c)}</h3><a class="btn btn-ghost btn-sm" href="${link(1, `productos/${slug(c)}/`)}">Ver los ${l.length} →</a></div><div class="grid">${top.map(productCard).join("")}</div></div>`; }).join("")}
+</div></section>
 ${prodNote(1)}`;
   write("productos/index.html", layout({ depth: 1, pathname: "productos/", title: "Productos", description: `Escaparate de ${products.length} productos para la salud cognitiva: apps, gadgets, wearables, suplementos, libros, juegos y ayudas para mayores, con enlace a la web oficial.`, body, active: "productos/", jsonld: [breadcrumbLd([["productos/", "Productos"]])] }));
   for (const c of productCats) {
@@ -401,12 +403,12 @@ ${prodNote(2)}`;
     write(p + "index.html", layout({ depth: 2, pathname: p, title: `${c} · Productos`, description: `${list.length} productos de ${c.toLowerCase()} para la salud cognitiva, con vista previa y enlace a la web oficial de cada marca.`, body, active: "productos/", jsonld: [breadcrumbLd([["productos/", "Productos"], [p, c]])] }));
     sx("g", `${c} (productos)`, p, `${list.length} productos de ${c.toLowerCase()}`, [c, ...uniq(list.map(x => x.sub))], "Productos");
   }
-  products.forEach(p => sx("p", p.name, `productos/${p.catSlug}/#${p.id}`, `${p.brand} · ${p.sub}. ${p.description}`, [...(p.tags || []), p.sub], p.category));
+  products.forEach(p => sx("p", fold(p.name).includes(fold(p.brand)) ? p.name : `${p.name} · ${p.brand}`, `productos/${p.catSlug}/#${p.id}`, `${p.brand} · ${p.sub}. ${p.description}`, [...(p.tags || []), p.sub], p.category));
 }
 
 /* ---------- PROFESIONALES ---------- */
 {
-  const help = services.filter(s => s.phone);
+  const help = services.filter(s => s.phone && s.scope === "España");
   const note = d => `<section class="band"><div class="wrap"><p class="note">Para un diagnóstico, empieza por tu médico de atención primaria. Comprueba siempre que la persona que te atiende está colegiada; los colegios profesionales tienen buscadores públicos. ¿Eres profesional? <a href="${link(d, "para-empresas/")}">Solicita aparecer en el directorio</a>.</p></div></section>`;
   const fl = (id, list) => select(id, "kind", "Tipo", uniq(list.map(s => s.kind)).sort()) + select(id, "scope", "Ámbito", uniq(list.map(s => s.scope)).sort()) + sortSel(id);
   const body = `<div class="page-head"><div class="wrap">${crumbs(1, [["", "Profesionales"]])}<h1>Profesionales y servicios</h1><p>${services.length} colegios profesionales, directorios, centros, asociaciones, formación y líneas de ayuda en España y Latinoamérica para encontrar a la persona adecuada.</p></div></div>
