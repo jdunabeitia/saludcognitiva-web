@@ -1,6 +1,6 @@
 {
  "revisado": "2026-12-15",
- "total": 1489,
+ "total": 1410,
  "enlaces": {
   "https://www.kwido.com": {
    "estado": "dudoso",
@@ -862,14 +862,6 @@
     "producto: Code & Go Robot Mouse"
    ]
   },
-  "https://www.minilandgroup.com": {
-   "estado": "dudoso",
-   "motivo": "HTTP 23",
-   "desde": "2026-12-15",
-   "fichas": [
-    "producto: Juguetes educativos Miniland"
-   ]
-  },
   "https://www.akros.es": {
    "estado": "roto",
    "motivo": "ERR_TLS_CERT_ALTNAME_INVALID",
@@ -1070,63 +1062,12 @@
     "servicio: Colegio Oficial de la Psicología de la Región de Murcia"
    ]
   },
-  "https://www.thebns.org": {
-   "estado": "roto",
-   "motivo": "ENOTFOUND",
-   "desde": "2026-12-15",
-   "fichas": [
-    "servicio: British Neuropsychological Society"
-   ]
-  },
-  "https://scn40.org": {
-   "estado": "dudoso",
-   "motivo": "UND_ERR_SOCKET",
-   "desde": "2026-12-15",
-   "fichas": [
-    "servicio: Society for Clinical Neuropsychology (APA Division 40)"
-   ]
-  },
-  "https://www.ineco.org.ar": {
-   "estado": "dudoso",
-   "motivo": "HTTP 403",
-   "desde": "2026-12-15",
-   "fichas": [
-    "servicio: INECO, Instituto de Neurología Cognitiva"
-   ]
-  },
   "https://www.semfyc.es": {
    "estado": "dudoso",
    "motivo": "HTTP 403",
    "desde": "2026-12-15",
    "fichas": [
     "servicio: Sociedad Española de Medicina de Familia y Comunitaria (semFYC)"
-   ]
-  },
-  "https://www.semg.es": {
-   "estado": "dudoso",
-   "motivo": "HTTP 23",
-   "desde": "2026-12-15",
-   "fichas": [
-    "servicio: Sociedad Española de Médicos Generales y de Familia (SEMG)"
-   ]
-  },
-  "https://www.alzheimers.org.uk": {
-   "estado": "dudoso",
-   "motivo": "HTTP 403",
-   "desde": "2026-12-15",
-   "fichas": [
-    "servicio: Alzheimer's Society",
-    "artículo: Cómo comunicarse mejor con una persona con Alzheimer",
-    "artículo: Alimentación en la demencia: estrategias para las comidas",
-    "artículo: Aprender un idioma a cualquier edad: un reto que estimula"
-   ]
-  },
-  "https://www.innn.salud.gob.mx": {
-   "estado": "dudoso",
-   "motivo": "UND_ERR_CONNECT_TIMEOUT",
-   "desde": "2026-12-15",
-   "fichas": [
-    "servicio: Instituto Nacional de Neurología y Neurocirugía"
    ]
   },
   "https://www.liderhazgo.com": {
@@ -1145,36 +1086,12 @@
     "servicio: ICF España"
    ]
   },
-  "https://www.associationforcoaching.com": {
-   "estado": "dudoso",
-   "motivo": "HTTP 403",
-   "desde": "2026-12-15",
-   "fichas": [
-    "servicio: Association for Coaching"
-   ]
-  },
   "https://www.ub.edu": {
    "estado": "dudoso",
    "motivo": "HTTP 403",
    "desde": "2026-12-15",
    "fichas": [
     "servicio: Universitat de Barcelona"
-   ]
-  },
-  "https://www.uba.ar": {
-   "estado": "dudoso",
-   "motivo": "HTTP 403",
-   "desde": "2026-12-15",
-   "fichas": [
-    "servicio: Universidad de Buenos Aires"
-   ]
-  },
-  "https://www.unam.mx": {
-   "estado": "dudoso",
-   "motivo": "HTTP 403",
-   "desde": "2026-12-15",
-   "fichas": [
-    "servicio: Universidad Nacional Autónoma de México (UNAM)"
    ]
   },
   "https://www.afabizkaia.org": {
@@ -1191,38 +1108,6 @@
    "desde": "2026-12-15",
    "fichas": [
     "servicio: AFAL Contigo"
-   ]
-  },
-  "https://www.mind.org.uk": {
-   "estado": "dudoso",
-   "motivo": "HTTP 403",
-   "desde": "2026-12-15",
-   "fichas": [
-    "servicio: Mind"
-   ]
-  },
-  "https://chadd.org": {
-   "estado": "dudoso",
-   "motivo": "HTTP 403",
-   "desde": "2026-12-15",
-   "fichas": [
-    "servicio: CHADD"
-   ]
-  },
-  "https://befrienders.org": {
-   "estado": "dudoso",
-   "motivo": "HTTP 403",
-   "desde": "2026-12-15",
-   "fichas": [
-    "servicio: Befrienders Worldwide"
-   ]
-  },
-  "https://www.europsy.eu": {
-   "estado": "roto",
-   "motivo": "CERT_HAS_EXPIRED",
-   "desde": "2026-12-15",
-   "fichas": [
-    "servicio: EuroPsy"
    ]
   },
   "https://www.infoelder.com": {
@@ -1273,14 +1158,6 @@
     "servicio: Hospital Aita Menni"
    ]
   },
-  "https://www.teleton.cl": {
-   "estado": "dudoso",
-   "motivo": "HTTP 403",
-   "desde": "2026-12-15",
-   "fichas": [
-    "servicio: Teletón Chile"
-   ]
-  },
   "https://www.senep.es": {
    "estado": "dudoso",
    "motivo": "UND_ERR_SOCKET",
@@ -1297,44 +1174,12 @@
     "servicio: Asociación Española de Psiquiatría de la Infancia y la Adolescencia (AEPNYA)"
    ]
   },
-  "https://childmind.org": {
-   "estado": "dudoso",
-   "motivo": "HTTP 403",
-   "desde": "2026-12-15",
-   "fichas": [
-    "servicio: Child Mind Institute"
-   ]
-  },
   "https://www.copc.cat": {
    "estado": "dudoso",
    "motivo": "HTTP 403",
    "desde": "2026-12-15",
    "fichas": [
     "servicio: Col·legi Oficial de Psicologia de Catalunya"
-   ]
-  },
-  "https://www.copao.com": {
-   "estado": "dudoso",
-   "motivo": "UND_ERR_CONNECT_TIMEOUT",
-   "desde": "2026-12-15",
-   "fichas": [
-    "servicio: Colegio Oficial de la Psicología de Andalucía Occidental"
-   ]
-  },
-  "https://www.the-ins.org": {
-   "estado": "dudoso",
-   "motivo": "HTTP 403",
-   "desde": "2026-12-15",
-   "fichas": [
-    "servicio: International Neuropsychological Society (INS)"
-   ]
-  },
-  "https://wfot.org": {
-   "estado": "dudoso",
-   "motivo": "HTTP 403",
-   "desde": "2026-12-15",
-   "fichas": [
-    "servicio: World Federation of Occupational Therapists (WFOT)"
    ]
   },
   "https://coachingfederation.org": {
@@ -1359,14 +1204,6 @@
    "desde": "2026-12-15",
    "fichas": [
     "servicio: Universidad Internacional de La Rioja (UNIR)"
-   ]
-  },
-  "https://miriadax.net": {
-   "estado": "roto",
-   "motivo": "ENOTFOUND",
-   "desde": "2026-12-15",
-   "fichas": [
-    "servicio: MiríadaX"
    ]
   },
   "https://www.udemy.com": {
@@ -1433,14 +1270,6 @@
     "servicio: Consejo General de Colegios Oficiales de Médicos (CGCOM)"
    ]
   },
-  "https://www.hospitaluvrocio.es/": {
-   "estado": "dudoso",
-   "motivo": "HTTP 23",
-   "desde": "2026-12-15",
-   "fichas": [
-    "recurso de evaluación: Unidad de memoria y demencias de neurología"
-   ]
-  },
   "https://www.lafe.san.gva.es/": {
    "estado": "dudoso",
    "motivo": "UND_ERR_CONNECT_TIMEOUT",
@@ -1450,37 +1279,12 @@
     "recurso de evaluación: Unidad de trastornos del sueño"
    ]
   },
-  "https://www.ineco.org.ar/": {
-   "estado": "dudoso",
-   "motivo": "HTTP 403",
-   "desde": "2026-12-15",
-   "fichas": [
-    "recurso de evaluación: Consultas de memoria y neurología cognitiva"
-   ]
-  },
   "https://www.crealzheimer.es/": {
    "estado": "roto",
    "motivo": "ERR_TLS_CERT_ALTNAME_INVALID",
    "desde": "2026-12-15",
    "fichas": [
     "recurso de evaluación: Centro de Referencia Estatal de Alzheimer"
-   ]
-  },
-  "https://www.innn.salud.gob.mx/": {
-   "estado": "dudoso",
-   "motivo": "UND_ERR_CONNECT_TIMEOUT",
-   "desde": "2026-12-15",
-   "fichas": [
-    "recurso de evaluación: Consulta de neurología cognitiva y demencias",
-    "recurso de evaluación: Atención de enfermedad vascular cerebral"
-   ]
-  },
-  "https://www.alma-alzheimer.org.ar/": {
-   "estado": "dudoso",
-   "motivo": "HTTP 403",
-   "desde": "2026-12-15",
-   "fichas": [
-    "recurso de evaluación: Orientación a familias de ALMA"
    ]
   },
   "https://www.fundacioncadah.org/": {
@@ -1499,44 +1303,12 @@
     "recurso de evaluación: Directorio de profesionales del COPC"
    ]
   },
-  "https://www.cdc.gov/": {
-   "estado": "dudoso",
-   "motivo": "HTTP 403",
-   "desde": "2026-12-15",
-   "fichas": [
-    "recurso de evaluación: Aprenda los signos. Reaccione pronto"
-   ]
-  },
   "https://faros.hsjdbcn.org/": {
    "estado": "dudoso",
    "motivo": "HTTP 400",
    "desde": "2026-12-15",
    "fichas": [
     "recurso de evaluación: Faros: portal de salud infantil"
-   ]
-  },
-  "https://www.stroke.org/": {
-   "estado": "dudoso",
-   "motivo": "HTTP 403",
-   "desde": "2026-12-15",
-   "fichas": [
-    "recurso de evaluación: Recursos sobre ataque cerebral en español"
-   ]
-  },
-  "https://www.incn.gob.pe/": {
-   "estado": "dudoso",
-   "motivo": "UND_ERR_CONNECT_TIMEOUT",
-   "desde": "2026-12-15",
-   "fichas": [
-    "recurso de evaluación: Atención neurológica especializada"
-   ]
-  },
-  "https://www.unam.mx/": {
-   "estado": "dudoso",
-   "motivo": "HTTP 403",
-   "desde": "2026-12-15",
-   "fichas": [
-    "recurso de evaluación: Clínica de Trastornos del Sueño"
    ]
   },
   "https://seorl.net/": {
@@ -1561,22 +1333,6 @@
    "desde": "2026-12-15",
    "fichas": [
     "recurso de evaluación: Información para pacientes de medicina de familia"
-   ]
-  },
-  "https://www.copao.com/": {
-   "estado": "dudoso",
-   "motivo": "UND_ERR_CONNECT_TIMEOUT",
-   "desde": "2026-12-15",
-   "fichas": [
-    "recurso de evaluación: Directorio de psicólogos colegiados de Andalucía Occidental"
-   ]
-  },
-  "https://www.imss.gob.mx/": {
-   "estado": "dudoso",
-   "motivo": "HTTP 403",
-   "desde": "2026-12-15",
-   "fichas": [
-    "recurso de evaluación: Atención de neurología en el IMSS"
    ]
   },
   "https://www.doctoralia.es/clinicas/avance-psicologos": {
@@ -2946,6 +2702,16 @@
     "artículo: Demencia frontotemporal: cambios de conducta y de lenguaje"
    ]
   },
+  "https://www.alzheimers.org.uk": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "artículo: Cómo comunicarse mejor con una persona con Alzheimer",
+    "artículo: Alimentación en la demencia: estrategias para las comidas",
+    "artículo: Aprender un idioma a cualquier edad: un reto que estimula"
+   ]
+  },
   "https://www.mayoclinic.org/es": {
    "estado": "dudoso",
    "motivo": "HTTP 403",
@@ -2996,22 +2762,6 @@
     "artículo: El sueño profundo y la limpieza de residuos del cerebro"
    ]
   },
-  "https://www.who.int/es/news-room/fact-sheets/detail/mental-health-of-adolescents": {
-   "estado": "roto-articulo",
-   "motivo": "HTTP 404",
-   "desde": "2026-12-15",
-   "fichas": [
-    "artículo: Salud mental en la adolescencia: qué vigilar y cómo acompañar"
-   ]
-  },
-  "https://medlineplus.gov/spanish/covid19.html": {
-   "estado": "roto-articulo",
-   "motivo": "HTTP 404",
-   "desde": "2026-12-15",
-   "fichas": [
-    "artículo: Niebla mental tras la COVID-19: qué se sabe de la COVID persistente"
-   ]
-  },
   "https://salud.nih.gov": {
    "estado": "dudoso",
    "motivo": "HTTP 403",
@@ -3020,18 +2770,17 @@
     "artículo: Bienestar emocional: pequeños hábitos que suman cada día"
    ]
   },
-  "https://www.fundacioncadah.org": {
-   "estado": "roto-articulo",
-   "motivo": "CERT_HAS_EXPIRED",
+  "https://www.cdc.gov/adhd/es/articles/el-tdah-en-los-adultos-resumen.html": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
    "desde": "2026-12-15",
    "fichas": [
-    "artículo: TDAH en adultos: cuando la desatención sigue tras la infancia",
-    "artículo: Funciones ejecutivas: el «director de orquesta» del cerebro infantil"
+    "artículo: TDAH en adultos: cuando la desatención sigue tras la infancia"
    ]
   },
-  "https://medlineplus.gov/spanish/dyslexia.html": {
-   "estado": "roto-articulo",
-   "motivo": "HTTP 404",
+  "https://www.mayoclinic.org/es-es/diseases-conditions/dyslexia/symptoms-causes/syc-20353552": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
    "desde": "2026-12-15",
    "fichas": [
     "artículo: Dislexia: señales tempranas y cómo apoyar al alumno"
