@@ -1,0 +1,231 @@
+{
+ "_meta": {
+  "lastRun": "2026-12-15",
+  "calls": {
+   "2026-12": {
+    "search": 323,
+    "details": 0
+   }
+  }
+ },
+ "sv-cita-alzheimer": {
+  "placeId": "ChIJWSubP96vUQ0RIO6jPc8IJzA",
+  "rating": 4.7,
+  "reviews": 61,
+  "mapsUrl": "https://maps.google.com/?cid=3469751724097662496&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+  "matched": "Fundación CITA-alzhéimer Fundazioa",
+  "checked": "2026-12-15"
+ },
+ "sv-fjd": {
+  "placeId": "ChIJ7YBUMkEoQg0R0b9bgPWdbc8",
+  "rating": 4.2,
+  "reviews": 7806,
+  "mapsUrl": "https://maps.google.com/?cid=14946776416058589137&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+  "matched": "Hospital Universitario Fundación Jiménez Díaz",
+  "checked": "2026-12-15"
+ },
+ "sv-santpau": {
+  "placeId": "ChIJG5nxStCipBIRnEIur1sFwFg",
+  "rating": 3.8,
+  "reviews": 966,
+  "mapsUrl": "https://maps.google.com/?cid=6395117362205311644&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+  "matched": "Hospital de la Santa Creu i Sant Pau",
+  "checked": "2026-12-15"
+ },
+ "sv-vallhebron": {
+  "placeId": "ChIJ3-xLF_2XpBIRdZjtdppRBQY",
+  "rating": 3.7,
+  "reviews": 1455,
+  "mapsUrl": "https://maps.google.com/?cid=433842662973216885&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+  "matched": "Hospital Universitario Vall d'Hebron",
+  "checked": "2026-12-15"
+ },
+ "sv-alzheimer-catalunya": {
+  "placeId": "ChIJt_UIyuuipBIRGFx7VS3FSjc",
+  "rating": 3.7,
+  "reviews": 69,
+  "mapsUrl": "https://maps.google.com/?cid=3984213618860973080&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+  "matched": "Alzheimer Catalunya Fundació",
+  "checked": "2026-12-15"
+ },
+ "sv-afa-bizkaia": {
+  "placeId": "ChIJhW7s9cxPTg0R0gQfP60SC58",
+  "rating": 4,
+  "reviews": 25,
+  "mapsUrl": "https://maps.google.com/?cid=11460274212071998674&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+  "matched": "Afa Bizkaia Asociación de Familiares de personas enfermas de Alzheimer y otras demencias de Bizkaia",
+  "checked": "2026-12-15"
+ },
+ "sv-fafac": {
+  "placeId": "ChIJM1qGbROZpBIRwiv6ivG2lc0",
+  "rating": null,
+  "reviews": 0,
+  "mapsUrl": "https://maps.google.com/?cid=14813947697840139202&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+  "matched": "Federació d'Associacions de Familiars d'Alzheimer de Catalunya - FAFAC",
+  "checked": "2026-12-15"
+ },
+ "sv-afal": {
+  "noMatch": true,
+  "checked": "2026-12-15"
+ },
+ "sv-parkinson-madrid": {
+  "placeId": "ChIJ6w9xrxgmQg0RWrXOJRYnCv8",
+  "rating": 4.6,
+  "reviews": 87,
+  "mapsUrl": "https://maps.google.com/?cid=18377544205515797850&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+  "matched": "Asociación Parkinson Madrid",
+  "checked": "2026-12-15"
+ },
+ "sv-fundacion-manantial": {
+  "placeId": "ChIJi88DFqovQg0RUUAiVmWhWu0",
+  "rating": 4.1,
+  "reviews": 84,
+  "mapsUrl": "https://maps.google.com/?cid=17103159991501733969&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+  "matched": "Fundación Manantial",
+  "checked": "2026-12-15"
+ },
+ "sv-asispa": {
+  "placeId": "ChIJnQyLwQIpQg0RItxHeyUnKUQ",
+  "rating": 1.8,
+  "reviews": 126,
+  "mapsUrl": "https://maps.google.com/?cid=4911499910559816738&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+  "matched": "ASISPA | Servicio Central de Ayuda a Domicilio",
+  "checked": "2026-12-15"
+ },
+ "sv-los-nogales": {
+  "placeId": "ChIJebJGmdsnQg0ROGA8qQWRVO0",
+  "rating": 3.4,
+  "reviews": 117,
+  "mapsUrl": "https://maps.google.com/?cid=17101453138532786232&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+  "matched": "Residencial Los Nogales Imperial",
+  "checked": "2026-12-15"
+ },
+ "sv-lescer": {
+  "placeId": "ChIJewM23V2HQQ0Rb3ENf5ssL_M",
+  "rating": 4.5,
+  "reviews": 60,
+  "mapsUrl": "https://maps.google.com/?cid=17523273721485029743&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+  "matched": "Centro LESCER: Neurorrehabilitación. Tratamiento integral de la patología neurológica.",
+  "checked": "2026-12-15"
+ },
+ "sv-fundacion-san-jose": {
+  "placeId": "ChIJtR8cUrSJQQ0Rz8Hnum-OpGc",
+  "rating": 4.1,
+  "reviews": 725,
+  "mapsUrl": "https://maps.google.com/?cid=7468250692615389647&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+  "matched": "Hospital Fundación San José",
+  "checked": "2026-12-15"
+ },
+ "sv-neurorhb": {
+  "noMatch": true,
+  "checked": "2026-12-15"
+ },
+ "sv-clinica-san-vicente": {
+  "placeId": "ChIJoxaMTCcqQg0RG5nc0lE7wac",
+  "rating": 3.7,
+  "reviews": 248,
+  "mapsUrl": "https://maps.google.com/?cid=12088008097455184155&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+  "matched": "Hospital San Vicente | VITALIA HOME",
+  "checked": "2026-12-15"
+ },
+ "sv-aita-menni": {
+  "placeId": "ChIJV5bpAH3WTw0RU2v9ArwNaMc",
+  "rating": 2.9,
+  "reviews": 19,
+  "mapsUrl": "https://maps.google.com/?cid=14368749712280742739&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+  "matched": "Hospital Aita Menni",
+  "checked": "2026-12-15"
+ },
+ "sv-apanefa": {
+  "placeId": "ChIJ0Woe2kYmQg0RubC6gTJ2QEA",
+  "rating": 4.1,
+  "reviews": 44,
+  "mapsUrl": "https://maps.google.com/?cid=4629830376233808057&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+  "matched": "Daño Cerebral Madrid - APANEFA",
+  "checked": "2026-12-15"
+ },
+ "sv-fivan": {
+  "noMatch": true,
+  "checked": "2026-12-15"
+ },
+ "sv-sjd-barcelona": {
+  "placeId": "ChIJHRlbNKqZpBIRcNRe_AzqSdU",
+  "rating": 4,
+  "reviews": 2169,
+  "mapsUrl": "https://maps.google.com/?cid=15369072544873108592&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+  "matched": "Hospital Sant Joan de Déu",
+  "checked": "2026-12-15"
+ },
+ "sv-fundacion-adana": {
+  "placeId": "ChIJw7h7WAWYpBIRB-vxOcYOa-I",
+  "rating": 4.6,
+  "reviews": 73,
+  "mapsUrl": "https://maps.google.com/?cid=16315150319618222855&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+  "matched": "Adana Fundació",
+  "checked": "2026-12-15"
+ },
+ "sv-down-madrid": {
+  "placeId": "ChIJzy8bhjopQg0RMEDfqJclDo0",
+  "rating": 4.6,
+  "reviews": 43,
+  "mapsUrl": "https://maps.google.com/?cid=10164102742325280816&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+  "matched": "Down Madrid",
+  "checked": "2026-12-15"
+ },
+ "sv-fcsd": {
+  "placeId": "ChIJ50uVK5a5Z0AR0rd5KMgETpI",
+  "rating": 4.6,
+  "reviews": 122,
+  "mapsUrl": "https://maps.google.com/?cid=10542369035439945682&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+  "matched": "Fundació Catalana Síndrome de Down",
+  "checked": "2026-12-15"
+ },
+ "sv-autismo-madrid": {
+  "placeId": "ChIJJRYkb9UrQg0Rhl1rkMINq4M",
+  "rating": 4.4,
+  "reviews": 24,
+  "mapsUrl": "https://maps.google.com/?cid=9487692169283853702&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+  "matched": "Federación Autismo Madrid",
+  "checked": "2026-12-15"
+ },
+ "institut-guttmann": {
+  "placeId": "ChIJxcmzP5O7pBIRD71QezeMwB4",
+  "rating": 4.6,
+  "reviews": 831,
+  "mapsUrl": "https://maps.google.com/?cid=2215925186586262799&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+  "matched": "Guttmann Hospital de Neurorrehabilitación",
+  "checked": "2026-12-15"
+ },
+ "ace-alzheimer-center": {
+  "placeId": "ChIJ7012aXyYpBIRbJQ89BcY9Pg",
+  "rating": 4,
+  "reviews": 110,
+  "mapsUrl": "https://maps.google.com/?cid=17938989706884453484&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+  "matched": "Ace Alzheimer Center Barcelona (Fundació ACE)",
+  "checked": "2026-12-15"
+ },
+ "fundacion-cien": {
+  "placeId": "ChIJn9e_aVMkQg0RzliwsqRP0R8",
+  "rating": 4.4,
+  "reviews": 63,
+  "mapsUrl": "https://maps.google.com/?cid=2292701254099425486&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+  "matched": "Fundación CIEN (Centro de Investigación de Enfermedades Neurológicas)",
+  "checked": "2026-12-15"
+ },
+ "hospital-clinic-barcelona": {
+  "placeId": "ChIJK90xPIWipBIRJ6zNc-2srHs",
+  "rating": 3.4,
+  "reviews": 1993,
+  "mapsUrl": "https://maps.google.com/?cid=8911687898509454375&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+  "matched": "Hospital Clínico de Barcelona",
+  "checked": "2026-12-15"
+ },
+ "barcelonabeta": {
+  "placeId": "ChIJq_zLlASjpBIRU5kV7vowAi4",
+  "rating": 4.4,
+  "reviews": 7,
+  "mapsUrl": "https://maps.google.com/?cid=3315266129992456531&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+  "matched": "Barcelonaβeta Brain Research Center",
+  "checked": "2026-12-15"
+ }
+}
