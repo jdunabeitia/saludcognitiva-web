@@ -67,16 +67,19 @@ const QUERIES = [
   { q: "coaching", spec: "Coaching", ok: /coach|mentor|desarrollo personal|liderazgo/ },
 ];
 // Comunidad autónoma según la dirección de Google (administrative_area_level_1)
-const REGION = [["andaluc", "Andalucía"], ["aragon", "Aragón"], ["asturias", "Asturias"], ["balear", "Illes Balears"], ["canari", "Canarias"], ["cantabria", "Cantabria"], ["castilla la mancha", "Castilla-La Mancha"], ["castilla y leon", "Castilla y León"], ["catalu", "Cataluña"], ["valencia", "Comunitat Valenciana"], ["extremadura", "Extremadura"], ["galicia", "Galicia"], ["rioja", "La Rioja"], ["madrid", "Comunidad de Madrid"], ["murcia", "Región de Murcia"], ["navarra", "Navarra"], ["pais vasco", "País Vasco"], ["euskadi", "País Vasco"], ["ceuta", "Ceuta"], ["melilla", "Melilla"]];
+const REGION = [["asturi", "Asturias"], ["galiz", "Galicia"], ["illes", "Illes Balears"], ["nafarroa", "Navarra"], ["andaluc", "Andalucía"], ["aragon", "Aragón"], ["asturias", "Asturias"], ["balear", "Illes Balears"], ["canari", "Canarias"], ["cantabria", "Cantabria"], ["castilla la mancha", "Castilla-La Mancha"], ["castilla y leon", "Castilla y León"], ["catalu", "Cataluña"], ["valencia", "Comunitat Valenciana"], ["extremadura", "Extremadura"], ["galicia", "Galicia"], ["rioja", "La Rioja"], ["madrid", "Comunidad de Madrid"], ["murcia", "Región de Murcia"], ["navarra", "Navarra"], ["pais vasco", "País Vasco"], ["euskadi", "País Vasco"], ["ceuta", "Ceuta"], ["melilla", "Melilla"]];
 const regionOf = comps => { const a = fold(comps?.find(c => c.types?.includes("administrative_area_level_1"))?.longText); return REGION.find(([k]) => a.includes(k))?.[1]; };
 const localityOf = comps => (comps?.find(c => c.types?.includes("locality")) || comps?.find(c => c.types?.includes("administrative_area_level_2")))?.longText || "";
 // Webs que no son propias: directorios, plataformas y redes sociales
 const NOT_OWN = /(^|\.)(doctoralia|topdoctors|psicologiaymente|masquemedicos|trustlocal|paxinasgalegas|cronoshare|psicologos|terapeutica|paginasamarillas|malt|infoisinfo|habitissimo|psiquiatria|psychologytoday|facebook|instagram|linkedin|twitter|x|tiktok|youtube|linktr|wa|whatsapp|google|booksy|fresha|treatwell|calendly|miwuki|cylex|qdq|yelp|tripadvisor|unobravo|ifeelonline|buencoco|therapychat)\./;
 const MASK = "places.id,places.displayName,places.formattedAddress,places.addressComponents,places.rating,places.userRatingCount,places.websiteUri,places.googleMapsUri,places.nationalPhoneNumber,places.businessStatus,places.primaryTypeDisplayName,nextPageToken";
 
+const only = process.argv.includes("--solo") ? process.argv[process.argv.indexOf("--solo") + 1].split(",").map(x => x.trim()) : null;
+const unknownRegions = new Set();
 const found = new Map();
+if (only && fs.existsSync(DFILE)) for (const x of JSON.parse(fs.readFileSync(DFILE, "utf8")).places) if (!only.includes(x.ccaa)) found.set(x.placeId, x);
 let searched = 0, raw = 0, capped = false;
-outer: for (const [ccaa, cities] of Object.entries(CITIES)) for (const city of cities) for (const Q of QUERIES) {
+outer: for (const [ccaa, cities] of Object.entries(CITIES).filter(([c]) => !only || only.includes(c))) for (const city of cities) for (const Q of QUERIES) {
   let token;
   for (let page = 0; page < (BIG.has(city) ? 2 : 1); page++) {
     if (used.search >= LIMIT) { capped = true; break outer; }
@@ -86,7 +89,8 @@ outer: for (const [ccaa, cities] of Object.entries(CITIES)) for (const city of c
     if (!res) break;
     for (const p of res.places || []) {
       raw++;
-      const region = regionOf(p.addressComponents);
+      const region = regionOf(p.addressComponents) || (fold(p.formattedAddress).includes(fold(city)) ? ccaa : undefined);
+      if (!regionOf(p.addressComponents)) unknownRegions.add(p.addressComponents?.find(c => c.types?.includes("administrative_area_level_1"))?.longText || "(sin dato)");
       const text = fold(`${p.displayName?.text} ${p.primaryTypeDisplayName?.text} ${host(p.websiteUri)}`);
       if (p.businessStatus && p.businessStatus !== "OPERATIONAL") continue;
       if (!p.websiteUri || !/^https?:/.test(p.websiteUri) || NOT_OWN.test(host(p.websiteUri) + ".") || /business\.site$/.test(host(p.websiteUri))) continue;
@@ -106,6 +110,7 @@ const list = [...found.values()].sort((a, b) => a.ccaa.localeCompare(b.ccaa) || 
 const perCcaa = {}; for (const x of list) perCcaa[x.ccaa] = (perCcaa[x.ccaa] || 0) + 1;
 console.log(`Directorio: ${searched} búsquedas · ${raw} resultados · ${list.length} centros con web propia y valoraciones${capped ? " · TOPE MENSUAL ALCANZADO" : ""}`);
 console.log(Object.entries(perCcaa).map(([k, v]) => `${k} ${v}`).join(", "));
+if (unknownRegions.size) console.log(`Comunidades con otro nombre en Google: ${[...unknownRegions].join(", ")}`);
 // Se guarda solo si la búsqueda fue completa (si no, se conserva el directorio anterior)
 if (!simulate && !capped && list.length > 50) fs.writeFileSync(DFILE, JSON.stringify({ checked: today, source: "Google Maps", places: list }, null, 1) + "\n");
 
@@ -116,7 +121,7 @@ const STOP = new Set(["de", "la", "el", "los", "las", "del", "y", "i", "en", "ce
 const words = s => fold(s).split(" ").filter(w => w.length > 1 && !STOP.has(w));
 const similar = (a, b) => { const A = words(a), B = new Set(words(b)); return A.length ? A.filter(w => B.has(w)).length / A.length : 0; };
 let updated = 0, nomatch = 0;
-for (const t of (await loadAll("services")).filter(x => PHYSICAL.has(x.kind) && !["España", "Online"].includes(x.scope))) {
+for (const t of only ? [] : (await loadAll("services")).filter(x => PHYSICAL.has(x.kind) && !["España", "Online"].includes(x.scope))) {
   const prev = ratings[t.id];
   if (prev?.noMatch && days(prev.checked, today) < 180) continue;
   let p;

@@ -11,6 +11,10 @@ on:
         description: "Actualizar ya aunque no hayan pasado 28 días (gasta consultas del mes)"
         type: boolean
         default: false
+      solo:
+        description: "Solo estas comunidades, separadas por comas (vacío = todas)"
+        type: string
+        default: ""
 permissions:
   contents: write
   actions: write
@@ -26,9 +30,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node scripts/google-places.mjs ${{ inputs.forzar && '--forzar' || '' }}
+      - run: node scripts/google-places.mjs ${{ inputs.forzar && '--forzar' || '' }} ${{ inputs.solo && format('--solo "{0}"', inputs.solo) || '' }}
         env:
-          GOOGLE_PLACES_KEY: ${{ secrets.GOOGLE_PLACES_KEY || secrets.GOOGLE_PLACES_API_KEY || secrets.GOOGLE_API_KEY || secrets.GOOGLE_MAPS_API_KEY || secrets.PLACES_API_KEY || vars.GOOGLE_PLACES_KEY }}
+          GOOGLE_PLACES_KEY: ${{ secrets.GOOGLE_PLACES_KEY || secrets.GOOGLE_PLACES_API_KEY || secrets.GOOGLE_API_KEY || secrets.GOOGLE_MAPS_API_KEY || secrets.PLACES_API_KEY }}
       - run: node build.mjs
       - name: Guardar y publicar si ha cambiado algo
         env:
