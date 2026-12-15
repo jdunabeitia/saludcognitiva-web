@@ -1,0 +1,3059 @@
+{
+ "revisado": "2026-12-15",
+ "total": 1489,
+ "enlaces": {
+  "https://www.kwido.com": {
+   "estado": "dudoso",
+   "motivo": "UND_ERR_SOCKET",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Kwido Mementia"
+   ]
+  },
+  "https://liberatemeditation.com": {
+   "estado": "roto",
+   "motivo": "ENOTFOUND",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Liberate"
+   ]
+  },
+  "https://www.youper.ai": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Youper"
+   ]
+  },
+  "https://www.sanvello.com": {
+   "estado": "roto",
+   "motivo": "ENOTFOUND",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Sanvello"
+   ]
+  },
+  "https://fitbod.me": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Fitbod"
+   ]
+  },
+  "https://www.skillshare.com": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Skillshare"
+   ]
+  },
+  "https://www.fender.com": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Fender Play"
+   ]
+  },
+  "https://quizlet.com": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Quizlet"
+   ]
+  },
+  "https://www.blinkist.com": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Blinkist"
+   ]
+  },
+  "https://www.withings.com": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: ScanWatch 2",
+    "producto: BPM Connect",
+    "producto: Body Comp",
+    "producto: BeamO",
+    "producto: Withings Sleep Analyzer"
+   ]
+  },
+  "https://bellabeat.com": {
+   "estado": "dudoso",
+   "motivo": "HTTP 502",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Ivy"
+   ]
+  },
+  "https://www.netatmo.com": {
+   "estado": "dudoso",
+   "motivo": "HTTP 503",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Detector de humo inteligente",
+    "producto: Detector de humo inteligente Netatmo",
+    "producto: Healthy Home Coach",
+    "producto: Termostato inteligente"
+   ]
+  },
+  "https://www.livescribe.com": {
+   "estado": "dudoso",
+   "motivo": "HTTP 502",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Livescribe Symphony"
+   ]
+  },
+  "https://www.ohropax.de": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Ohropax"
+   ]
+  },
+  "https://www.flex.es": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Colchones Flex"
+   ]
+  },
+  "https://www.esighteyewear.com": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: eSight Go"
+   ]
+  },
+  "https://www.generaloptica.es": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: General Óptica"
+   ]
+  },
+  "https://www.visionlab.es": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Visionlab"
+   ]
+  },
+  "https://www.spc.es": {
+   "estado": "roto",
+   "motivo": "UNABLE_TO_VERIFY_LEAF_SIGNATURE",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Móviles SPC para mayores"
+   ]
+  },
+  "https://www.ianacare.com": {
+   "estado": "dudoso",
+   "motivo": "UND_ERR_SOCKET",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: ianacare"
+   ]
+  },
+  "https://www.parorobots.com": {
+   "estado": "roto",
+   "motivo": "ERR_TLS_CERT_ALTNAME_INVALID",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: PARO"
+   ]
+  },
+  "https://www.active-minds.co.uk": {
+   "estado": "dudoso",
+   "motivo": "UND_ERR_CONNECT_TIMEOUT",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Active Minds"
+   ]
+  },
+  "https://www.iguardstove.com": {
+   "estado": "dudoso",
+   "motivo": "ECONNRESET",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: iGuardStove"
+   ]
+  },
+  "https://www.orliman.com": {
+   "estado": "dudoso",
+   "motivo": "UND_ERR_SOCKET",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Orliman"
+   ]
+  },
+  "https://www.vitalia.es": {
+   "estado": "dudoso",
+   "motivo": "ECONNRESET",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Vitalia Home"
+   ]
+  },
+  "https://www.sony.es": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Sony WH-1000XM5"
+   ]
+  },
+  "https://www.nordicnaturals.com": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Algae Omega",
+    "producto: Ultimate Omega"
+   ]
+  },
+  "https://www.nowfoods.com": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Ultra Omega-3",
+    "producto: Methyl B-12",
+    "producto: Magnesium Glycinate",
+    "producto: Citicoline (Cognizin)",
+    "producto: Bacopa Extract",
+    "producto: L-Theanine",
+    "producto: GABA 500 mg",
+    "producto: Phosphatidyl Serine 100 mg",
+    "producto: Kelp 150 mcg",
+    "producto: Zinc Picolinate 50 mg",
+    "producto: L-Tryptophan 500 mg",
+    "producto: Vitamin D-3 Liquid",
+    "producto: Green Tea Extract 400 mg",
+    "producto: Panax Ginseng 500 mg",
+    "producto: Iron 18 mg (bisglicinato)",
+    "producto: Alpha GPC 300 mg",
+    "producto: Valerian Root 500 mg",
+    "producto: Ginkgo Biloba 120 mg",
+    "producto: 5-HTP 100 mg",
+    "producto: Magtein (L-treonato de magnesio)",
+    "producto: Lion's Mane (melena de león)",
+    "producto: Ashwagandha 450 mg",
+    "producto: B-50",
+    "producto: Inositol Powder"
+   ]
+  },
+  "https://www.supradyn.es": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Supradyn Activo"
+   ]
+  },
+  "https://www.hsnstore.com": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Cafeína + L-Teanina",
+    "producto: Creatina Excell (Creapure)",
+    "producto: Bisglicinato de magnesio",
+    "producto: Vitamina B12 (metilcobalamina)",
+    "producto: Omega-3 vegano de aceite de algas"
+   ]
+  },
+  "https://www.aceitesmelgarejo.com": {
+   "estado": "dudoso",
+   "motivo": "UND_ERR_CONNECT_TIMEOUT",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Aceite de oliva virgen extra Melgarejo"
+   ]
+  },
+  "https://www.lindt.es": {
+   "estado": "dudoso",
+   "motivo": "UND_ERR_HEADERS_OVERFLOW",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Lindt Excellence 85%"
+   ]
+  },
+  "https://wetaca.com": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Wetaca"
+   ]
+  },
+  "https://fitia.app": {
+   "estado": "dudoso",
+   "motivo": "HTTP 429",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Fitia"
+   ]
+  },
+  "https://www.mealime.com": {
+   "estado": "dudoso",
+   "motivo": "HTTP 402",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Mealime"
+   ]
+  },
+  "https://samsungfood.com": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Samsung Food"
+   ]
+  },
+  "https://www.asmodee.es": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Dobble",
+    "producto: Jungle Speed",
+    "producto: Timeline",
+    "producto: Cortex Challenge"
+   ]
+  },
+  "https://www.educaborras.com": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Lince",
+    "producto: Puzles Educa"
+   ]
+  },
+  "https://www.storycubes.com": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Rory's Story Cubes"
+   ]
+  },
+  "https://www.planbgames.com": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Azul"
+   ]
+  },
+  "https://www.setgame.com": {
+   "estado": "roto",
+   "motivo": "CERT_HAS_EXPIRED",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: SET"
+   ]
+  },
+  "https://www.zmangames.com": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Pandemic",
+    "producto: Love Letter"
+   ]
+  },
+  "https://www.spacecowboys.fr": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Splendor"
+   ]
+  },
+  "https://www.ravensburger.com": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Memory",
+    "producto: Laberinto",
+    "producto: tiptoi",
+    "producto: Puzles Ravensburger"
+   ]
+  },
+  "https://lookout-spiele.de": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Patchwork"
+   ]
+  },
+  "https://www.cuadernosrubio.com": {
+   "estado": "roto",
+   "motivo": "ERR_TLS_CERT_ALTNAME_INVALID",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Cuadernos Rubio"
+   ]
+  },
+  "https://www.hanayama-toys.com": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Hanayama Huzzle"
+   ]
+  },
+  "https://www.thinkfun.com": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Rush Hour",
+    "producto: Gravity Maze",
+    "producto: Laser Maze"
+   ]
+  },
+  "https://www.educationalinsights.com": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Kanoodle"
+   ]
+  },
+  "https://www.primotoys.com": {
+   "estado": "dudoso",
+   "motivo": "UND_ERR_SOCKET",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Cubetto"
+   ]
+  },
+  "https://www.weplaydots.com": {
+   "estado": "roto",
+   "motivo": "ENOTFOUND",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Two Dots"
+   ]
+  },
+  "https://www.nytimes.com": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: NYT Games",
+    "producto: Wordle"
+   ]
+  },
+  "https://elpais.com": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Pasatiempos de El País"
+   ]
+  },
+  "https://www.chessable.com": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Chessable"
+   ]
+  },
+  "https://www.open.edu/openlearn": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: OpenLearn"
+   ]
+  },
+  "https://www.justinguitar.com": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: JustinGuitar"
+   ]
+  },
+  "https://www.dmc.com": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Kits de bordado DMC"
+   ]
+  },
+  "https://www.kobo.com": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Kobo Plus",
+    "producto: Kobo Clara BW",
+    "producto: Kobo Libra Colour"
+   ]
+  },
+  "https://my.life": {
+   "estado": "dudoso",
+   "motivo": "EAI_AGAIN",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: MyLife Meditation"
+   ]
+  },
+  "https://pranabreath.info": {
+   "estado": "dudoso",
+   "motivo": "ETIMEDOUT",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Prana Breath"
+   ]
+  },
+  "https://www.berocca.com": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Berocca"
+   ]
+  },
+  "https://www.ovega3.com": {
+   "estado": "dudoso",
+   "motivo": "UND_ERR_CONNECT_TIMEOUT",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Ovega-3"
+   ]
+  },
+  "https://www.mifarma.es": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Atida | Mifarma"
+   ]
+  },
+  "https://www.lachinata.es": {
+   "estado": "dudoso",
+   "motivo": "UND_ERR_SOCKET",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Aceite de oliva virgen extra La Chinata"
+   ]
+  },
+  "https://www.solnatural.bio": {
+   "estado": "dudoso",
+   "motivo": "UND_ERR_CONNECT_TIMEOUT",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Frutos secos y semillas Sol Natural"
+   ]
+  },
+  "https://www.conservasramonpena.com": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Conservas Ramón Peña"
+   ]
+  },
+  "https://www.cuca.es": {
+   "estado": "dudoso",
+   "motivo": "ECONNRESET",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Conservas Cuca"
+   ]
+  },
+  "https://www.conservasdecambados.com": {
+   "estado": "roto",
+   "motivo": "ERR_TLS_CERT_ALTNAME_INVALID",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Conservas de Cambados"
+   ]
+  },
+  "https://www.pacolafuente.com": {
+   "estado": "dudoso",
+   "motivo": "UND_ERR_SOCKET",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Conservas Paco Lafuente"
+   ]
+  },
+  "https://www.torras.es": {
+   "estado": "roto",
+   "motivo": "ENOTFOUND",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Chocolate negro sin azúcares añadidos Torras"
+   ]
+  },
+  "https://www.pacari.com": {
+   "estado": "dudoso",
+   "motivo": "UND_ERR_SOCKET",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Chocolate Pacari"
+   ]
+  },
+  "https://www.utopick.com": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Chocolate Utopick"
+   ]
+  },
+  "https://www.quaker.com": {
+   "estado": "roto",
+   "motivo": "ERR_SSL_TLSV1_UNRECOGNIZED_NAME",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Copos de avena Quaker"
+   ]
+  },
+  "https://www.xanceda.com": {
+   "estado": "roto",
+   "motivo": "ENOTFOUND",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Kéfir y yogur ecológico Casa Grande de Xanceda"
+   ]
+  },
+  "https://www.zoch-verlag.com": {
+   "estado": "dudoso",
+   "motivo": "UND_ERR_CONNECT_TIMEOUT",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Fantasma Blitz"
+   ]
+  },
+  "https://www.rprod.com": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Concept",
+    "producto: Just One",
+    "producto: 7 Wonders",
+    "producto: Time's Up!"
+   ]
+  },
+  "https://www.libellud.com": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Mysterium",
+    "producto: Dixit"
+   ]
+  },
+  "https://www.greenboardgames.com": {
+   "estado": "roto",
+   "motivo": "ERR_SSL_TLSV1_UNRECOGNIZED_NAME",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Brain Box"
+   ]
+  },
+  "https://www.trefl.com": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Puzles Trefl"
+   ]
+  },
+  "https://www.wrebbit3d.com": {
+   "estado": "dudoso",
+   "motivo": "HTTP 402",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Puzles 3D Wrebbit"
+   ]
+  },
+  "https://www.recenttoys.com": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Rompecabezas Recent Toys"
+   ]
+  },
+  "https://www.kappapuzzles.com": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Revistas Kappa Puzzles"
+   ]
+  },
+  "https://www.dyson.es": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Purifier Cool"
+   ]
+  },
+  "https://www.lomonaco.com": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Colchones Lomonaco"
+   ]
+  },
+  "https://www.sonpura.com": {
+   "estado": "roto",
+   "motivo": "ECONNREFUSED",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Colchones Sonpura"
+   ]
+  },
+  "https://www.tediber.es": {
+   "estado": "roto",
+   "motivo": "HTTP 404",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Colchón Tediber"
+   ]
+  },
+  "https://www.somfy.es": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Persianas motorizadas Somfy"
+   ]
+  },
+  "https://www.sleepreset.co": {
+   "estado": "dudoso",
+   "motivo": "ECONNRESET",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Sleep Reset"
+   ]
+  },
+  "https://sleepiest.com": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Sleepiest"
+   ]
+  },
+  "https://www.microson.es": {
+   "estado": "dudoso",
+   "motivo": "UND_ERR_CONNECT_TIMEOUT",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Audífonos Microson"
+   ]
+  },
+  "https://www.nuanceaudio.com": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Nuance Audio"
+   ]
+  },
+  "https://www.ray-ban.com": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Ray-Ban Meta"
+   ]
+  },
+  "https://www.rollz.com": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Andador Rollz Motion"
+   ]
+  },
+  "https://www.afiscooter.com": {
+   "estado": "roto",
+   "motivo": "ENOTFOUND",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Scooters de movilidad Afiscooter"
+   ]
+  },
+  "https://www.libercar.com": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Scooters y sillas Libercar"
+   ]
+  },
+  "https://www.rolser.com": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Carros de la compra Rolser"
+   ]
+  },
+  "https://www.oxo.com": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Utensilios OXO Good Grips"
+   ]
+  },
+  "https://www.switel.com": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Teléfonos Switel para mayores"
+   ]
+  },
+  "https://www.brondi.it": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Móviles Brondi Amico"
+   ]
+  },
+  "https://www.panasonic.com/es": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Teléfonos inalámbricos Panasonic de teclas grandes"
+   ]
+  },
+  "https://www.learningresources.com": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Code & Go Robot Mouse"
+   ]
+  },
+  "https://www.minilandgroup.com": {
+   "estado": "dudoso",
+   "motivo": "HTTP 23",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Juguetes educativos Miniland"
+   ]
+  },
+  "https://www.akros.es": {
+   "estado": "roto",
+   "motivo": "ERR_TLS_CERT_ALTNAME_INVALID",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Material educativo Akros"
+   ]
+  },
+  "https://www.magformers.com": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Magformers"
+   ]
+  },
+  "https://www.geomag.com": {
+   "estado": "dudoso",
+   "motivo": "UND_ERR_CONNECT_TIMEOUT",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Geomag"
+   ]
+  },
+  "https://leocongrin.com": {
+   "estado": "roto",
+   "motivo": "ENOTFOUND",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Leo con Grin"
+   ]
+  },
+  "https://www.aulaplaneta.com": {
+   "estado": "roto",
+   "motivo": "UNABLE_TO_VERIFY_LEAF_SIGNATURE",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: aulaPlaneta"
+   ]
+  },
+  "https://www.liveworksheets.com": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Liveworksheets"
+   ]
+  },
+  "https://didactalia.net": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Didactalia"
+   ]
+  },
+  "https://www.decathlon.es": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Material de fitness Domyos"
+   ]
+  },
+  "https://www.nirakara.org": {
+   "estado": "dudoso",
+   "motivo": "UND_ERR_CONNECT_TIMEOUT",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Nirakara"
+   ]
+  },
+  "https://www.casadeltibet.cat": {
+   "estado": "roto",
+   "motivo": "ENOTFOUND",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Casa del Tíbet de Barcelona"
+   ]
+  },
+  "https://www.zenkannon.org": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Dojo Zen Kannon"
+   ]
+  },
+  "https://www.mrwonderfulshop.es": {
+   "estado": "roto",
+   "motivo": "ECONNREFUSED",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Diarios y libretas Mr. Wonderful"
+   ]
+  },
+  "https://www.hypnia.es": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Colchones Hypnia"
+   ]
+  },
+  "https://www.maxcolchon.com": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Maxcolchon"
+   ]
+  },
+  "https://www.calm.com": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Calm"
+   ]
+  },
+  "https://www.whoop.com": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: WHOOP"
+   ]
+  },
+  "https://www.lego.com": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: LEGO"
+   ]
+  },
+  "https://www.chess.com": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Chess.com"
+   ]
+  },
+  "https://lichess.org": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Lichess"
+   ]
+  },
+  "https://www.daysofwonder.com": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: ¡Aventureros al Tren!"
+   ]
+  },
+  "https://www.babbel.com": {
+   "estado": "dudoso",
+   "motivo": "TypeError",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Babbel"
+   ]
+  },
+  "https://www.masterclass.com": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: MasterClass"
+   ]
+  },
+  "https://www.tile.com": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "producto: Tile"
+   ]
+  },
+  "https://www.copgalicia.gal": {
+   "estado": "dudoso",
+   "motivo": "HTTP 500",
+   "desde": "2026-12-15",
+   "fichas": [
+    "servicio: Colexio Oficial de Psicoloxía de Galicia"
+   ]
+  },
+  "https://www.copmurcia.es": {
+   "estado": "roto",
+   "motivo": "ENOTFOUND",
+   "desde": "2026-12-15",
+   "fichas": [
+    "servicio: Colegio Oficial de la Psicología de la Región de Murcia"
+   ]
+  },
+  "https://www.thebns.org": {
+   "estado": "roto",
+   "motivo": "ENOTFOUND",
+   "desde": "2026-12-15",
+   "fichas": [
+    "servicio: British Neuropsychological Society"
+   ]
+  },
+  "https://scn40.org": {
+   "estado": "dudoso",
+   "motivo": "UND_ERR_SOCKET",
+   "desde": "2026-12-15",
+   "fichas": [
+    "servicio: Society for Clinical Neuropsychology (APA Division 40)"
+   ]
+  },
+  "https://www.ineco.org.ar": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "servicio: INECO, Instituto de Neurología Cognitiva"
+   ]
+  },
+  "https://www.semfyc.es": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "servicio: Sociedad Española de Medicina de Familia y Comunitaria (semFYC)"
+   ]
+  },
+  "https://www.semg.es": {
+   "estado": "dudoso",
+   "motivo": "HTTP 23",
+   "desde": "2026-12-15",
+   "fichas": [
+    "servicio: Sociedad Española de Médicos Generales y de Familia (SEMG)"
+   ]
+  },
+  "https://www.alzheimers.org.uk": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "servicio: Alzheimer's Society",
+    "artículo: Cómo comunicarse mejor con una persona con Alzheimer",
+    "artículo: Alimentación en la demencia: estrategias para las comidas",
+    "artículo: Aprender un idioma a cualquier edad: un reto que estimula"
+   ]
+  },
+  "https://www.innn.salud.gob.mx": {
+   "estado": "dudoso",
+   "motivo": "UND_ERR_CONNECT_TIMEOUT",
+   "desde": "2026-12-15",
+   "fichas": [
+    "servicio: Instituto Nacional de Neurología y Neurocirugía"
+   ]
+  },
+  "https://www.liderhazgo.com": {
+   "estado": "roto",
+   "motivo": "ENOTFOUND",
+   "desde": "2026-12-15",
+   "fichas": [
+    "servicio: Líder-haz-GO"
+   ]
+  },
+  "https://icf-es.com": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "servicio: ICF España"
+   ]
+  },
+  "https://www.associationforcoaching.com": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "servicio: Association for Coaching"
+   ]
+  },
+  "https://www.ub.edu": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "servicio: Universitat de Barcelona"
+   ]
+  },
+  "https://www.uba.ar": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "servicio: Universidad de Buenos Aires"
+   ]
+  },
+  "https://www.unam.mx": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "servicio: Universidad Nacional Autónoma de México (UNAM)"
+   ]
+  },
+  "https://www.afabizkaia.org": {
+   "estado": "roto",
+   "motivo": "ENOTFOUND",
+   "desde": "2026-12-15",
+   "fichas": [
+    "servicio: Asociación de Familiares de Personas con Alzheimer de Bizkaia (AFA Bizkaia)"
+   ]
+  },
+  "https://www.afal.es": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "servicio: AFAL Contigo"
+   ]
+  },
+  "https://www.mind.org.uk": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "servicio: Mind"
+   ]
+  },
+  "https://chadd.org": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "servicio: CHADD"
+   ]
+  },
+  "https://befrienders.org": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "servicio: Befrienders Worldwide"
+   ]
+  },
+  "https://www.europsy.eu": {
+   "estado": "roto",
+   "motivo": "CERT_HAS_EXPIRED",
+   "desde": "2026-12-15",
+   "fichas": [
+    "servicio: EuroPsy"
+   ]
+  },
+  "https://www.infoelder.com": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "servicio: Infoelder"
+   ]
+  },
+  "https://www.sjd.es": {
+   "estado": "dudoso",
+   "motivo": "UND_ERR_SOCKET",
+   "desde": "2026-12-15",
+   "fichas": [
+    "servicio: Orden Hospitalaria de San Juan de Dios"
+   ]
+  },
+  "https://www.centrolescer.es": {
+   "estado": "dudoso",
+   "motivo": "UND_ERR_CONNECT_TIMEOUT",
+   "desde": "2026-12-15",
+   "fichas": [
+    "servicio: Centro Lescer"
+   ]
+  },
+  "https://www.fundacioninstitutosanjose.com": {
+   "estado": "roto",
+   "motivo": "ERR_TLS_CERT_ALTNAME_INVALID",
+   "desde": "2026-12-15",
+   "fichas": [
+    "servicio: Fundación Instituto San José"
+   ]
+  },
+  "https://www.clinicasanvicente.es": {
+   "estado": "dudoso",
+   "motivo": "HTTP 23",
+   "desde": "2026-12-15",
+   "fichas": [
+    "servicio: Clínica San Vicente"
+   ]
+  },
+  "https://www.aitamenni.org": {
+   "estado": "roto",
+   "motivo": "ERR_TLS_CERT_ALTNAME_INVALID",
+   "desde": "2026-12-15",
+   "fichas": [
+    "servicio: Hospital Aita Menni"
+   ]
+  },
+  "https://www.teleton.cl": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "servicio: Teletón Chile"
+   ]
+  },
+  "https://www.senep.es": {
+   "estado": "dudoso",
+   "motivo": "UND_ERR_SOCKET",
+   "desde": "2026-12-15",
+   "fichas": [
+    "servicio: Sociedad Española de Neurología Pediátrica (SENEP)"
+   ]
+  },
+  "https://www.aepnya.es": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "servicio: Asociación Española de Psiquiatría de la Infancia y la Adolescencia (AEPNYA)"
+   ]
+  },
+  "https://childmind.org": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "servicio: Child Mind Institute"
+   ]
+  },
+  "https://www.copc.cat": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "servicio: Col·legi Oficial de Psicologia de Catalunya"
+   ]
+  },
+  "https://www.copao.com": {
+   "estado": "dudoso",
+   "motivo": "UND_ERR_CONNECT_TIMEOUT",
+   "desde": "2026-12-15",
+   "fichas": [
+    "servicio: Colegio Oficial de la Psicología de Andalucía Occidental"
+   ]
+  },
+  "https://www.the-ins.org": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "servicio: International Neuropsychological Society (INS)"
+   ]
+  },
+  "https://wfot.org": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "servicio: World Federation of Occupational Therapists (WFOT)"
+   ]
+  },
+  "https://coachingfederation.org": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "servicio: International Coaching Federation (ICF)"
+   ]
+  },
+  "https://www.asesco.org": {
+   "estado": "dudoso",
+   "motivo": "UND_ERR_CONNECT_TIMEOUT",
+   "desde": "2026-12-15",
+   "fichas": [
+    "servicio: Asociación Española de Coaching (ASESCO)"
+   ]
+  },
+  "https://www.unir.net": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "servicio: Universidad Internacional de La Rioja (UNIR)"
+   ]
+  },
+  "https://miriadax.net": {
+   "estado": "roto",
+   "motivo": "ENOTFOUND",
+   "desde": "2026-12-15",
+   "fichas": [
+    "servicio: MiríadaX"
+   ]
+  },
+  "https://www.udemy.com": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "servicio: Udemy"
+   ]
+  },
+  "https://ictusfederacion.es": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "servicio: Federación Española de Ictus"
+   ]
+  },
+  "https://cuideo.com": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "servicio: Cuideo"
+   ]
+  },
+  "https://www.familiados.com": {
+   "estado": "dudoso",
+   "motivo": "UND_ERR_SOCKET",
+   "desde": "2026-12-15",
+   "fichas": [
+    "servicio: Familiados"
+   ]
+  },
+  "https://www.amavir.es": {
+   "estado": "roto",
+   "motivo": "UNABLE_TO_VERIFY_LEAF_SIGNATURE",
+   "desde": "2026-12-15",
+   "fichas": [
+    "servicio: Amavir"
+   ]
+  },
+  "https://www.doctoralia.es": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "servicio: Doctoralia"
+   ]
+  },
+  "https://www.topdoctors.es": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "servicio: Top Doctors"
+   ]
+  },
+  "https://www.cgcom.es": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "servicio: Consejo General de Colegios Oficiales de Médicos (CGCOM)"
+   ]
+  },
+  "https://www.hospitaluvrocio.es/": {
+   "estado": "dudoso",
+   "motivo": "HTTP 23",
+   "desde": "2026-12-15",
+   "fichas": [
+    "recurso de evaluación: Unidad de memoria y demencias de neurología"
+   ]
+  },
+  "https://www.lafe.san.gva.es/": {
+   "estado": "dudoso",
+   "motivo": "UND_ERR_CONNECT_TIMEOUT",
+   "desde": "2026-12-15",
+   "fichas": [
+    "recurso de evaluación: Unidad de memoria del Servicio de Neurología",
+    "recurso de evaluación: Unidad de trastornos del sueño"
+   ]
+  },
+  "https://www.ineco.org.ar/": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "recurso de evaluación: Consultas de memoria y neurología cognitiva"
+   ]
+  },
+  "https://www.crealzheimer.es/": {
+   "estado": "roto",
+   "motivo": "ERR_TLS_CERT_ALTNAME_INVALID",
+   "desde": "2026-12-15",
+   "fichas": [
+    "recurso de evaluación: Centro de Referencia Estatal de Alzheimer"
+   ]
+  },
+  "https://www.innn.salud.gob.mx/": {
+   "estado": "dudoso",
+   "motivo": "UND_ERR_CONNECT_TIMEOUT",
+   "desde": "2026-12-15",
+   "fichas": [
+    "recurso de evaluación: Consulta de neurología cognitiva y demencias",
+    "recurso de evaluación: Atención de enfermedad vascular cerebral"
+   ]
+  },
+  "https://www.alma-alzheimer.org.ar/": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "recurso de evaluación: Orientación a familias de ALMA"
+   ]
+  },
+  "https://www.fundacioncadah.org/": {
+   "estado": "roto",
+   "motivo": "CERT_HAS_EXPIRED",
+   "desde": "2026-12-15",
+   "fichas": [
+    "recurso de evaluación: Información y orientación sobre TDAH"
+   ]
+  },
+  "https://www.copc.cat/": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "recurso de evaluación: Directorio de profesionales del COPC"
+   ]
+  },
+  "https://www.cdc.gov/": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "recurso de evaluación: Aprenda los signos. Reaccione pronto"
+   ]
+  },
+  "https://faros.hsjdbcn.org/": {
+   "estado": "dudoso",
+   "motivo": "HTTP 400",
+   "desde": "2026-12-15",
+   "fichas": [
+    "recurso de evaluación: Faros: portal de salud infantil"
+   ]
+  },
+  "https://www.stroke.org/": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "recurso de evaluación: Recursos sobre ataque cerebral en español"
+   ]
+  },
+  "https://www.incn.gob.pe/": {
+   "estado": "dudoso",
+   "motivo": "UND_ERR_CONNECT_TIMEOUT",
+   "desde": "2026-12-15",
+   "fichas": [
+    "recurso de evaluación: Atención neurológica especializada"
+   ]
+  },
+  "https://www.unam.mx/": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "recurso de evaluación: Clínica de Trastornos del Sueño"
+   ]
+  },
+  "https://seorl.net/": {
+   "estado": "dudoso",
+   "motivo": "HTTP 502",
+   "desde": "2026-12-15",
+   "fichas": [
+    "recurso de evaluación: Información sobre pérdida auditiva"
+   ]
+  },
+  "https://fernandez-vega.com/": {
+   "estado": "dudoso",
+   "motivo": "UND_ERR_SOCKET",
+   "desde": "2026-12-15",
+   "fichas": [
+    "recurso de evaluación: Revisiones del Instituto Oftalmológico Fernández-Vega"
+   ]
+  },
+  "https://www.semfyc.es/": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "recurso de evaluación: Información para pacientes de medicina de familia"
+   ]
+  },
+  "https://www.copao.com/": {
+   "estado": "dudoso",
+   "motivo": "UND_ERR_CONNECT_TIMEOUT",
+   "desde": "2026-12-15",
+   "fichas": [
+    "recurso de evaluación: Directorio de psicólogos colegiados de Andalucía Occidental"
+   ]
+  },
+  "https://www.imss.gob.mx/": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "recurso de evaluación: Atención de neurología en el IMSS"
+   ]
+  },
+  "https://www.doctoralia.es/clinicas/avance-psicologos": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Avance Psicólogos"
+   ]
+  },
+  "https://www.topdoctors.es/centro/psicopartner/": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Psicopartner. Centro de Psicología, Sexología y Coaching"
+   ]
+  },
+  "https://www.doctoralia.es/clinicas/clinica-mente-viva-psicologia": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Clínica Mente Viva Psicología"
+   ]
+  },
+  "https://www.doctoralia.es/clinicas/cba-salud-integral-psiquiatria-psicoterapia-y-salud": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: CBA Salud Integral"
+   ]
+  },
+  "https://www.doctoralia.es/clinicas/neuroptimiza": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Neuroptimiza"
+   ]
+  },
+  "https://www.doctoralia.es/clinicas/clinica-nea": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Clínica Nea"
+   ]
+  },
+  "https://www.topdoctors.es/centro/neurovitalia/": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Neurovitalia",
+    "profesional: Neurovitalia"
+   ]
+  },
+  "https://www.doctoralia.es/clinicas/indane": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: INDANE"
+   ]
+  },
+  "https://www.doctoralia.es/clinicas/centro-penta-neurorrehabilitacion": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Centro Penta Neurorrehabilitación"
+   ]
+  },
+  "https://www.topdoctors.es/guadalajara-ciudad/centro/psicologia/": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Inharentia Psicología"
+   ]
+  },
+  "https://www.doctoralia.es/clinicas/olea-psicologos-alcala-de-henares": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Olea Psicólogos Alcalá de Henares"
+   ]
+  },
+  "https://www.doctoralia.es/perfil/juan-torres": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Juan Torres, psicólogo"
+   ]
+  },
+  "https://www.doctoralia.es/clinicas/consulta-psicologica-despertares-mostoles-5": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Despertares Psicólogos Móstoles"
+   ]
+  },
+  "https://www.doctoralia.es/clinicas/cepem": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Cepem Psicólogos de Getafe"
+   ]
+  },
+  "https://www.doctoralia.es/clinicas/en-coherencia-psicologia-marisa-garcia-roso": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: En Coherencia Psicología"
+   ]
+  },
+  "https://www.doctoralia.es/psicologo/las-rozas-de-madrid": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Centro de Psicología Las Rozas"
+   ]
+  },
+  "https://www.doctoralia.es/clinicas/psicoprotego-2": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Psicoprotego"
+   ]
+  },
+  "https://www.doctoralia.es/z/TkRtuc": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Auba Psicología"
+   ]
+  },
+  "https://www.topdoctors.es/centro/imag-psicologos/": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Imag Psicólogos"
+   ]
+  },
+  "https://www.doctoralia.es/clinicas/soluciona-psicologos-2": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Soluciona Psicólogos"
+   ]
+  },
+  "https://www.doctoralia.es/clinicas/centro-internna": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Centro INTERNNA"
+   ]
+  },
+  "https://www.topdoctors.es/centro/mente-balu/": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Mente Balú"
+   ]
+  },
+  "https://www.topdoctors.es/majadahonda/centro/psicoanalisis/": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Well Being Psicólogos Majadahonda"
+   ]
+  },
+  "https://www.doctoralia.es/clinicas/centro-de-psicologia-lucia-gonzalez-vazquez": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Centro de Psicología Lucía González Vázquez"
+   ]
+  },
+  "https://www.doctoralia.es/clinicas/lola-gomez-psicologia": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Lola Gómez Psicología"
+   ]
+  },
+  "https://www.topdoctors.es/toledo-ciudad/psicologia/": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Centro de Psicología Psi M Cabrera"
+   ]
+  },
+  "https://www.doctoralia.es/tratamientos-servicios/visita-psicologia/talavera-de-la-reina": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Centro de Psicología y Logopedia Revoluciona"
+   ]
+  },
+  "https://www.doctoralia.es/clara-sanchez-arenas/psicologo/albacete": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Centro de Psicología Albatest"
+   ]
+  },
+  "https://www.doctoralia.es/tratamientos-servicios/primera-visita-psicologia/ciudad-real": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Alúa Centro Sanitario de Salud Mental"
+   ]
+  },
+  "https://www.doctoralia.es/clinicas/clinica-ergoterapia": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Clínica Ergoterapia"
+   ]
+  },
+  "https://www.doctoralia.es/clinicas/centro-almapsy": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Centro Almapsy"
+   ]
+  },
+  "https://www.topdoctors.es/cuenca-ciudad/centro/psicologia/": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Espacio Liberum Psicología"
+   ]
+  },
+  "https://www.doctoralia.es/clinicas/emociona-psicologia-logopedia-y-refuerzo-escolar": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Emociona Psicología, Logopedia y Refuerzo Escolar"
+   ]
+  },
+  "https://www.topdoctors.es/valladolid-ciudad/dano-cerebral-adquirido/": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Avanti, centro de psicología sanitaria"
+   ]
+  },
+  "https://www.doctoralia.es/ana-de-diego-laguera/psicologo/valladolid": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Ana de Diego Lagüera"
+   ]
+  },
+  "https://www.doctoralia.es/clinicas/centro-de-psicologia-mari-angeles-mediavilla-y-luis-angel-romero": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Centro de Psicología Mari Ángeles Mediavilla y Luis Ángel Romero"
+   ]
+  },
+  "https://www.doctoralia.es/clinicas/arcco-psicologia": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Arcco Psicología"
+   ]
+  },
+  "https://www.doctoralia.es/psicologo/burgos": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Centro Psicológico Torguet Burgos"
+   ]
+  },
+  "https://www.doctoralia.es/clinicas/cepsicap-centro-de-psicologia-aplicada?utm_id=15898": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: CEPSICAP Centro de Psicología Aplicada"
+   ]
+  },
+  "https://www.doctoralia.es/z/WxmW7R": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Centro Águeda García Flórez (Clínica Wecoco)"
+   ]
+  },
+  "https://www.doctoralia.es/clinicas/psicologia/leon": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Psique, Gabinete de Psicología"
+   ]
+  },
+  "https://www.topdoctors.es/centro/naiara-insausti-psicologia/": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Naiara Insausti Psicología"
+   ]
+  },
+  "https://www.paginasamarillas.es/f/palencia/espacio-mente-centro-neuro-psico-pedagogico_221281447_000000001.html?gm=mapaSituacion": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Espacio Mente, centro neuro-psico-pedagógico"
+   ]
+  },
+  "https://www.doctoralia.es/clinicas/cepsinba-centro-de-psicologia-integral-de-badajoz": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Cepsinba Centro de Psicología Integral de Badajoz"
+   ]
+  },
+  "https://www.doctoralia.es/psicologo/badajoz": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Centro Contigo"
+   ]
+  },
+  "https://www.doctoralia.es/perfil/lucia-tintore": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Lucía Tintoré"
+   ]
+  },
+  "https://www.doctoralia.es/clinicas/mensalus-centro-de-psicologia-en-barcelona": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Mensalus Centro de Psicología"
+   ]
+  },
+  "https://www.doctoralia.es/clinicas/centre-grat": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Centre GRAT"
+   ]
+  },
+  "https://www.topdoctors.es/doctor/salvador-sarro-maluquer/": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Institut Sarró"
+   ]
+  },
+  "https://www.topdoctors.es/centro/psyclinic/": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Psyclinic"
+   ]
+  },
+  "https://www.topdoctors.es/centro/espacio-psicoanalitico-de-barcelona/": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Espacio Psicoanalítico de Barcelona"
+   ]
+  },
+  "https://www.topdoctors.es/centro/blossom-psicologia/": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Blossom Psicología"
+   ]
+  },
+  "https://www.topdoctors.es/centro/centro-amalia/": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Centro Amalia"
+   ]
+  },
+  "https://www.doctoralia.es/tratamientos-servicios/evaluacion-neuropsicologica/barcelona": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: PsicOromí Laforja"
+   ]
+  },
+  "https://www.doctoralia.es/tratamientos-servicios/evaluacion-tdah-adultos-e-infantil-y-adolescente/barcelona": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Acció Psicología"
+   ]
+  },
+  "https://www.topdoctors.es/doctor/elia-sasot-ibanez/": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Èlia Sasot Ibáñez"
+   ]
+  },
+  "https://www.doctoralia.es/elia-valls-roig/psicologo/badalona": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Èlia Valls Roig"
+   ]
+  },
+  "https://www.doctoralia.es/guillem-jubany-garrote/psicologo/viladecans": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Guillem Jubany Garrote"
+   ]
+  },
+  "https://www.topdoctors.es/centro/neuroscenter/": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Neuroscenter"
+   ]
+  },
+  "https://www.topdoctors.es/centro/sigma-salut/": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Sigma Salut"
+   ]
+  },
+  "https://www.doctoralia.es/psicologo/girona": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: PSIRA - Institut de Psicologia i Salut Integral"
+   ]
+  },
+  "https://www.doctoralia.es/belen-moreno-zazo/psicologo/girona": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Belén Moreno Zazo"
+   ]
+  },
+  "https://www.topdoctors.es/centro/zapata-rojas-psicologia/": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Zapata Rojas Psicología"
+   ]
+  },
+  "https://www.topdoctors.es/centro/neuroemocion/": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Neuroemoción"
+   ]
+  },
+  "https://www.doctoralia.es/clinicas/centro-psicologico-r-inicia": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Centro Psicológico R-Inicia"
+   ]
+  },
+  "https://www.topdoctors.es/centro/psicomedsalud/": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Psicomedsalud"
+   ]
+  },
+  "https://www.doctoralia.es/clinicas/fundacio-menssana-tarragona": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Fundació Menssana Tarragona"
+   ]
+  },
+  "https://www.doctoralia.es/clinicas/centre-de-psicologia-infans": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Centre de Psicologia INFANS"
+   ]
+  },
+  "https://www.doctoralia.es/clinicas/centre-de-psicologia-clinica-del-maresme": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Centre de Psicologia Clínica del Maresme"
+   ]
+  },
+  "https://www.doctoralia.es/clinicas/gabinet-psicologic-rehder": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Gabinet Psicològic Rehder"
+   ]
+  },
+  "https://www.topdoctors.es/centro/centro-aldaz-vega-psicologia/": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Centro Aldaz Vega Psicología"
+   ]
+  },
+  "https://www.doctoralia.es/clinicas/psicoavanza-zaragoza": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Psicoavanza Zaragoza"
+   ]
+  },
+  "https://www.doctoralia.es/clinicas/centro-de-psicologia-extremera-sanchez": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Centro de Psicología Extremera Sánchez"
+   ]
+  },
+  "https://www.doctoralia.es/clinicas/neuroactive": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Neuroactive Psicología y Neuropsicología"
+   ]
+  },
+  "https://www.doctoralia.es/clinicas/psic-in-centro-de-psicologia-integrativa": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Psic-In Centro de Psicología Integrativa"
+   ]
+  },
+  "https://www.doctoralia.es/perfil/lola-campo-royo": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Centro de Salud Mental QUERCUS"
+   ]
+  },
+  "https://www.doctoralia.es/clinicas/espaiment": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: EspaiMent"
+   ]
+  },
+  "https://www.topdoctors.es/centro/psico-y-pico/": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Psico y Pico"
+   ]
+  },
+  "https://www.topdoctors.es/palma-de-mallorca/centro/neuropsicologia/": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: IMAR Palma"
+   ]
+  },
+  "https://www.doctoralia.es/tratamientos-servicios/rehabilitacion-neuropsicologica/palma-de-mallorca": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Mima tu mente"
+   ]
+  },
+  "https://www.doctoralia.es/tratamientos-servicios/estimulacion-cognitiva/palma-de-mallorca": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Oms42 Centro Neurológico"
+   ]
+  },
+  "https://www.doctoralia.es/psicologo/ibiza": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Instituto Pitiuso de Psicología, Psicopedagogía y Logopedia (DIORE)"
+   ]
+  },
+  "https://www.doctoralia.es/tratamientos-servicios/primera-visita-psicologia/ibiza": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Eivisalud (Grupo Policlínica)"
+   ]
+  },
+  "https://www.doctoralia.es/psicologo/ciutadella-de-menorca": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Sinergia Espai Psicoterapèutic"
+   ]
+  },
+  "https://www.doctoralia.es/perfil/raquel-tobar": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Raquel Tobar"
+   ]
+  },
+  "https://www.doctoralia.es/tratamientos-servicios/primera-visita-psicologia/ciutadella-de-menorca": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Clínica Juaneda Menorca"
+   ]
+  },
+  "https://www.doctoralia.es/clinicas/centro-albea": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Centro Albea"
+   ]
+  },
+  "https://www.doctoralia.es/clinicas/psiconervion-psicologos-pamplona": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Psiconervión Psicólogos Pamplona"
+   ]
+  },
+  "https://www.doctoralia.es/clinicas/kunap": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Kunap"
+   ]
+  },
+  "https://www.doctoralia.es/tratamientos-servicios/primera-visita-psicologia/tudela": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Centro de Psicología Confía"
+   ]
+  },
+  "https://www.doctoralia.es/psicologo/tudela": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Persona y Sistema, Centro de Psiquiatría y Psicología Aplicadas"
+   ]
+  },
+  "https://www.doctoralia.es/clinicas/psicologro": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Psicologro, Centro de Psicología y Desarrollo"
+   ]
+  },
+  "https://www.doctoralia.es/perfil/jesus-lasanta": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Centro de Psicología Jesús Lasanta"
+   ]
+  },
+  "https://www.doctoralia.es/sandra-larrinaga-iniguez/psicologo/logrono": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Sandra Larrinaga Iñiguez"
+   ]
+  },
+  "https://www.doctoralia.es/clinicas/centro-de-psicologia-alberto-soler": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Centro de Psicología Alberto Soler"
+   ]
+  },
+  "https://www.doctoralia.es/clinicas/centro-sanitario-de-psicologia-bientratarte-valencia": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Centro Sanitario de Psicología Bientratarte"
+   ]
+  },
+  "https://www.doctoralia.es/clinicas/maralma": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: MarAlma Psicología"
+   ]
+  },
+  "https://www.topdoctors.es/centro/clinica-nyr/": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Clínica NYR (Neurociencias y Rehabilitación)"
+   ]
+  },
+  "https://www.doctoralia.es/clinicas/centro-neurogabaldon-s-l": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Centro Neurogabaldon"
+   ]
+  },
+  "https://www.topdoctors.es/doctor/maria-damia-vidal/": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: María Damià Vidal"
+   ]
+  },
+  "https://www.topdoctors.es/doctor/laura-navarro-marhuenda/": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Laura Navarro Marhuenda"
+   ]
+  },
+  "https://www.doctoralia.es/clinicas/centropsic": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Centropsic"
+   ]
+  },
+  "https://www.topdoctors.es/centro/emovere-psicologia/": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Emovere Psicología"
+   ]
+  },
+  "https://www.doctoralia.es/olga-centelles-gonzalez/psicologo/castellon-de-la-plana": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Olga Centelles González"
+   ]
+  },
+  "https://www.doctoralia.es/clinicas/psicogandia-centro-de-terapia-relacional": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Psicogandia, Centro de Terapia Relacional"
+   ]
+  },
+  "https://doctoralia.es/clinicas/investe-psicologos": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Investe Psicólogos"
+   ]
+  },
+  "https://www.doctoralia.es/clinicas/psiconervion-getxo-las-arenas-centro-de-psicologia": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Psiconervión Getxo - Las Arenas"
+   ]
+  },
+  "https://www.topdoctors.es/centro/algora-psicologia/": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Algora Psicología"
+   ]
+  },
+  "https://www.doctoralia.es/clinicas/centro-sanitario-de-psicologia-aukera": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Centro Sanitario de Psicología AUKERA"
+   ]
+  },
+  "https://www.doctoralia.es/clinicas/norgara-desarrollo-psicologia": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Norgara Desarrollo - Psicología"
+   ]
+  },
+  "https://www.gasteizhoy.com/burubide-salud-mental-vitoria/": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Centro de Psicología Burubide"
+   ]
+  },
+  "https://www.gasteizhoy.com/psicologia-positiva-vitoria/": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Haztúa Psicología Positiva (Vitoria-Gasteiz)"
+   ]
+  },
+  "https://www.doctoralia.es/clinicas/psicovigo": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: PsicoVigo"
+   ]
+  },
+  "https://www.doctoralia.es/clinicas/el-faro-psicologia": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: El Faro Psicología"
+   ]
+  },
+  "https://www.doctoralia.es/clinicas/tepsia-psicologos-terapias-avanzadas": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Tepsia Psicólogos - Terapias Avanzadas"
+   ]
+  },
+  "https://www.topdoctors.es/a-coruna-ciudad/centro/psicologia/": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Ángeles Amor Centro de Psicología",
+    "profesional: Centro Hervada Psicólogos"
+   ]
+  },
+  "https://www.topdoctors.es/a-coruna/centro/psicologia/ansiedad/": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Kaizen Vita Centro de Psicología"
+   ]
+  },
+  "https://www.topdoctors.es/a-coruna/centro/neuropsicologia/": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Sinapse Neurología"
+   ]
+  },
+  "https://www.doctoralia.es/clinicas/haztua-psicologia-positiva-santiago-de-compostela-4": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Haztúa Psicología Positiva (Santiago de Compostela)"
+   ]
+  },
+  "https://www.doctoralia.es/clinicas/alaska-psicologia-y-neuropsicologia": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Alaska Psicología y Neuropsicología"
+   ]
+  },
+  "https://www.topdoctors.es/centro/neurofuncion/": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Neurofunción"
+   ]
+  },
+  "https://www.topdoctors.es/doctor/juan-arias-alvarez/": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Juan Arias Álvarez"
+   ]
+  },
+  "https://www.topdoctors.es/centro/centro-de-psicologia-khanimambo/": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Centro de Psicología Khanimambo"
+   ]
+  },
+  "https://www.doctoralia.es/clinicas/fundacion-acorde": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Fundación Acorde"
+   ]
+  },
+  "https://www.paginasamarillas.es/f/torrelavega/puntocero-psicologia_233053958_000000001.html": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Puntocero Psicología"
+   ]
+  },
+  "https://www.topdoctors.es/centro/centro-psiqui-co/": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Psiqui&co"
+   ]
+  },
+  "https://www.doctoralia.es/clinicas/erea-neuropsicologos": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Erea Neuropsicólogos"
+   ]
+  },
+  "https://www.doctoralia.es/tratamientos-servicios/neuropsicologia/sevilla": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Centro Médico Hispalia",
+    "profesional: Centro Sanitario eNBlanco"
+   ]
+  },
+  "https://www.doctoralia.es/z/RBuSAc": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Psicólogos Málaga Consulta 21"
+   ]
+  },
+  "https://www.doctoralia.es/centro-medico/centro+de+psicologia+soluciones-2507558": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Centro de Psicología Soluciones"
+   ]
+  },
+  "https://www.doctoralia.es/z/fCWGGY": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Centro Psicología y Mente"
+   ]
+  },
+  "https://www.doctoralia.es/clinicas/psicoabreu-teatinos": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: PsicoAbreu Málaga"
+   ]
+  },
+  "https://www.topdoctors.es/malaga-ciudad/centro/psicologia/": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Gabinete de Psicología Málaga"
+   ]
+  },
+  "https://www.topdoctors.es/centro/psycolab/": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Psycolab"
+   ]
+  },
+  "https://www.doctoralia.es/perfil/ana-tovar": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Ana Tovar"
+   ]
+  },
+  "https://clinicadepsicologia.ugr.es/pages/presentacion?theme=pdf": {
+   "estado": "roto",
+   "motivo": "ERR_TLS_CERT_ALTNAME_INVALID",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Clínica de Psicología de la Universidad de Granada"
+   ]
+  },
+  "https://www.doctoralia.es/clinicas/centro-vergel-psicologia-y-desarrollo": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Centro Vergel · Psicología y desarrollo"
+   ]
+  },
+  "https://www.topdoctors.es/centro/cima-psicologos/": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Cima Psicólogos"
+   ]
+  },
+  "https://www.doctoralia.es/psicologo/granada": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Centro Psicología Bonhomia"
+   ]
+  },
+  "https://www.topdoctors.es/cordoba/psicologia/": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Rosvall Centro Psicológico",
+    "profesional: Centro de Psicología Trassierra"
+   ]
+  },
+  "https://www.doctoralia.es/clinicas/psicocadiz-psicojerez": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: PsicoCádiz · PsicoJerez"
+   ]
+  },
+  "https://www.doctoralia.es/clinicas/psicoalmeria-centro-de-psicologia": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: PsicoAlmería · Centro de Psicología e Hipnosis Clínica"
+   ]
+  },
+  "https://www.doctoralia.es/clinicas/centro-de-psicologia-psicoelva": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Centro de Psicología Psicoelva"
+   ]
+  },
+  "https://www.doctoralia.es/clinicas/psicoabreu-marbella": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: PsicoAbreu Marbella"
+   ]
+  },
+  "https://www.topdoctors.es/marbella/psicologia/": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Centro Luisa Rojano Psicología"
+   ]
+  },
+  "https://www.doctoralia.es/clinicas/murcia-terapia-centro-de-psicologia": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Centro de Psicología Murcia Terapia"
+   ]
+  },
+  "https://www.doctoralia.es/tratamientos-servicios/psicoterapia/murcia": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Clínica Cattell Psicólogos",
+    "profesional: Iriem Centro de Psicología"
+   ]
+  },
+  "https://www.doctoralia.es/m-amparo-valcarcel-garcia/psicologo/murcia": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: M Amparo Valcárcel García"
+   ]
+  },
+  "https://www.doctoralia.es/enfermedades/dano-cerebral-adquirido/murcia": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Centro de Psicología Pepa Fernández"
+   ]
+  },
+  "https://www.topdoctors.es/murcia/evaluacion-psicologica/": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Neurovitalia"
+   ]
+  },
+  "https://www.doctoralia.es/perfil/lola-saura": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Gabinete de Psicología Lola Saura"
+   ]
+  },
+  "https://www.doctoralia.es/ignacio-cabezas-molina/psicologo/murcia": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Ignacio Cabezas Molina"
+   ]
+  },
+  "https://www.doctoralia.es/psicologo/lorca": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: CESAPLORCA Centro Sanitario Polivalente"
+   ]
+  },
+  "https://www.doctoralia.es/clinicas/psicocrea": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Psicocrea"
+   ]
+  },
+  "https://www.doctoralia.es/clinicas/vivencias-gabinete-psicopedagogico": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Vivencias, Gabinete Interdisciplinar"
+   ]
+  },
+  "https://www.doctoralia.es/tratamientos-servicios/psicoterapia-individual/las-palmas-de-gran-canaria": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Instituto de Psicoterapia Faro"
+   ]
+  },
+  "https://www.doctoralia.es/tratamientos-servicios/rehabilitacion-neuropsicologica/las-palmas-de-gran-canaria": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Centro Hebe"
+   ]
+  },
+  "https://www.doctoralia.es/clinicas/gaba-psicologia": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Gaba Psicología"
+   ]
+  },
+  "https://www.doctoralia.es/perfil/alexia-t-sanchez-reyes-2": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Alexia T. Sánchez Reyes"
+   ]
+  },
+  "https://www.doctoralia.es/clinicas/gabinete-danae": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Gabinete Dánae"
+   ]
+  },
+  "https://www.doctoralia.es/z/6hVMQV": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Ana Belén Asenjo Ayuso"
+   ]
+  },
+  "https://www.doctoralia.es/clinicas/cpc-format": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Centro Psicológico CPC Tenerife"
+   ]
+  },
+  "https://www.doctoralia.es/tratamientos-servicios/visita-psicologia/san-cristobal-de-la-laguna": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Centro Therapeia 24 · La Laguna"
+   ]
+  },
+  "https://www.doctoralia.es/tratamientos-servicios/psicoterapia-individual/san-cristobal-de-la-laguna": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Psicomold Psicólogos"
+   ]
+  },
+  "https://www.doctoralia.es/clinicas/clinica-libera": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Clínica Libera"
+   ]
+  },
+  "https://www.topdoctors.es/doctor/fernando-luis-cabo-castro/": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Clínica VERYS"
+   ]
+  },
+  "https://www.doctoralia.es/clinicas/imaginate-hacerlo": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "profesional: Imagínate Hacerlo"
+   ]
+  },
+  "https://www.nia.nih.gov/espanol": {
+   "estado": "dudoso",
+   "motivo": "HTTP 405",
+   "desde": "2026-12-15",
+   "fichas": [
+    "artículo: Deterioro cognitivo leve: qué es y qué no es",
+    "artículo: Cambios cognitivos normales que trae la edad",
+    "artículo: Dormir en la vejez: cambios normales y problemas tratables",
+    "artículo: Entrenar la fuerza después de los 60: por qué y cómo",
+    "artículo: Olvidos normales o preocupantes: cómo distinguirlos",
+    "artículo: Soledad no deseada: un riesgo para la mente que se puede prevenir",
+    "artículo: Mayores y tecnología: aprender a usarla también estimula la mente",
+    "artículo: Comunicarse con una persona con demencia: consejos prácticos",
+    "artículo: Adaptar la casa para una persona con demencia",
+    "artículo: Tras un diagnóstico de demencia: planificar decisiones con tiempo",
+    "artículo: Envejecimiento cerebral normal: qué cambia y qué se mantiene"
+   ]
+  },
+  "https://www.theaftd.org": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "artículo: Demencia frontotemporal: cambios de conducta y de lenguaje"
+   ]
+  },
+  "https://www.mayoclinic.org/es": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "artículo: Alzheimer de inicio temprano: cuando aparece antes de los 65",
+    "artículo: Peso saludable en la mediana edad y salud del cerebro",
+    "artículo: Moverse mejora el ánimo: ejercicio y salud mental",
+    "artículo: Estrés crónico y memoria: cuando la tensión pasa factura",
+    "artículo: Respirar para calmarse: técnicas sencillas frente a la ansiedad",
+    "artículo: Accidente isquémico transitorio: el aviso que no debe pasarse por alto",
+    "artículo: Temblor esencial: en qué se diferencia del párkinson"
+   ]
+  },
+  "https://www.thelancet.com": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "artículo: La vista cuenta: salud ocular y funciones mentales",
+    "artículo: Los 14 factores de riesgo modificables de la demencia"
+   ]
+  },
+  "https://www.cdc.gov": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "artículo: Prevenir caídas en casa: seguridad, equilibrio y cerebro",
+    "artículo: ¿Cuántas horas hay que dormir según la edad?"
+   ]
+  },
+  "https://www.globalcouncilonbrainhealth.org": {
+   "estado": "dudoso",
+   "motivo": "UND_ERR_CONNECT_TIMEOUT",
+   "desde": "2026-12-15",
+   "fichas": [
+    "artículo: Tener un propósito: el sentido vital como aliado del cerebro",
+    "artículo: Suplementos para la memoria: lo que dice la evidencia",
+    "artículo: Entrenamiento cognitivo: qué puede esperarse de él"
+   ]
+  },
+  "https://www.nih.gov": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "artículo: El sueño profundo y la limpieza de residuos del cerebro"
+   ]
+  },
+  "https://www.who.int/es/news-room/fact-sheets/detail/mental-health-of-adolescents": {
+   "estado": "roto-articulo",
+   "motivo": "HTTP 404",
+   "desde": "2026-12-15",
+   "fichas": [
+    "artículo: Salud mental en la adolescencia: qué vigilar y cómo acompañar"
+   ]
+  },
+  "https://medlineplus.gov/spanish/covid19.html": {
+   "estado": "roto-articulo",
+   "motivo": "HTTP 404",
+   "desde": "2026-12-15",
+   "fichas": [
+    "artículo: Niebla mental tras la COVID-19: qué se sabe de la COVID persistente"
+   ]
+  },
+  "https://salud.nih.gov": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "artículo: Bienestar emocional: pequeños hábitos que suman cada día"
+   ]
+  },
+  "https://www.fundacioncadah.org": {
+   "estado": "roto-articulo",
+   "motivo": "CERT_HAS_EXPIRED",
+   "desde": "2026-12-15",
+   "fichas": [
+    "artículo: TDAH en adultos: cuando la desatención sigue tras la infancia",
+    "artículo: Funciones ejecutivas: el «director de orquesta» del cerebro infantil"
+   ]
+  },
+  "https://medlineplus.gov/spanish/dyslexia.html": {
+   "estado": "roto-articulo",
+   "motivo": "HTTP 404",
+   "desde": "2026-12-15",
+   "fichas": [
+    "artículo: Dislexia: señales tempranas y cómo apoyar al alumno"
+   ]
+  },
+  "https://www.unicef.es": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "artículo: Salud mental infantil: señales de alerta en niños pequeños",
+    "artículo: Redes sociales y atención: lo que preocupa en la adolescencia"
+   ]
+  },
+  "https://www.stroke.org": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-15",
+   "fichas": [
+    "artículo: Después del ictus: fatiga, depresión y cambios emocionales",
+    "artículo: Ictus en mujeres: riesgos propios que conviene conocer"
+   ]
+  }
+ }
+}
