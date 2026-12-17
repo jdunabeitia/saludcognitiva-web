@@ -83,8 +83,7 @@ Ya hecho: cuenta de Brevo y dominio autentificado.
 - Para ver qué recibe la gente: `/newsletter/ultima/` en la web enseña la semana 1. Todas las ediciones se
   generan en `dist/newsletter/ediciones/` al construir la web.
 - Cada edición es un fichero `data/newsletter/AAAA-MM-DD.json` (el lunes desde el que puede salir) que prepara la
-  rutina semanal: estudio del mes en revista abierta, 2 noticias en español del último mes, la firma de Jon Andoni
-  Duñabeitia en al menos 1 de cada 3, una idea práctica y una prueba abierta en español (de CogniFit en las impares).
+  rutina semanal: estudio del mes en revista abierta, 2 noticias en español del último mes, una idea práctica y una prueba abierta en español (de CogniFit en las impares).
   Todo con enlace directo al original. Reglas: `scripts/newsletter/validar.mjs` (build.mjs no publica si fallan).
   Cada suscriptor recibe, a los 7 días de su último correo, la edición más reciente que no tenga; nunca se repite.
   Diseño y secciones: `src/newsletter.mjs`. Un cambio ahí se aplica desde la siguiente hora.

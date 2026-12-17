@@ -677,7 +677,6 @@ for (const lp of legalPages(cfg)) prosePage(`legal/${lp.slug}/`, lp.title, lp.in
   const what = [
     ["book", "El estudio del mes", "Un artículo científico reciente de una revista de impacto y en abierto, explicado en claro y con enlace al original."],
     ["search", "Dos noticias del último mes", "Lo más útil que ha salido en medios en español sobre memoria, atención y cerebro, con qué significa para ti."],
-    ["user", "La firma de Jon Andoni Duñabeitia", "Cada pocas semanas, un artículo divulgativo del científico cognitivo de la Universidad Nebrija."],
     ["leaf", "Una idea práctica", "Un hábito concreto para esta semana, con su fuente."],
     ["check", "Una prueba para evaluarte", "Un cuestionario o test abierto en español que puedes hacer en el momento."],
   ];

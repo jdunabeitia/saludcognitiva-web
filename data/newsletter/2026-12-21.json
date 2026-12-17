@@ -4,7 +4,7 @@
   "asunto": "🏃 Moverte durante años se nota en tu cerebro",
   "preheader": "Un estudio con 172.000 personas, por qué cuesta más recordar con la edad y una prueba de memoria gratis.",
   "titular": "Lo que mueves hoy, tu cerebro lo agradece mañana",
-  "intro": "Esta semana te traemos un estudio enorme que pone números a algo que intuimos: la actividad física que acumulas a lo largo de los años cuenta, y mucho. Además, dos noticias recientes, una reflexión sobre los «gemelos digitales» del cerebro y una prueba de memoria que puedes hacer hoy mismo.",
+  "intro": "Esta semana te traemos un estudio enorme que pone números a algo que intuimos: la actividad física que acumulas a lo largo de los años cuenta, y mucho. Además, dos noticias recientes que te ayudan a entender tu memoria y una prueba que puedes hacer hoy mismo.",
   "estudio": {
     "titulo": "Associations between cumulative physical activity and dementia risk in middle-aged and older adults",
     "tituloEs": "Cuanta más actividad física acumulas durante años, menor es el riesgo de demencia",
@@ -13,7 +13,10 @@
     "fecha": "2026-11-19",
     "doi": "10.1038/s41598-026-81399-9",
     "url": "https://www.nature.com/articles/s41598-026-81399-9",
-    "dato": { "cifra": "172.000", "texto": "personas de 40 a 79 años seguidas durante una década en Corea del Sur" },
+    "dato": {
+      "cifra": "172.000",
+      "texto": "personas de 40 a 79 años seguidas durante una década en Corea del Sur"
+    },
     "resumen": [
       "Investigadores de Corea del Sur usaron los chequeos médicos del sistema público de salud (2002-2019) para comparar a 28.653 personas que desarrollaron demencia con 143.265 de la misma edad y sexo que no la desarrollaron. En cada chequeo se anotaba cuánta actividad física hacían, y los autores la fueron sumando a lo largo de los años.",
       "Resultado: cuanto más «saldo» de actividad física acumulado y más años activos, menor riesgo de demencia, sobre todo de alzhéimer. Cada gran bloque de actividad acumulada (el equivalente aproximado a caminar a buen ritmo 150 minutos a la semana durante unos cuatro años) se asoció con un 4 % menos de riesgo.",
@@ -40,12 +43,6 @@
       "paraTi": "Es una pista, no una receta: el estudio es observacional y no se aplica a todo el mundo. Antes de cambiar tu dieta, consúltalo con tu médico; lo que sí está respaldado es reducir azúcares y ultraprocesados."
     }
   ],
-  "jon": {
-    "titulo": "Así sería vivir con un gemelo digital al lado",
-    "medio": "The Conversation",
-    "url": "https://theconversation.com/asi-seria-vivir-con-un-gemelo-digital-al-lado-265320",
-    "resumen": "El científico cognitivo Jon Andoni Duñabeitia (Universidad Nebrija) imagina un «doble digital» de nuestra mente alimentado con lo que ya miden los relojes y móviles: el pulso, el descanso, la actividad o el estrés. Ese gemelo podría anticipar bajones y adaptar el entrenamiento cognitivo a cómo estamos cada día. También plantea la gran pregunta: quién es dueño de esos datos y cómo los controlamos."
-  },
   "evalua": {
     "nombre": "Test de memoria de CogniFit",
     "quien": "CogniFit",
@@ -58,6 +55,9 @@
   "idea": {
     "titulo": "150 minutos a la semana, a tu manera",
     "texto": "La OMS recomienda a los adultos entre 150 y 300 minutos semanales de actividad moderada: caminar rápido, bailar, subir escaleras o ir en bici. Repártelos como quieras (30 minutos cinco días, o tres paseos de 10 minutos al día) y añade dos días de fuerza. Esta semana, prueba a apuntar tus minutos: lo que se mide, se cumple.",
-    "fuente": { "nombre": "OMS · Actividad física (datos y cifras)", "url": "https://www.who.int/es/news-room/fact-sheets/detail/physical-activity" }
+    "fuente": {
+      "nombre": "OMS · Actividad física (datos y cifras)",
+      "url": "https://www.who.int/es/news-room/fact-sheets/detail/physical-activity"
+    }
   }
 }

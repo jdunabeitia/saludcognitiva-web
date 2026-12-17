@@ -14,8 +14,9 @@ N. **La newsletter de la semana que viene (lo más importante).** Escribe `data/
      `resumen` de 2-4 párrafos claros sacados del resumen, un `dato` llamativo, `paraTi` (qué hacer con esto) y `limite`.
    - `noticias`: **2** noticias en español de los **últimos 30 días**, con relación directa con la salud cognitiva
      (SINC, Infobae, 65ymas, Infosalus…), cada una con `resumen` y `paraTi`. Nada de notas de prensa de empresas.
-   - `jon`: un artículo divulgativo de Jon Andoni Duñabeitia (The Conversation o los medios que recoge jonandoni.com),
-     **al menos en una de cada 3 ediciones** (el validador lo exige); si no toca, `null`. Nunca repitas uno ya usado.
+     Mira primero si hay algo reciente y relevante de Jon Andoni Duñabeitia (noticias en las que participa o un
+     artículo suyo rompedor, en jonandoni.com o The Conversation): si lo hay, entra como una de las 2 noticias, sin
+     destacarle ni presentarle. Si no, no se menciona.
    - `evalua`: una prueba o cuestionario **abierto y en español** que se pueda hacer en el momento (no una página
      informativa). En las ediciones **impares**, una prueba de CogniFit (`"cognifit": true`); en las pares, de otra
      institución.

@@ -16,7 +16,7 @@ const DAY = 864e5;
 const days = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / DAY);
 // Un enlace «directo»: https, con ruta propia (no la portada ni una sección corta del medio).
 export const isDeep = u => { try { const x = new URL(u); const segs = x.pathname.split("/").filter(Boolean); return x.protocol === "https:" && segs.length > 0 && (segs.at(-1).length >= 8 || /\d/.test(x.pathname)); } catch { return false; } };
-export const editionUrls = ed => [ed.estudio?.url, ...(ed.noticias || []).map(n => n.url), ed.jon?.url, ed.evalua?.url, ed.idea?.fuente?.url].filter(Boolean);
+export const editionUrls = ed => [ed.estudio?.url, ...(ed.noticias || []).map(n => n.url), ed.evalua?.url, ed.idea?.fuente?.url].filter(Boolean);
 
 export function editionProblems(ed, all = [ed]) {
   const out = [], need = (c, m) => { if (!c) out.push(m); };
@@ -40,9 +40,7 @@ export function editionProblems(ed, all = [ed]) {
     need(n.fecha && days(n.fecha, ed.semana) >= 0 && days(n.fecha, ed.semana) <= 35, `noticia ${k + 1}: del mes anterior a la semana`);
     need(isDeep(n.url), `noticia ${k + 1}: enlace directo a la noticia`);
   });
-  if (ed.jon) need(ed.jon.titulo && ed.jon.medio && ed.jon.resumen && isDeep(ed.jon.url), "jon: titulo, medio, resumen y enlace directo");
-  const window = sorted.slice(Math.max(0, i - 2), i + 1);
-  need(window.length < 3 || window.some(x => x.jon), "firma de Jon Andoni: al menos una en cada 3 ediciones seguidas");
+  need(!("jon" in ed), "jon: ya no hay apartado propio; si hay algo suyo reciente y relevante, va como noticia");
   const ev = ed.evalua || {};
   need(ev.nombre && ev.quien && ev.que && ev.coste && isDeep(ev.url), "evalua: nombre, quien, que, coste y enlace directo a la prueba");
   const cog = /(^|\.)cognifit\.com$/.test((() => { try { return new URL(ev.url).hostname; } catch { return ""; } })());
@@ -50,7 +48,7 @@ export function editionProblems(ed, all = [ed]) {
   need(!!ev.cognifit === (ed.numero % 2 === 1), `evalua: CogniFit va en las ediciones impares (esta es la ${ed.numero})`);
   need(ed.idea?.titulo && ed.idea?.texto && isDeep(ed.idea?.fuente?.url), "idea: titulo, texto y fuente con enlace directo");
   const before = sorted.slice(0, i).flatMap(editionUrls).filter(u => u !== ed.idea?.fuente?.url);
-  for (const u of [e.url, ...ns.map(n => n.url), ed.jon?.url]) if (u && before.includes(u)) out.push(`enlace repetido de una edición anterior: ${u}`);
+  for (const u of [e.url, ...ns.map(n => n.url)]) if (u && before.includes(u)) out.push(`enlace repetido de una edición anterior: ${u}`);
   return out;
 }
 

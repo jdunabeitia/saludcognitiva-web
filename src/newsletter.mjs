@@ -1,8 +1,7 @@
 // Newsletter semanal: cada suscriptor recibe un correo de bienvenida al darse de alta y, después, cada 7 días
 // desde su último envío, la edición más reciente que aún no haya recibido.
 // Las ediciones se escriben a mano cada semana en data/newsletter/AAAA-MM-DD.json (la fecha es el lunes desde el que
-// pueden salir): estudio del mes, dos noticias, firma de Jon Andoni Duñabeitia cada 2-3 ediciones, una idea y una
-// prueba abierta. build.mjs las pasa a HTML en dist/newsletter/ediciones/ y scripts/brevo-envios.mjs las envía.
+// pueden salir): estudio del mes, dos noticias, una idea y una prueba abierta. build.mjs las pasa a HTML en dist/newsletter/ediciones/ y scripts/brevo-envios.mjs las envía.
 
 const esc = s => (s ?? "").toString().replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const slugify = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -30,7 +29,8 @@ export function emailHtml(ed, cfg, { forWeb = false, partner } = {}) {
   const e = ed.estudio, ev = ed.evalua;
 
   const estudio = e ? label("🔬", "El estudio del mes") + row(box(`
-<div style="font:700 12px ${F};color:#6b7a82;margin-bottom:10px"><span style="background:#13232b;color:#ffffff;border-radius:6px;padding:4px 8px;margin-right:6px">${esc(e.revista)}</span>${esc(e.editorial || "")} · ${esc(fecha(e.fecha))}</div>
+<table role="presentation" cellpadding="0" cellspacing="0" style="margin-bottom:8px"><tr><td style="background:#13232b;color:#ffffff;border-radius:6px;padding:5px 9px;font:700 12px/1.2 ${F}">${esc(e.revista)}</td></tr></table>
+<div style="font:700 12px/1.5 ${F};color:#6b7a82;margin-bottom:12px">${esc(e.editorial || "")} · ${esc(fecha(e.fecha))}</div>
 <div style="font:800 23px/1.25 ${F};color:#13232b;margin-bottom:16px">${esc(e.tituloEs)}</div>
 ${e.dato ? `<table role="presentation" cellpadding="0" cellspacing="0" style="margin-bottom:16px"><tr><td style="font:800 44px/1 ${F};color:#ff6a3d;padding-right:14px;white-space:nowrap">${esc(e.dato.cifra)}</td><td style="font:15px/1.4 ${F};color:#2e3e46">${esc(e.dato.texto)}</td></tr></table>` : ""}
 ${(e.resumen || []).map(p).join("")}
@@ -45,11 +45,6 @@ ${btn(e.url, "Leer el estudio original →", "#13232b")}
 ${p(n.resumen)}${n.paraTi ? paraTi(n.paraTi) : ""}
 <div style="font:15px ${F}">${a(n.url, `Leer la noticia en ${esc(n.medio)} →`)}</div>`))).join("") : "";
 
-  const jon = ed.jon ? label("✍️", "La firma: Jon Andoni Duñabeitia", "#0d6b63") + row(box(`
-<div style="font:700 12px ${F};color:#6b7a82;margin-bottom:6px;text-transform:uppercase;letter-spacing:.05em">${esc(ed.jon.medio)}${ed.jon.fecha ? " · " + esc(fecha(ed.jon.fecha)) : ""}</div>
-<div style="font:800 20px/1.3 ${F};color:#13232b;margin-bottom:10px">«${esc(ed.jon.titulo)}»</div>
-${p(ed.jon.resumen)}
-<div style="font:15px ${F}">${a(ed.jon.url, `Leer el artículo en ${esc(ed.jon.medio)} →`)}</div>`, "#fff7f2", "border-left:5px solid #ff6a3d")) : "";
 
   const idea = ed.idea ? label("💡", "Una idea para esta semana") + row(box(`
 <div style="font:800 19px/1.3 ${F};color:#13232b;margin-bottom:10px">${esc(ed.idea.titulo)}</div>${p(ed.idea.texto)}
@@ -78,7 +73,7 @@ ${ev.aviso ? `<div style="font:13px/1.5 ${F};color:#a9c9c4;margin-top:14px">${es
 <div style="width:56px;height:5px;background:#ff6a3d;border-radius:3px;margin-top:16px"></div>
 </td></tr>
 <tr><td style="padding:24px 28px 18px;font:16px/1.6 ${F};color:#13232b">${hello}<br><br>${esc(ed.intro)}</td></tr>
-${estudio}${noticias}${jon}${idea}${evalua}${partnerBox}
+${estudio}${noticias}${idea}${evalua}${partnerBox}
 <tr><td style="padding:6px 28px 22px;font:13px/1.6 ${F};color:#6b7a82">Todo lo que enlazamos lleva a su fuente original. Esta información es divulgativa y no sustituye la consulta con un profesional sanitario. ¿Te ha servido? Reenvíala a quien le pueda interesar: puede apuntarse en ${a(`${base}/newsletter/`, esc(cfg.domain), "font-weight:400;color:#6b7a82")}.</td></tr>
 <tr><td style="padding:18px 28px 26px;border-top:1px solid #e1eae8;font:12px/1.6 ${F};color:#6b7a82">Recibes este correo porque te suscribiste y confirmaste tu alta en ${esc(cfg.domain)}. ${mirror}<a href="${unsubscribe}" style="color:#6b7a82">Darme de baja</a> (un clic, sin preguntas).<br>${companyLine}. Privacidad: <a href="${base}/legal/privacidad/" style="color:#6b7a82">política de privacidad</a> · ${esc(c.dpoEmail)}</td></tr>
 </table></td></tr></table></body></html>`;
