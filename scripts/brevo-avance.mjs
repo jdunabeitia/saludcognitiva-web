@@ -15,6 +15,7 @@ const API = env("BREVO_API_URL", "https://api.brevo.com/v3");
 const LIST = Number(env("BREVO_LIST_ID"));
 const TO = env("BREVO_AVANCE_EMAIL") || env("BREVO_SENDER_EMAIL");
 const DIR = "dist/newsletter/ediciones";
+const FOLDER = "Envíos automáticos"; // la misma carpeta que brevo-envios.mjs, que borra sus listas pasados 14 días
 const index = JSON.parse(fs.readFileSync(`${DIR}/indice.json`, "utf8"));
 const EDITIONS = index.length - 1;
 const madrid = d => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Madrid", year: "numeric", month: "2-digit", day: "2-digit" }).format(d);
@@ -73,11 +74,25 @@ Semana ${e.number}. Saldrá por primera vez el <b>${nice(e.due)}</b>${e.people ?
     .replace(/<body([^>]*)>/i, `<body$1>${banner}`);
   console.log(`Semana ${e.number}: «${meta.subject}» · sale el ${e.due} · ${e.people} persona(s)`);
   if (simulate) continue;
-  await api("/smtp/email", "POST", {
-    sender: { name: env("BREVO_SENDER_NAME", "Salud Cognitiva"), email: env("BREVO_SENDER_EMAIL") },
-    to: [{ email: TO }],
-    subject: `[Avance] Semana ${e.number} · ${meta.subject}`,
-    htmlContent: html, tags: ["avance-newsletter"],
-  });
-  console.log("  avance enviado.");
+  const sender = { name: env("BREVO_SENDER_NAME", "Salud Cognitiva"), email: env("BREVO_SENDER_EMAIL") };
+  const subject = `[Avance] Semana ${e.number} · ${meta.subject}`;
+  try {
+    await api("/smtp/email", "POST", { sender, to: [{ email: TO }], subject, htmlContent: html, tags: ["avance-newsletter"] });
+    console.log("  avance enviado (transaccional).");
+  } catch (err) {
+    // La llave de GitHub sólo tiene permiso de campañas y contactos: se manda como campaña a una lista temporal
+    // con sólo la persona responsable, igual que las ediciones normales.
+    if (!/ 40[13] /.test(err.message)) throw err;
+    await api("/contacts", "POST", { email: TO, updateEnabled: true });
+    let folder = ((await api("/contacts/folders?limit=50&offset=0")).folders || []).find(f => f.name === FOLDER);
+    if (!folder) folder = { id: (await api("/contacts/folders", "POST", { name: FOLDER })).id };
+    const list = (await api("/contacts/lists", "POST", { name: `auto ${today} · Avance semana ${e.number}`, folderId: folder.id })).id;
+    await api(`/contacts/lists/${list}/contacts/add`, "POST", { emails: [TO] });
+    const campaign = (await api("/emailCampaigns", "POST", {
+      name: `Avance semana ${e.number} · ${today}`, subject, previewText: meta.preheader, sender,
+      htmlContent: html, recipients: { listIds: [list] },
+    })).id;
+    await api(`/emailCampaigns/${campaign}/sendNow`, "POST");
+    console.log(`  avance enviado como campaña ${campaign} (lista temporal ${list}).`);
+  }
 }
