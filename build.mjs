@@ -667,6 +667,7 @@ for (const lp of legalPages(cfg)) prosePage(`legal/${lp.slug}/`, lp.title, lp.in
   const todayMadrid = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Madrid" }).format(new Date());
   const shown = [...eds].reverse().find(ed => ed.semana <= todayMadrid) || eds[0];
   if (shown) write("newsletter/ultima/index.html", emailHtml(shown, cfg, { forWeb: true, partner }));
+  eds.forEach(ed => write(`newsletter/edicion/${ed.numero}/index.html`, emailHtml(ed, cfg, { forWeb: true, partner })));
   write("newsletter/bienvenida/index.html", welcomeHtml(cfg, { partner }).replace("Hola{% if contact.NOMBRE %} {{ contact.NOMBRE }}{% endif %}:", "Hola:").replace("{{ unsubscribe }}", "#"));
   if (!EXPLICIT) {
     write("newsletter/ediciones/0.html", welcomeHtml(cfg, { partner }));

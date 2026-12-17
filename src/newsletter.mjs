@@ -57,6 +57,24 @@ ${p(n.resumen)}${n.paraTi ? paraTi(n.paraTi) : ""}
 ${btn(ev.url, "Hacer la prueba →")}
 ${ev.aviso ? `<div style="font:13px/1.5 ${F};color:#a9c9c4;margin-top:14px">${esc(ev.aviso)}</div>` : ""}`, "#0f3d39")) : "";
 
+  // Compartir: enlaces que funcionan en cualquier correo (sin JavaScript). Llevan a la versión web de esta edición,
+  // que invita a apuntarse a quien la recibe reenviada.
+  const shareUrl = medium => `${base}/newsletter/edicion/${ed.numero}/?utm_source=compartir&utm_medium=${medium}&utm_campaign=edicion-${ed.numero}`;
+  const msg = `Te recomiendo la newsletter de Salud Cognitiva (${cfg.domain}): cada semana, un estudio y noticias sobre memoria y cerebro explicados en claro. Esta semana: «${ed.titular || ed.asunto}».`;
+  const enc = encodeURIComponent;
+  const shares = [
+    ["WhatsApp", "#25D366", `https://wa.me/?text=${enc(`${msg} ${shareUrl("whatsapp")}`)}`],
+    ["Correo", "#13232b", `mailto:?subject=${enc("Te recomiendo esta newsletter sobre salud cognitiva")}&body=${enc(`${msg}\n\nLéela aquí: ${shareUrl("email")}\n\nY si te gusta, te apuntas gratis en ${base}/newsletter/`)}`],
+    ["Telegram", "#229ED9", `https://t.me/share/url?url=${enc(shareUrl("telegram"))}&text=${enc(msg)}`],
+    ["Facebook", "#1877F2", `https://www.facebook.com/sharer/sharer.php?u=${enc(shareUrl("facebook"))}`],
+    ["LinkedIn", "#0A66C2", `https://www.linkedin.com/sharing/share-offsite/?url=${enc(shareUrl("linkedin"))}`],
+    ["X", "#000000", `https://x.com/intent/post?text=${enc(msg)}&url=${enc(shareUrl("x"))}`],
+  ];
+  const pill = ([name, bg, href]) => `<a href="${esc(href)}" style="display:inline-block;background:${bg};color:#ffffff;font:700 14px ${F};text-decoration:none;padding:10px 16px;border-radius:999px;margin:0 6px 8px 0">${name}</a>`;
+  const share = label("💌", "Compártela") + row(box(`
+<div style="font:800 20px/1.3 ${F};color:#13232b;margin-bottom:8px">¿Conoces a alguien a quien le vendría bien?</div>
+<p style="margin:0 0 16px;font:16px/1.6 ${F};color:#2e3e46">Tu madre, un amigo que cuida de un familiar, alguien que quiere cuidar su memoria… Mándasela en un clic: la recibirán en la web y podrán apuntarse gratis.</p>
+<div>${shares.map(pill).join("")}</div>`, "#eef6ff"));
   const showPartner = partner && !ev?.cognifit;
   const partnerBox = showPartner ? row(box(`<div style="font:700 11px ${F};letter-spacing:.08em;text-transform:uppercase;color:#0d6b63;margin-bottom:6px">Contenido patrocinado · Socio destacado</div><div style="font:700 17px ${F};color:#13232b;margin-bottom:6px">CogniFit: entrena y evalúa tu mente</div><div style="font:15px/1.55 ${F};color:#33434b;margin-bottom:10px">${esc(partner.description || "")}</div><div style="font:15px ${F}">${a(partner.url, "Conocer CogniFit →")}</div>`, "#ffffff", "border:2px solid #0d6b63")) : "";
 
@@ -72,9 +90,10 @@ ${ev.aviso ? `<div style="font:13px/1.5 ${F};color:#a9c9c4;margin-top:14px">${es
 <div style="font:800 30px/1.18 ${F};color:#ffffff;margin-top:22px">${esc(ed.titular || ed.asunto)}</div>
 <div style="width:56px;height:5px;background:#ff6a3d;border-radius:3px;margin-top:16px"></div>
 </td></tr>
+${forWeb ? `<tr><td style="padding:14px 28px;background:#fff1ea;font:15px/1.5 ${F};color:#13232b;text-align:center">¿Te la han reenviado? Recíbela cada semana, gratis: ${a(`${base}/newsletter/#alta`, "apúntate aquí →", "color:#c2410c")}</td></tr>` : ""}
 <tr><td style="padding:24px 28px 18px;font:16px/1.6 ${F};color:#13232b">${hello}<br><br>${esc(ed.intro)}</td></tr>
-${estudio}${noticias}${idea}${evalua}${partnerBox}
-<tr><td style="padding:6px 28px 22px;font:13px/1.6 ${F};color:#6b7a82">Todo lo que enlazamos lleva a su fuente original. Esta información es divulgativa y no sustituye la consulta con un profesional sanitario. ¿Te ha servido? Reenvíala a quien le pueda interesar: puede apuntarse en ${a(`${base}/newsletter/`, esc(cfg.domain), "font-weight:400;color:#6b7a82")}.</td></tr>
+${estudio}${noticias}${idea}${evalua}${share}${partnerBox}
+<tr><td style="padding:6px 28px 22px;font:13px/1.6 ${F};color:#6b7a82">Todo lo que enlazamos lleva a su fuente original. Esta información es divulgativa y no sustituye la consulta con un profesional sanitario. Quien la reciba de tu parte puede apuntarse gratis en ${a(`${base}/newsletter/`, esc(cfg.domain), "font-weight:400;color:#6b7a82")}.</td></tr>
 <tr><td style="padding:18px 28px 26px;border-top:1px solid #e1eae8;font:12px/1.6 ${F};color:#6b7a82">Recibes este correo porque te suscribiste y confirmaste tu alta en ${esc(cfg.domain)}. ${mirror}<a href="${unsubscribe}" style="color:#6b7a82">Darme de baja</a> (un clic, sin preguntas).<br>${companyLine}. Privacidad: <a href="${base}/legal/privacidad/" style="color:#6b7a82">política de privacidad</a> · ${esc(c.dpoEmail)}</td></tr>
 </table></td></tr></table></body></html>`;
 }
