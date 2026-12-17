@@ -4,8 +4,9 @@
 //   - la bienvenida, que manda Brevo al instante al confirmar el alta («E-mail de confirmación final» del formulario,
 //     plantilla docs/brevo/bienvenida.html). Este script solo apunta su fecha de alta. Con BREVO_BIENVENIDA=script
 //     la manda este script (edición 0), en la primera pasada tras el alta;
-//   - una edición cada 7 días desde su último envío (semana 1, 2, 3…, en el mismo orden para todos),
-//     a partir de la hora BREVO_HORA (hora de Madrid, por defecto las 8).
+//   - cada 7 días desde su último envío, la edición más reciente que aún no haya recibido (data/newsletter/,
+//     solo las que ya han llegado a su lunes), a partir de la hora BREVO_HORA (hora de Madrid, por defecto las 8).
+//     Si no hay ninguna nueva, espera a la siguiente: nunca repite.
 // No pasa nunca de BREVO_DIARIO correos al día (por defecto 260; el plan gratuito permite 300 y se dejan 40 para
 // los correos de confirmación de alta). Lo que no cabe sale al día siguiente, empezando por quien más espera.
 //
@@ -32,7 +33,6 @@ const DIR = "dist/newsletter/ediciones";
 
 for (const k of ["BREVO_API_KEY", "BREVO_LIST_ID", "BREVO_SENDER_EMAIL"]) if (!env(k)) { console.error(`Falta ${k}. Ver docs/newsletter.md.`); process.exit(1); }
 const index = JSON.parse(fs.readFileSync(`${DIR}/indice.json`, "utf8"));
-const EDITIONS = index.length - 1;
 
 // Fecha y hora de Madrid, para que «hoy» y «a las 8» sean los de España.
 const parts = Object.fromEntries(new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Madrid", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", hourCycle: "h23" }).formatToParts(new Date(env("AHORA") || Date.now())).map(p => [p.type, p.value]));
@@ -79,10 +79,13 @@ if (!welcomeByScript && fresh.length) {
 const welcomes = welcomeByScript ? fresh.map(c => ({ c, number: 0 })) : [];
 const paused = env("NEWSLETTER_PAUSA") === "1";
 if (paused) console.log("NEWSLETTER_PAUSA=1: las ediciones semanales están en pausa (las altas se siguen apuntando).");
-const due = hour < HOUR || paused ? [] : active
-  .filter(c => at(c, "NL_ALTA") && at(c, "NL_ENVIO") && days(at(c, "NL_ENVIO"), today) >= 7)
+// La edición más reciente que ya puede salir (su lunes ha llegado). Quien no la tiene y lleva 7 días sin correo la recibe.
+const latest = Math.max(0, ...index.filter(e => e.number > 0 && e.semana <= today).map(e => e.number));
+if (!latest) console.log("Todavía no hay ninguna edición que pueda salir (data/newsletter/).");
+const due = hour < HOUR || paused || !latest ? [] : active
+  .filter(c => at(c, "NL_ALTA") && at(c, "NL_ENVIO") && days(at(c, "NL_ENVIO"), today) >= 7 && Number(at(c, "NL_ULTIMA") || 0) < latest)
   .sort((a, b) => at(a, "NL_ENVIO").localeCompare(at(b, "NL_ENVIO")))
-  .map(c => ({ c, number: Number(at(c, "NL_ULTIMA") || 0) + 1 }));
+  .map(c => ({ c, number: latest }));
 const queue = [...welcomes, ...due];
 const go = queue.slice(0, budget);
 console.log(`${today} ${hour}h · ${active.length} suscriptores activos · ${sentToday} envíos hoy · cupo ${budget} · bienvenidas ${welcomes.length} · ediciones pendientes ${due.length}${hour < HOUR ? ` (salen a partir de las ${HOUR}h)` : ""} · ahora ${go.length}${queue.length > go.length ? ` · ${queue.length - go.length} quedan para mañana` : ""}${simulate ? " · SIMULACIÓN" : ""}`);
@@ -96,10 +99,10 @@ if (!folder) folder = simulate ? { id: 0 } : { id: (await api("/contacts/folders
 const groups = new Map();
 for (const g of go) { const k = g.number; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(g.c); }
 for (const [number, people] of groups) {
-  const file = number === 0 ? 0 : ((number - 1) % EDITIONS) + 1;
+  const file = number;
   const meta = index.find(e => e.number === file);
   const html = fs.readFileSync(`${DIR}/${file}.html`, "utf8");
-  const label = number === 0 ? "Bienvenida" : `Semana ${number}`;
+  const label = number === 0 ? "Bienvenida" : `Edición ${number}`;
   const stamp = `${today} ${String(hour).padStart(2, "0")}h`;
   console.log(`${label}: ${people.length} persona(s) · «${meta.subject}»`);
   if (simulate) continue;

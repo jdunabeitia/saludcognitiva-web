@@ -1,73 +1,88 @@
-// Newsletter semanal personal: cada suscriptor recibe un correo de bienvenida al darse de alta y, después,
-// una edición cada 7 días contada desde SU alta (la semana 1, la 2…), en el mismo orden para todos.
-// build.mjs escribe todas las ediciones en dist/newsletter/ediciones/ y scripts/brevo-envios.mjs las envía.
-// Todo es determinista: la semana k es siempre la misma edición.
+// Newsletter semanal: cada suscriptor recibe un correo de bienvenida al darse de alta y, después, cada 7 días
+// desde su último envío, la edición más reciente que aún no haya recibido.
+// Las ediciones se escriben a mano cada semana en data/newsletter/AAAA-MM-DD.json (la fecha es el lunes desde el que
+// pueden salir): estudio del mes, dos noticias, firma de Jon Andoni Duñabeitia cada 2-3 ediciones, una idea y una
+// prueba abierta. build.mjs las pasa a HTML en dist/newsletter/ediciones/ y scripts/brevo-envios.mjs las envía.
 
 const esc = s => (s ?? "").toString().replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const slugify = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
-// Cuántas ediciones distintas hay antes de volver a empezar (un año).
-export const EDITIONS = 52;
-
-// Orden fijo y repartido: cada edición toma piezas nuevas hasta agotar la lista.
-const hash = s => { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
-const rotate = (list, key, n, per) => {
-  const sorted = [...list].sort((a, b) => hash(key(a)) - hash(key(b)));
-  if (!sorted.length) return [];
-  const start = ((n - 1) * per) % sorted.length;
-  return Array.from({ length: Math.min(per, sorted.length) }, (_, i) => sorted[(start + i) % sorted.length]);
-};
-
-export function pickEdition({ articles, evaluation, products, ideas = [], number }) {
-  const n = ((number - 1) % EDITIONS) + 1;
-  const picks = rotate(articles, a => a.slug, n, 3);
-  const habit = ideas.length ? ideas[(n - 1) % ideas.length] : null;
-  const test = rotate(evaluation.filter(e => !e.partner), e => e.id, n, 1)[0];
-  const prods = rotate(products.filter(p => !p.partner && p.url), p => p.id, n, 3);
-  const partner = products.find(p => p.partner);
-  return { number: n, label: `Semana ${n}`, articles: picks, habit, test, products: prods, partner };
-}
+// Fecha legible en español: «19 de noviembre de 2026».
+const fecha = d => d ? new Intl.DateTimeFormat("es-ES", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(d)) : "";
 
 // Correo en HTML de tablas con estilos en línea, que es lo que entienden todos los clientes de correo.
 // Las etiquetas {{ … }} y {% … %} las rellena Brevo al enviar (nombre, baja y versión web).
-export function emailHtml(ed, cfg, { forWeb = false } = {}) {
+// ed es una edición de data/newsletter/AAAA-MM-DD.json (ver scripts/newsletter/validar.mjs).
+export function emailHtml(ed, cfg, { forWeb = false, partner } = {}) {
   const base = cfg.baseUrl.replace(/\/$/, "");
-  const utm = u => u.startsWith(base) ? `${u}${u.includes("?") ? "&" : "?"}utm_source=newsletter&utm_medium=email&utm_campaign=${ed.number ? `semana-${ed.number}` : "bienvenida"}` : u;
-  const a = (href, text, style = "") => `<a href="${esc(utm(href))}" style="color:#0d6b63;${style}">${text}</a>`;
+  const utm = u => u.startsWith(base) ? `${u}${u.includes("?") ? "&" : "?"}utm_source=newsletter&utm_medium=email&utm_campaign=edicion-${ed.numero}` : u;
+  const F = "Helvetica,Arial,sans-serif";
+  const a = (href, text, style = "") => `<a href="${esc(utm(href))}" style="color:#0d6b63;font-weight:700;${style}">${text}</a>`;
+  const btn = (href, text, bg = "#ff6a3d") => `<a href="${esc(utm(href))}" style="display:inline-block;background:${bg};color:#ffffff;font:700 15px ${F};text-decoration:none;padding:13px 22px;border-radius:999px">${text}</a>`;
   const hello = forWeb ? "Hola," : `Hola{% if contact.NOMBRE %} {{ contact.NOMBRE }}{% endif %},`;
   const unsubscribe = forWeb ? "#" : "{{ unsubscribe }}";
-  const mirror = forWeb ? "" : `<a href="{{ mirror }}" style="color:#5b6b75">Ver en el navegador</a> · `;
-  const card = inner => `<tr><td style="padding:0 28px 18px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f8f7;border-radius:14px"><tr><td style="padding:18px 20px">${inner}</td></tr></table></td></tr>`;
-  const h2 = t => `<tr><td style="padding:22px 28px 10px;font:700 13px/1.3 Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#ff6a3d">${t}</td></tr>`;
-  const arts = ed.articles.map(x => card(`<div style="font:12px Arial,sans-serif;color:#5b6b75;margin-bottom:6px">${esc(x.category)} · ${esc(x.source.name)}</div>
-<div style="font:700 18px/1.35 Arial,sans-serif;color:#13232b;margin-bottom:8px">${esc(x.title)}</div>
-<div style="font:15px/1.55 Arial,sans-serif;color:#33434b;margin-bottom:10px">${esc(x.summary.length > 260 ? x.summary.slice(0, 257).replace(/\s\S*$/, "").replace(/[.,;:]$/, "") + "…" : x.summary)}</div>
-<div style="font:600 14px Arial,sans-serif">${a(`${base}/actualidad/${x.slug}/`, "Leer el resumen →")} &nbsp; ${a(x.source.url, "Fuente original", "color:#5b6b75;font-weight:400")}</div>`)).join("");
-  const habit = ed.habit ? card(`<div style="font:16px/1.55 Arial,sans-serif;color:#13232b">${esc(ed.habit.tip)}</div><div style="font:13px Arial,sans-serif;color:#5b6b75;margin-top:8px">Más en ${a(`${base}/actualidad/${slugify(ed.habit.cat)}/`, esc(ed.habit.cat))}</div>`) : "";
-  const test = ed.test ? card(`<div style="font:700 17px Arial,sans-serif;color:#13232b;margin-bottom:6px">${esc(ed.test.name)}</div><div style="font:14px Arial,sans-serif;color:#5b6b75;margin-bottom:8px">${esc(ed.test.institution)} · ${esc(ed.test.cost || "")}</div><div style="font:15px/1.55 Arial,sans-serif;color:#33434b;margin-bottom:10px">${esc(ed.test.description)}</div><div style="font:600 14px Arial,sans-serif">${a(ed.test.url, "Ir al recurso →")} &nbsp; ${a(`${base}/evaluacion/`, "Ver todos", "color:#5b6b75;font-weight:400")}</div>`) : "";
-  const prods = ed.products.length ? card(ed.products.map(p => `<div style="padding:8px 0;border-bottom:1px solid #e1eae8"><div style="font:700 15px Arial,sans-serif;color:#13232b">${a(p.url, esc(p.name), "color:#13232b;text-decoration:none")}</div><div style="font:14px/1.5 Arial,sans-serif;color:#5b6b75">${esc(p.brand || "")}${p.category ? " · " + esc(p.category) : ""}</div></div>`).join("") + `<div style="font:13px/1.5 Arial,sans-serif;color:#5b6b75;margin-top:10px">Selección editorial: no cobramos por aparecer ni comisiones. ${a(`${base}/productos/`, "Ver el escaparate completo")}</div>`) : "";
-  const partner = ed.partner ? `<tr><td style="padding:0 28px 18px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:2px solid #0d6b63;border-radius:14px"><tr><td style="padding:18px 20px"><div style="font:700 11px Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#0d6b63;margin-bottom:6px">Contenido patrocinado · Socio destacado</div><div style="font:700 17px Arial,sans-serif;color:#13232b;margin-bottom:6px">CogniFit: entrena y evalúa tu mente</div><div style="font:15px/1.55 Arial,sans-serif;color:#33434b;margin-bottom:10px">${esc(ed.partner.description || "")}</div><div style="font:600 14px Arial,sans-serif">${a(ed.partner.url, "Conocer CogniFit →")}</div></td></tr></table></td></tr>` : "";
+  const mirror = forWeb ? "" : `<a href="{{ mirror }}" style="color:#6b7a82">Ver en el navegador</a> · `;
+  const row = (inner, pad = "0 28px 22px") => `<tr><td style="padding:${pad}">${inner}</td></tr>`;
+  const label = (emoji, t, color = "#ff6a3d") => row(`<div style="font:800 12px/1 ${F};letter-spacing:.14em;text-transform:uppercase;color:${color};border-top:2px solid #eef2f1;padding-top:22px">${emoji}&nbsp; ${t}</div>`, "6px 28px 14px");
+  const box = (inner, bg = "#f4f8f7", extra = "") => `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${bg};border-radius:16px;${extra}"><tr><td style="padding:20px 22px">${inner}</td></tr></table>`;
+  const p = t => `<p style="margin:0 0 12px;font:16px/1.6 ${F};color:#2e3e46">${esc(t)}</p>`;
+  const paraTi = t => `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:4px 0 12px"><tr><td style="background:#e3f3f0;border-left:4px solid #0d6b63;border-radius:0 10px 10px 0;padding:11px 14px;font:15px/1.5 ${F};color:#0f3d39"><b>Para ti:</b> ${esc(t)}</td></tr></table>`;
+  const e = ed.estudio, ev = ed.evalua;
+
+  const estudio = e ? label("🔬", "El estudio del mes") + row(box(`
+<div style="font:700 12px ${F};color:#6b7a82;margin-bottom:10px"><span style="background:#13232b;color:#ffffff;border-radius:6px;padding:4px 8px;margin-right:6px">${esc(e.revista)}</span>${esc(e.editorial || "")} · ${esc(fecha(e.fecha))}</div>
+<div style="font:800 23px/1.25 ${F};color:#13232b;margin-bottom:16px">${esc(e.tituloEs)}</div>
+${e.dato ? `<table role="presentation" cellpadding="0" cellspacing="0" style="margin-bottom:16px"><tr><td style="font:800 44px/1 ${F};color:#ff6a3d;padding-right:14px;white-space:nowrap">${esc(e.dato.cifra)}</td><td style="font:15px/1.4 ${F};color:#2e3e46">${esc(e.dato.texto)}</td></tr></table>` : ""}
+${(e.resumen || []).map(p).join("")}
+${e.paraTi ? paraTi(e.paraTi) : ""}
+${e.limite ? `<p style="margin:0 0 16px;font:italic 14px/1.5 ${F};color:#6b7a82">Ojo: ${esc(e.limite)}</p>` : ""}
+${btn(e.url, "Leer el estudio original →", "#13232b")}
+<div style="font:12px/1.5 ${F};color:#6b7a82;margin-top:10px">«${esc(e.titulo)}». ${esc(e.revista)}, ${esc(fecha(e.fecha))}. DOI ${esc(e.doi)}</div>`, "#ffffff", "border:1px solid #e1eae8")) : "";
+
+  const noticias = (ed.noticias || []).length ? label("📰", "Noticias que te interesan") + ed.noticias.map(n => row(box(`
+<div style="font:700 12px ${F};color:#6b7a82;margin-bottom:6px;text-transform:uppercase;letter-spacing:.05em">${esc(n.medio)} · ${esc(fecha(n.fecha))}</div>
+<div style="font:800 19px/1.3 ${F};color:#13232b;margin-bottom:10px">${esc(n.titulo)}</div>
+${p(n.resumen)}${n.paraTi ? paraTi(n.paraTi) : ""}
+<div style="font:15px ${F}">${a(n.url, `Leer la noticia en ${esc(n.medio)} →`)}</div>`))).join("") : "";
+
+  const jon = ed.jon ? label("✍️", "La firma: Jon Andoni Duñabeitia", "#0d6b63") + row(box(`
+<div style="font:700 12px ${F};color:#6b7a82;margin-bottom:6px;text-transform:uppercase;letter-spacing:.05em">${esc(ed.jon.medio)}${ed.jon.fecha ? " · " + esc(fecha(ed.jon.fecha)) : ""}</div>
+<div style="font:800 20px/1.3 ${F};color:#13232b;margin-bottom:10px">«${esc(ed.jon.titulo)}»</div>
+${p(ed.jon.resumen)}
+<div style="font:15px ${F}">${a(ed.jon.url, `Leer el artículo en ${esc(ed.jon.medio)} →`)}</div>`, "#fff7f2", "border-left:5px solid #ff6a3d")) : "";
+
+  const idea = ed.idea ? label("💡", "Una idea para esta semana") + row(box(`
+<div style="font:800 19px/1.3 ${F};color:#13232b;margin-bottom:10px">${esc(ed.idea.titulo)}</div>${p(ed.idea.texto)}
+<div style="font:14px ${F};color:#6b7a82">Fuente: ${a(ed.idea.fuente.url, esc(ed.idea.fuente.nombre))}</div>`, "#fffbea")) : "";
+
+  const evalua = ev ? label("🧪", "Evalúate: una prueba abierta en español") + row(box(`
+<div style="font:800 20px/1.3 ${F};color:#ffffff;margin-bottom:6px">${esc(ev.nombre)}</div>
+<div style="font:14px ${F};color:#a9c9c4;margin-bottom:12px">${esc(ev.quien)} · ${esc(ev.coste)}${ev.duracion ? " · " + esc(ev.duracion) : ""}${ev.cognifit ? " · socio del portal" : ""}</div>
+<p style="margin:0 0 16px;font:16px/1.6 ${F};color:#e6f1ef">${esc(ev.que)}</p>
+${btn(ev.url, "Hacer la prueba →")}
+${ev.aviso ? `<div style="font:13px/1.5 ${F};color:#a9c9c4;margin-top:14px">${esc(ev.aviso)}</div>` : ""}`, "#0f3d39")) : "";
+
+  const showPartner = partner && !ev?.cognifit;
+  const partnerBox = showPartner ? row(box(`<div style="font:700 11px ${F};letter-spacing:.08em;text-transform:uppercase;color:#0d6b63;margin-bottom:6px">Contenido patrocinado · Socio destacado</div><div style="font:700 17px ${F};color:#13232b;margin-bottom:6px">CogniFit: entrena y evalúa tu mente</div><div style="font:15px/1.55 ${F};color:#33434b;margin-bottom:10px">${esc(partner.description || "")}</div><div style="font:15px ${F}">${a(partner.url, "Conocer CogniFit →")}</div>`, "#ffffff", "border:2px solid #0d6b63")) : "";
+
   const c = cfg.company;
   const companyLine = [c.name, c.nif && `CIF ${c.nif}`, c.address].filter(Boolean).map(esc).join(" · ");
-  return `<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(subjectFor(ed))}</title></head>
-<body style="margin:0;padding:0;background:#eef3f2">
-<div style="display:none;max-height:0;overflow:hidden">${esc(preheaderFor(ed))}</div>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#eef3f2"><tr><td align="center" style="padding:24px 10px">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:620px;background:#ffffff;border-radius:18px">
-<tr><td style="padding:26px 28px 6px;background:#0d6b63;border-radius:18px 18px 0 0"><div style="font:700 22px Arial,sans-serif;color:#ffffff">Salud Cognitiva</div><div style="font:14px Arial,sans-serif;color:#cfe7e3;padding-bottom:18px">Tu newsletter semanal · ${esc(ed.label)}</div></td></tr>
-<tr><td style="padding:24px 28px 4px;font:16px/1.6 Arial,sans-serif;color:#13232b">${hello}<br><br>Aquí tienes lo más útil de la semana sobre memoria, atención y salud del cerebro, resumido en cinco minutos y con enlace siempre a la fuente oficial.</td></tr>
-${h2("Lo más importante de la semana")}${arts}
-${h2("Una idea para llevar a la práctica")}${habit}
-${h2("Evalúate: un recurso en español")}${test}
-${h2("Del escaparate")}${prods}
-${partner}
-<tr><td style="padding:10px 28px 24px;font:13px/1.6 Arial,sans-serif;color:#5b6b75">Esta información es divulgativa y no sustituye la consulta con un profesional sanitario. Si te preocupa tu memoria o la de alguien cercano, habla con tu médico de familia.</td></tr>
-<tr><td style="padding:18px 28px 26px;border-top:1px solid #e1eae8;font:12px/1.6 Arial,sans-serif;color:#5b6b75">Recibes este correo porque te suscribiste y confirmaste tu alta en ${esc(cfg.domain)}. ${mirror}<a href="${unsubscribe}" style="color:#5b6b75">Darme de baja</a> (un clic, sin preguntas).<br>${companyLine}. Privacidad: ${a(`${base}/legal/privacidad/`, "política de privacidad", "color:#5b6b75")} · ${esc(c.dpoEmail)}</td></tr>
+  return `<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(ed.asunto)}</title></head>
+<body style="margin:0;padding:0;background:#e9efee">
+<div style="display:none;max-height:0;overflow:hidden">${esc(ed.preheader)}</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#e9efee"><tr><td align="center" style="padding:24px 10px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:640px;background:#ffffff;border-radius:20px;overflow:hidden">
+<tr><td style="padding:28px 28px 30px;background:#13232b;background-image:linear-gradient(135deg,#13232b 0%,#0d6b63 100%)">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td style="font:800 15px ${F};color:#ffffff;letter-spacing:.02em">🧠 Salud Cognitiva</td><td align="right" style="font:700 12px ${F};color:#9fd3cb;text-transform:uppercase;letter-spacing:.1em">Edición nº ${ed.numero} · ${esc(fecha(ed.semana))}</td></tr></table>
+<div style="font:800 30px/1.18 ${F};color:#ffffff;margin-top:22px">${esc(ed.titular || ed.asunto)}</div>
+<div style="width:56px;height:5px;background:#ff6a3d;border-radius:3px;margin-top:16px"></div>
+</td></tr>
+<tr><td style="padding:24px 28px 18px;font:16px/1.6 ${F};color:#13232b">${hello}<br><br>${esc(ed.intro)}</td></tr>
+${estudio}${noticias}${jon}${idea}${evalua}${partnerBox}
+<tr><td style="padding:6px 28px 22px;font:13px/1.6 ${F};color:#6b7a82">Todo lo que enlazamos lleva a su fuente original. Esta información es divulgativa y no sustituye la consulta con un profesional sanitario. ¿Te ha servido? Reenvíala a quien le pueda interesar: puede apuntarse en ${a(`${base}/newsletter/`, esc(cfg.domain), "font-weight:400;color:#6b7a82")}.</td></tr>
+<tr><td style="padding:18px 28px 26px;border-top:1px solid #e1eae8;font:12px/1.6 ${F};color:#6b7a82">Recibes este correo porque te suscribiste y confirmaste tu alta en ${esc(cfg.domain)}. ${mirror}<a href="${unsubscribe}" style="color:#6b7a82">Darme de baja</a> (un clic, sin preguntas).<br>${companyLine}. Privacidad: <a href="${base}/legal/privacidad/" style="color:#6b7a82">política de privacidad</a> · ${esc(c.dpoEmail)}</td></tr>
 </table></td></tr></table></body></html>`;
 }
-
-export const subjectFor = ed => `🧠 ${ed.articles[0]?.title || "Tu semana de salud cognitiva"}`.slice(0, 120);
-export const preheaderFor = ed => `Semana ${ed.number}: ${ed.articles.slice(1, 3).map(a => a.title).join(" · ")}`.slice(0, 140);
 
 // Correo de bienvenida: sale en cuanto se confirma el alta.
 export const welcomeSubject = "Te damos la bienvenida a Salud Cognitiva";
@@ -83,7 +98,7 @@ export function welcomeHtml(cfg, { partner } = {}) {
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#eef3f2"><tr><td align="center" style="padding:24px 10px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:620px;background:#ffffff;border-radius:18px">
 <tr><td style="padding:26px 28px 6px;background:#0d6b63;border-radius:18px 18px 0 0"><div style="font:700 22px Arial,sans-serif;color:#ffffff">Salud Cognitiva</div><div style="font:14px Arial,sans-serif;color:#cfe7e3;padding-bottom:18px">Te damos la bienvenida</div></td></tr>
-<tr><td style="padding:24px 28px 8px;font:16px/1.6 Arial,sans-serif;color:#13232b">Hola{% if contact.NOMBRE %} {{ contact.NOMBRE }}{% endif %}:<br><br>Gracias por confirmar tu alta. <b>Dentro de 7 días</b> recibirás tu primera newsletter, y después una cada semana: tres resúmenes de fuentes oficiales, una idea práctica, un recurso para evaluarte y una selección del escaparate. Cinco minutos de lectura.<br><br>Mientras tanto, tres buenos sitios para empezar:</td></tr>
+<tr><td style="padding:24px 28px 8px;font:16px/1.6 Arial,sans-serif;color:#13232b">Hola{% if contact.NOMBRE %} {{ contact.NOMBRE }}{% endif %}:<br><br>Gracias por confirmar tu alta. <b>Dentro de 7 días</b> recibirás tu primera newsletter, y después una cada semana: un estudio científico reciente explicado en claro, dos noticias del último mes, una idea práctica y una prueba abierta para evaluarte. Siempre con enlace a la fuente original y en cinco minutos de lectura.<br><br>Mientras tanto, tres buenos sitios para empezar:</td></tr>
 ${step("1", "Empieza aquí", "Un asistente de tres preguntas te lleva a lo que más te interesa: memoria, sueño, cuidar a un familiar…", u("empieza-aqui/"), "Probar el asistente")}
 ${step("2", "Evalúate en español", "Tests, cuestionarios y servicios de instituciones, con quién los ofrece, cuánto cuestan y cómo acceder.", u("evaluacion/"), "Ver los recursos")}
 ${step("3", "Profesionales cerca de ti", "Psicología, neuropsicología y coaching en tu comunidad autónoma.", u("cerca-de-ti/"), "Buscar en tu zona")}

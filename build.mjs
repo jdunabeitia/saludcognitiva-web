@@ -5,7 +5,8 @@ import fs from "node:fs";
 import path from "node:path";
 import cfg from "./site.config.mjs";
 import { legalPages } from "./src/legal.mjs";
-import { EDITIONS, pickEdition, emailHtml, subjectFor, preheaderFor, welcomeHtml, welcomeSubject } from "./src/newsletter.mjs";
+import { emailHtml, welcomeHtml, welcomeSubject } from "./src/newsletter.mjs";
+import { editionProblems, editionUrls } from "./scripts/newsletter/validar.mjs";
 import { partnerProducts, partnerServices, partnerEvaluation } from "./data/partner-cognifit.mjs";
 
 const EXPLICIT = process.argv.includes("--explicit");
@@ -321,7 +322,7 @@ const newsForm = (depth, dark = false) => `<form class="news-form${dark ? " on-d
   </dl></details>
 </form>`;
 const ctaNews = depth => `<section class="band"><div class="wrap"><div class="cta">
-  <div><h2>Tu semana de salud cognitiva</h2><p>Un correo cada semana, en cinco minutos: lo más importante sobre memoria y cerebro con enlace a la fuente oficial, un recurso para evaluarte y una idea para llevar a la práctica.</p><p class="small">Gratis. Confirmas tu alta desde tu correo y te das de baja con un clic. <a style="color:#fff" href="${link(depth, "newsletter/")}">Qué recibirás</a>.</p></div>
+  <div><h2>Tu semana de salud cognitiva</h2><p>Un correo cada semana, en cinco minutos: el estudio científico del mes explicado en claro, dos noticias recientes, una idea práctica y una prueba para evaluarte. Siempre con enlace a la fuente original.</p><p class="small">Gratis. Confirmas tu alta desde tu correo y te das de baja con un clic. <a style="color:#fff" href="${link(depth, "newsletter/")}">Qué recibirás</a>.</p></div>
   <div>${newsForm(depth, true)}</div>
 </div></div></section>`;
 
@@ -659,23 +660,26 @@ for (const lp of legalPages(cfg)) prosePage(`legal/${lp.slug}/`, lp.title, lp.in
 
 /* ---------- newsletter ---------- */
 {
-  const ideas = await load("newsletter-ideas.mjs");
   const partner = products.find(p => p.partner);
-  const eds = Array.from({ length: EDITIONS }, (_, i) => pickEdition({ articles, evaluation, products, ideas, number: i + 1 }));
-  write("newsletter/ultima/index.html", emailHtml(eds[0], cfg, { forWeb: true }));
+  const eds = fs.existsSync("data/newsletter") ? fs.readdirSync("data/newsletter").filter(f => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort().map(f => JSON.parse(fs.readFileSync(`data/newsletter/${f}`, "utf8"))) : [];
+  const bad = eds.flatMap(ed => editionProblems(ed, eds).map(x => `${ed.semana}: ${x}`));
+  if (bad.length) { console.error("Ediciones de la newsletter con problemas:\n" + bad.join("\n")); process.exit(1); }
+  const todayMadrid = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Madrid" }).format(new Date());
+  const shown = [...eds].reverse().find(ed => ed.semana <= todayMadrid) || eds[0];
+  if (shown) write("newsletter/ultima/index.html", emailHtml(shown, cfg, { forWeb: true, partner }));
   write("newsletter/bienvenida/index.html", welcomeHtml(cfg, { partner }).replace("Hola{% if contact.NOMBRE %} {{ contact.NOMBRE }}{% endif %}:", "Hola:").replace("{{ unsubscribe }}", "#"));
   if (!EXPLICIT) {
     write("newsletter/ediciones/0.html", welcomeHtml(cfg, { partner }));
-    eds.forEach(ed => write(`newsletter/ediciones/${ed.number}.html`, emailHtml(ed, cfg)));
-    write("newsletter/ediciones/indice.json", JSON.stringify([{ number: 0, subject: welcomeSubject, preheader: "Qué recibirás cada semana y por dónde empezar." }, ...eds.map(ed => ({ number: ed.number, subject: subjectFor(ed), preheader: preheaderFor(ed) }))], null, 2));
+    eds.forEach(ed => write(`newsletter/ediciones/${ed.numero}.html`, emailHtml(ed, cfg, { partner })));
+    write("newsletter/ediciones/indice.json", JSON.stringify([{ number: 0, subject: welcomeSubject, preheader: "Qué recibirás cada semana y por dónde empezar." }, ...eds.map(ed => ({ number: ed.numero, semana: ed.semana, subject: ed.asunto, preheader: ed.preheader, urls: editionUrls(ed) }))], null, 2));
   }
   const d = 1;
   const what = [
-    ["book", "Lo más importante de la semana", "Tres resúmenes de estudios y guías de organismos oficiales, en lenguaje claro y con enlace a la fuente."],
-    ["leaf", "Una idea práctica", "Un hábito concreto respaldado por la evidencia para cuidar la memoria, la atención o el sueño."],
-    ["check", "Un recurso para evaluarte", "Un test, cuestionario o servicio en español, con quién lo ofrece, cuánto cuesta y cómo acceder."],
-    ["bag", "Del escaparate", "Tres productos o herramientas seleccionados por criterio editorial. Nadie paga por aparecer."],
-    ["target", "Nuestro socio destacado", "Un espacio de CogniFit, siempre señalado como contenido patrocinado."],
+    ["book", "El estudio del mes", "Un artículo científico reciente de una revista de impacto y en abierto, explicado en claro y con enlace al original."],
+    ["search", "Dos noticias del último mes", "Lo más útil que ha salido en medios en español sobre memoria, atención y cerebro, con qué significa para ti."],
+    ["user", "La firma de Jon Andoni Duñabeitia", "Cada pocas semanas, un artículo divulgativo del científico cognitivo de la Universidad Nebrija."],
+    ["leaf", "Una idea práctica", "Un hábito concreto para esta semana, con su fuente."],
+    ["check", "Una prueba para evaluarte", "Un cuestionario o test abierto en español que puedes hacer en el momento."],
   ];
   const body = `<div class="page-head"><div class="wrap">${crumbs(d, [["", "Newsletter"]])}<h1>La newsletter de ${esc(cfg.siteName)}</h1><p>Lo que necesitas saber sobre salud cognitiva, una vez por semana, en cinco minutos de lectura. Gratis y sin letra pequeña.</p></div></div>
 <div class="wrap nl-page">

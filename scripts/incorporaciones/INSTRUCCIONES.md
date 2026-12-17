@@ -4,6 +4,24 @@ Añade **unas pocas fichas nuevas y verdaderas, solo de España**, a saludcognit
 no leas ficheros de `data/`, no abras webs salvo que la búsqueda no baste y no repitas búsquedas. Mejor menos que dudoso.
 
 ## Pasos
+N. **La newsletter de la semana que viene (lo más importante).** Escribe `data/newsletter/AAAA-MM-DD.json`, con la
+   fecha del **lunes siguiente**, copiando la forma de la última edición de esa carpeta (`numero` = la anterior + 1).
+   Todo útil, interesante y con enlace **directo** al original (nunca la portada ni una sección del medio):
+   - `estudio`: un artículo de salud cognitiva publicado en los **últimos 30 días** en una revista abierta de impacto
+     (lista en `scripts/newsletter/validar.mjs`: PLOS ONE, Scientific Reports, Nature Communications, MDPI con factor de
+     impacto…). Búscalo en Crossref, sin abrir webs: `curl -s "https://api.crossref.org/journals/2045-2322/works?filter=from-pub-date:<hoy-30>,has-abstract:true&query.bibliographic=cognitive+memory+dementia&rows=15&select=DOI,title,published,abstract"`
+     (PLOS ONE: 1932-6203). Elige el más útil para la gente, no el más técnico. `url` = la del artículo en la revista;
+     `resumen` de 2-4 párrafos claros sacados del resumen, un `dato` llamativo, `paraTi` (qué hacer con esto) y `limite`.
+   - `noticias`: **2** noticias en español de los **últimos 30 días**, con relación directa con la salud cognitiva
+     (SINC, Infobae, 65ymas, Infosalus…), cada una con `resumen` y `paraTi`. Nada de notas de prensa de empresas.
+   - `jon`: un artículo divulgativo de Jon Andoni Duñabeitia (The Conversation o los medios que recoge jonandoni.com),
+     **al menos en una de cada 3 ediciones** (el validador lo exige); si no toca, `null`. Nunca repitas uno ya usado.
+   - `evalua`: una prueba o cuestionario **abierto y en español** que se pueda hacer en el momento (no una página
+     informativa). En las ediciones **impares**, una prueba de CogniFit (`"cognifit": true`); en las pares, de otra
+     institución.
+   - `idea`: un hábito concreto para la semana, con `fuente` y enlace directo.
+   Comprueba con `node scripts/newsletter/validar.mjs` y corrige lo que diga. El jueves llega el avance con los enlaces
+   comprobados.
 0. **Blog de CogniFit → Actualidad (lo primero).** `node scripts/incorporaciones/blog-pendientes.mjs 10` enseña las
    publicaciones del blog que aún no tienen resumen. Elige **hasta 8** de salud cognitiva (nada de noticias de la empresa,
    anuncios ni estudios de fármacos) y escribe su resumen en `data/articles-auto-AAAA-MM-DD.mjs` (campos abajo). Usa solo
@@ -18,7 +36,7 @@ no leas ficheros de `data/`, no abras webs salvo que la búsqueda no baste y no 
    `data/articles-auto-AAAA-MM-DD.mjs`, `data/services-auto-AAAA-MM-DD.mjs`, `data/products-auto-AAAA-MM-DD.mjs`.
 5. `node scripts/incorporaciones/validar.mjs AAAA-MM-DD --solo-formato` y corrige lo que diga. Nada más: no hace falta
    `node build.mjs` (lo hace GitHub).
-6. Commit solo de esos ficheros en la rama `novedades/AAAA-MM-DD` y súbela (nunca a main). GitHub comprueba que cada
+6. Commit solo de esos ficheros (y de la edición de `data/newsletter/`) en la rama `novedades/AAAA-MM-DD` y súbela (nunca a main). GitHub comprueba que cada
    enlace funciona, descarta lo que falle y publica.
 
 ## Campos

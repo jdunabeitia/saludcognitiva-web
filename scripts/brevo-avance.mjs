@@ -17,7 +17,6 @@ const TO = env("BREVO_AVANCE_EMAIL") || env("BREVO_SENDER_EMAIL");
 const DIR = "dist/newsletter/ediciones";
 const FOLDER = "Envíos automáticos"; // la misma carpeta que brevo-envios.mjs, que borra sus listas pasados 14 días
 const index = JSON.parse(fs.readFileSync(`${DIR}/indice.json`, "utf8"));
-const EDITIONS = index.length - 1;
 const madrid = d => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Madrid", year: "numeric", month: "2-digit", day: "2-digit" }).format(d);
 const today = madrid(new Date(env("AHORA") || Date.now()));
 const addDays = (d, n) => new Date(Date.parse(d) + n * 864e5).toISOString().slice(0, 10);
@@ -43,39 +42,39 @@ for (let offset = 0; ; offset += 500) {
 const active = contacts.filter(c => !c.emailBlacklisted && c.attributes?.NL_ENVIO);
 const last = Math.max(0, ...active.map(c => Number(c.attributes.NL_ULTIMA || 0)));
 
-// Primera fecha y número de personas de cada edición nueva que toca en la ventana
-const coming = new Map();
-for (const c of active) {
-  const number = Number(c.attributes.NL_ULTIMA || 0) + 1;
-  const due = [addDays(c.attributes.NL_ENVIO, 7), today].sort()[1];
-  if (number <= last && !all) continue;
-  if (!all && (due < from || due > to)) continue;
-  const e = coming.get(number) || { number, due, people: 0 };
-  e.people++; if (due < e.due) e.due = due;
-  coming.set(number, e);
+// Ediciones que pueden salir por primera vez entre el lunes y el domingo siguientes (o la última, con --todas).
+const eds = index.filter(e => e.number > 0);
+let coming = eds.filter(e => e.number > last && e.semana >= from && e.semana <= to);
+if (all && !coming.length && eds.length) coming = [eds.at(-1)];
+console.log(`${today} · avance para ${TO ? TO.replace(/^(.).*@/, "$1…@") : "(sin destinatario)"} · ventana ${from} a ${to} · última edición enviada ${last} · ediciones nuevas: ${coming.map(e => e.number).join(", ") || "ninguna"}${simulate ? " · SIMULACIÓN" : ""}`);
+if (!coming.length) {
+  // Aviso si la rutina semanal no ha dejado edición para la semana que viene.
+  if (!eds.some(e => e.semana > today) && TO && !simulate) console.log("AVISO: no hay ninguna edición preparada para la semana que viene.");
+  process.exit(0);
 }
-if (all && !coming.size) coming.set(last + 1, { number: last + 1, due: addDays(today, 7), people: 0 });
-console.log(`${today} · avance para ${TO ? TO.replace(/^(.).*@/, "$1…@") : "(sin destinatario)"} · ventana ${from} a ${to} · última edición enviada ${last} · ediciones nuevas: ${[...coming.keys()].join(", ") || "ninguna"}${simulate ? " · SIMULACIÓN" : ""}`);
-if (!coming.size) process.exit(0);
 if (!TO) throw new Error("Falta BREVO_AVANCE_EMAIL o BREVO_SENDER_EMAIL.");
+const { checkLinks } = await import("./newsletter/validar.mjs");
 
-for (const e of [...coming.values()].sort((a, b) => a.number - b.number)) {
-  const file = ((e.number - 1) % EDITIONS) + 1;
-  const meta = index.find(x => x.number === file);
+for (const meta of coming) {
+  const file = meta.number;
+  const links = await checkLinks(meta.urls || []);
+  const broken = links.filter(l => !l.ok);
   const banner = `<div style="background:#fff7e0;border:2px solid #e0a800;border-radius:10px;padding:14px 18px;margin:12px auto;max-width:600px;font:15px/1.5 Arial,sans-serif;color:#222">
 <b>AVANCE PARA REVISAR · no es el envío real</b><br>
-Semana ${e.number}. Saldrá por primera vez el <b>${nice(e.due)}</b>${e.people ? ` a ${e.people} persona${e.people > 1 ? "s" : ""}` : ""}, y después a cada nueva persona cuando le toque.<br>
-¿Quieres cambiar algo? Pídeselo a Claude en una sesión de este proyecto («cambia la semana ${e.number}: …»). Si no hace falta nada, no hagas nada: saldrá sola.<br>
+Edición nº ${meta.number}. Empieza a salir el <b>${nice(meta.semana)}</b>: cada persona la recibe cuando se cumplen 7 días de su último correo.<br>
+Enlaces comprobados: ${links.length - broken.length} de ${links.length} abren bien.${broken.length ? `<br><b style="color:#b3261e">Revisar:</b> ${broken.map(l => `${l.url} (${l.unsure ? "la web no deja comprobarlo" : l.note})`).join("; ")}` : ""}<br>
+¿Quieres cambiar algo? Pídeselo a Claude en una sesión de este proyecto («cambia la edición ${meta.number}: …»). Si no hace falta nada, no hagas nada: saldrá sola.<br>
 ¿Prefieres pararla mientras tanto? En GitHub → Settings → Secrets and variables → Actions → Variables, crea <b>NEWSLETTER_PAUSA</b> = 1 (y bórrala para reanudar).</div>`;
   const html = fs.readFileSync(`${DIR}/${file}.html`, "utf8")
     .replace(/\{%\s*if contact\.NOMBRE\s*%\}([\s\S]*?)\{%\s*endif\s*%\}/g, "$1")
     .replace(/\{\{\s*contact\.NOMBRE\s*\}\}/g, "[nombre]")
     .replace(/\{\{\s*(unsubscribe|mirror)\s*\}\}/g, "#")
     .replace(/<body([^>]*)>/i, `<body$1>${banner}`);
-  console.log(`Semana ${e.number}: «${meta.subject}» · sale el ${e.due} · ${e.people} persona(s)`);
+  console.log(`Edición ${meta.number}: «${meta.subject}» · desde el ${meta.semana}`);
+  for (const l of links) console.log(`  ${l.ok ? "✓" : l.unsure ? "?" : "✗"} ${l.status} ${l.url} ${l.note}`);
   if (simulate) continue;
   const sender = { name: env("BREVO_SENDER_NAME", "Salud Cognitiva"), email: env("BREVO_SENDER_EMAIL") };
-  const subject = `[Avance] Semana ${e.number} · ${meta.subject}`;
+  const subject = `[Avance] Edición ${meta.number} · ${meta.subject}`;
   try {
     await api("/smtp/email", "POST", { sender, to: [{ email: TO }], subject, htmlContent: html, tags: ["avance-newsletter"] });
     console.log("  avance enviado (transaccional).");
@@ -86,10 +85,10 @@ Semana ${e.number}. Saldrá por primera vez el <b>${nice(e.due)}</b>${e.people ?
     await api("/contacts", "POST", { email: TO, updateEnabled: true });
     let folder = ((await api("/contacts/folders?limit=50&offset=0")).folders || []).find(f => f.name === FOLDER);
     if (!folder) folder = { id: (await api("/contacts/folders", "POST", { name: FOLDER })).id };
-    const list = (await api("/contacts/lists", "POST", { name: `auto ${today} · Avance semana ${e.number}`, folderId: folder.id })).id;
+    const list = (await api("/contacts/lists", "POST", { name: `auto ${today} · Avance edición ${meta.number}`, folderId: folder.id })).id;
     await api(`/contacts/lists/${list}/contacts/add`, "POST", { emails: [TO] });
     const campaign = (await api("/emailCampaigns", "POST", {
-      name: `Avance semana ${e.number} · ${today}`, subject, previewText: meta.preheader, sender,
+      name: `Avance edición ${meta.number} · ${today}`, subject, previewText: meta.preheader, sender,
       htmlContent: html, recipients: { listIds: [list] },
     })).id;
     await api(`/emailCampaigns/${campaign}/sendNow`, "POST");

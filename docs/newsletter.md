@@ -82,10 +82,13 @@ Ya hecho: cuenta de Brevo y dominio autentificado.
 - **No hay que hacer nada cada semana**: las ediciones salen solas.
 - Para ver qué recibe la gente: `/newsletter/ultima/` en la web enseña la semana 1. Todas las ediciones se
   generan en `dist/newsletter/ediciones/` al construir la web.
-- Contenido de cada edición: 3 resúmenes, 1 idea práctica (`data/newsletter-ideas.mjs`, 52), 1 recurso de
-  evaluación, 3 productos y el espacio de CogniFit marcado como «Contenido patrocinado · Socio destacado».
+- Cada edición es un fichero `data/newsletter/AAAA-MM-DD.json` (el lunes desde el que puede salir) que prepara la
+  rutina semanal: estudio del mes en revista abierta, 2 noticias en español del último mes, la firma de Jon Andoni
+  Duñabeitia en al menos 1 de cada 3, una idea práctica y una prueba abierta en español (de CogniFit en las impares).
+  Todo con enlace directo al original. Reglas: `scripts/newsletter/validar.mjs` (build.mjs no publica si fallan).
+  Cada suscriptor recibe, a los 7 días de su último correo, la edición más reciente que no tenga; nunca se repite.
   Diseño y secciones: `src/newsletter.mjs`. Un cambio ahí se aplica desde la siguiente hora.
-- En Brevo verás campañas con nombres como «Semana 3 · 2027-01-25 09h» y listas temporales en la carpeta
+- En Brevo verás campañas con nombres como «Edición 3 · 2027-01-25 09h» y listas temporales en la carpeta
   «Envíos automáticos», que se borran solas a los 14 días. **No hay que tocarlas.**
 - Atributos que el sistema guarda en cada contacto:
   - `NL_ALTA`: fecha de la bienvenida;

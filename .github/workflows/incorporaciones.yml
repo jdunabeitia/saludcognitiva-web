@@ -28,6 +28,8 @@ jobs:
         run: echo "dia=${GITHUB_REF_NAME#novedades/}" >> "$GITHUB_OUTPUT"
       - name: Validar lo incorporado
         run: node scripts/incorporaciones/validar.mjs ${{ steps.fecha.outputs.dia }}
+      - name: Enlaces de la newsletter (aviso, no para)
+        run: node scripts/newsletter/validar.mjs --enlaces || echo "::warning::Algún enlace de la newsletter no abre; el avance del jueves lo señalará."
       - run: node build.mjs
       - name: Llevar a main y publicar
         env:
