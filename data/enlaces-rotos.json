@@ -1,6 +1,6 @@
 {
- "revisado": "2026-12-15",
- "total": 1410,
+ "revisado": "2026-12-21",
+ "total": 1450,
  "enlaces": {
   "https://www.kwido.com": {
    "estado": "dudoso",
@@ -307,14 +307,6 @@
    "desde": "2026-12-15",
    "fichas": [
     "producto: Fitia"
-   ]
-  },
-  "https://www.mealime.com": {
-   "estado": "dudoso",
-   "motivo": "HTTP 402",
-   "desde": "2026-12-15",
-   "fichas": [
-    "producto: Mealime"
    ]
   },
   "https://samsungfood.com": {
@@ -684,6 +676,14 @@
    "desde": "2026-12-15",
    "fichas": [
     "producto: Puzles Trefl"
+   ]
+  },
+  "https://www.castorland.pl": {
+   "estado": "roto",
+   "motivo": "ERR_TLS_CERT_ALTNAME_INVALID",
+   "desde": "2026-12-21",
+   "fichas": [
+    "producto: Puzles Castorland"
    ]
   },
   "https://www.wrebbit3d.com": {
@@ -1062,6 +1062,14 @@
     "servicio: Colegio Oficial de la Psicología de la Región de Murcia"
    ]
   },
+  "https://www.psonrie.com": {
+   "estado": "dudoso",
+   "motivo": "HTTP 500",
+   "desde": "2026-12-21",
+   "fichas": [
+    "servicio: Psonríe"
+   ]
+  },
   "https://www.semfyc.es": {
    "estado": "dudoso",
    "motivo": "HTTP 403",
@@ -1142,14 +1150,6 @@
     "servicio: Fundación Instituto San José"
    ]
   },
-  "https://www.clinicasanvicente.es": {
-   "estado": "dudoso",
-   "motivo": "HTTP 23",
-   "desde": "2026-12-15",
-   "fichas": [
-    "servicio: Clínica San Vicente"
-   ]
-  },
   "https://www.aitamenni.org": {
    "estado": "roto",
    "motivo": "ERR_TLS_CERT_ALTNAME_INVALID",
@@ -1180,6 +1180,31 @@
    "desde": "2026-12-15",
    "fichas": [
     "servicio: Col·legi Oficial de Psicologia de Catalunya"
+   ]
+  },
+  "https://www.sen.es": {
+   "estado": "dudoso",
+   "motivo": "UND_ERR_CONNECT_TIMEOUT",
+   "desde": "2026-12-21",
+   "fichas": [
+    "servicio: Sociedad Española de Neurología (SEN)",
+    "artículo: Tratamientos sintomáticos del Alzheimer: lo que pueden aportar",
+    "artículo: La siesta: cuándo ayuda y cuándo puede ser una señal",
+    "artículo: Dormir bien para pensar mejor: claves de higiene del sueño",
+    "artículo: Cómo prevenir un ictus: los factores de riesgo que puedes controlar",
+    "artículo: Migraña menstrual: cuando las hormonas desencadenan el dolor"
+   ]
+  },
+  "https://www.fundaciondelcerebro.es": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-21",
+   "fichas": [
+    "servicio: Fundación del Cerebro",
+    "artículo: Reserva cognitiva: por qué algunos cerebros resisten mejor",
+    "artículo: Bailar: movimiento, música y memoria en una sola actividad",
+    "artículo: Neuroplasticidad: el cerebro sigue cambiando toda la vida",
+    "artículo: La salud cerebral, una prioridad en todas las edades"
    ]
   },
   "https://coachingfederation.org": {
@@ -1309,6 +1334,22 @@
    "desde": "2026-12-15",
    "fichas": [
     "recurso de evaluación: Faros: portal de salud infantil"
+   ]
+  },
+  "https://www.fundaciondelcerebro.es/": {
+   "estado": "dudoso",
+   "motivo": "HTTP 403",
+   "desde": "2026-12-21",
+   "fichas": [
+    "recurso de evaluación: Información sobre enfermedades neurológicas"
+   ]
+  },
+  "https://www.sen.es/": {
+   "estado": "dudoso",
+   "motivo": "UND_ERR_CONNECT_TIMEOUT",
+   "desde": "2026-12-21",
+   "fichas": [
+    "recurso de evaluación: Información sobre trastornos del sueño"
    ]
   },
   "https://seorl.net/": {
@@ -2192,6 +2233,14 @@
     "profesional: Psiconervión Getxo - Las Arenas"
    ]
   },
+  "https://www.cronoshare.com/servicios/mentoring-empresarial/vizcaya/bilbao": {
+   "estado": "dudoso",
+   "motivo": "HTTP 503",
+   "desde": "2026-12-21",
+   "fichas": [
+    "profesional: Maria Arrieta Coaching y Formación"
+   ]
+  },
   "https://www.topdoctors.es/centro/algora-psicologia/": {
    "estado": "dudoso",
    "motivo": "HTTP 403",
@@ -2752,14 +2801,6 @@
     "artículo: Tener un propósito: el sentido vital como aliado del cerebro",
     "artículo: Suplementos para la memoria: lo que dice la evidencia",
     "artículo: Entrenamiento cognitivo: qué puede esperarse de él"
-   ]
-  },
-  "https://www.nih.gov": {
-   "estado": "dudoso",
-   "motivo": "HTTP 403",
-   "desde": "2026-12-15",
-   "fichas": [
-    "artículo: El sueño profundo y la limpieza de residuos del cerebro"
    ]
   },
   "https://salud.nih.gov": {
