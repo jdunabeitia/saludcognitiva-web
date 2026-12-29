@@ -42,7 +42,8 @@ export function editionProblems(ed, all = [ed]) {
   });
   need(!("jon" in ed), "jon: ya no hay apartado propio; si hay algo suyo reciente y relevante, va como noticia");
   const ev = ed.evalua || {};
-  need(ev.nombre && ev.quien && ev.que && ev.coste && isDeep(ev.url), "evalua: nombre, quien, que, coste y enlace directo a la prueba");
+  // portadaEsLaPrueba: la web entera es el cuestionario (p. ej. mybrainguide.org/es/); el avance comprueba que abre.
+  need(ev.nombre && ev.quien && ev.que && ev.coste && (isDeep(ev.url) || (ev.portadaEsLaPrueba && /^https:\/\//.test(ev.url || ""))), "evalua: nombre, quien, que, coste y enlace directo a la prueba");
   const cog = /(^|\.)cognifit\.com$/.test((() => { try { return new URL(ev.url).hostname; } catch { return ""; } })());
   need(!!ev.cognifit === cog, "evalua.cognifit tiene que decir si la prueba es de CogniFit");
   need(!!ev.cognifit === (ed.numero % 2 === 1), `evalua: CogniFit va en las ediciones impares (esta es la ${ed.numero})`);

@@ -43,7 +43,7 @@ const days = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
 const api = async (path, method = "GET", body) => {
   for (let attempt = 1; ; attempt++) {
     const r = await fetch(`${API}${path}`, { method, headers: { "api-key": env("BREVO_API_KEY"), "content-type": "application/json", accept: "application/json" }, body: body ? JSON.stringify(body) : undefined });
-    if (r.status === 429 && attempt < 5) { await new Promise(s => setTimeout(s, 2000 * attempt)); continue; }
+    if ((r.status === 429 || r.status >= 500) && attempt < 5) { await new Promise(s => setTimeout(s, (r.status >= 500 ? 15000 : 2000) * attempt)); continue; }
     const text = await r.text();
     if (!r.ok) throw new Error(`Brevo ${method} ${path}: ${r.status} ${text}`);
     return text ? JSON.parse(text) : {};

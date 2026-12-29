@@ -1,0 +1,64 @@
+{
+  "numero": 2,
+  "semana": "2026-12-28",
+  "asunto": "🌀 Darle vueltas a las cosas también deja huella en el cerebro",
+  "preheader": "Preocupación y cerebro, la ansiedad como factor a vigilar y el análisis de sangre que detecta el alzhéimer.",
+  "titular": "Cuando la preocupación da vueltas, el cerebro lo nota",
+  "intro": "Despedimos el año con un tema que nos toca a casi todos: preocuparse. Un estudio de este mes relaciona darle vueltas a las cosas con cambios en las conexiones emocionales del cerebro, y una noticia apunta en la misma dirección. Además, el análisis de sangre que promete cambiar el diagnóstico del alzhéimer y un cuestionario gratuito para revisar tu salud cerebral.",
+  "estudio": {
+    "titulo": "Repetitive negative thinking in subjective cognitive decline is linked to limbic system microstructure",
+    "tituloEs": "Rumiar y preocuparse se asocia con cambios en las conexiones emocionales del cerebro de quienes notan fallos de memoria",
+    "revista": "Scientific Reports",
+    "editorial": "Nature Portfolio · acceso abierto",
+    "fecha": "2026-12-16",
+    "doi": "10.1038/s41598-026-84221-8",
+    "url": "https://www.nature.com/articles/s41598-026-84221-8",
+    "dato": {
+      "cifra": "90",
+      "texto": "personas de unos 68 años que notaban fallos de memoria con pruebas normales"
+    },
+    "resumen": [
+      "Hay personas que sienten que su memoria empeora aunque sus pruebas cognitivas salgan normales. Es lo que se llama «declive cognitivo subjetivo», y en algunos casos puede ser una señal muy temprana de alzhéimer. Se sabe que, en ellas, el «pensamiento negativo repetitivo» (rumiar y preocuparse mucho) se asocia con más riesgo de que aparezcan problemas reales.",
+      "Este equipo estudió con resonancia magnética a 90 de estas personas y midió el estado de los «cables» de sustancia blanca que conectan las zonas emocionales del cerebro. Quienes más rumiaban y se preocupaban mostraban diferencias en dos de esos haces, el fascículo uncinado y el cíngulo, claves para procesar emociones y pensar sobre uno mismo.",
+      "En cambio, cómo afrontaban el estrés o cuánto creían que fallaba su memoria no se relacionaba con esas conexiones. Los autores proponen que trabajar la rumiación podría ser una vía, sin fármacos, para cuidar el cerebro en esta etapa."
+    ],
+    "paraTi": "Si notas que le das muchas vueltas a las cosas, merece la pena tratarlo como un hábito que se puede entrenar: hablarlo, ponerle horario o pedir ayuda a un psicólogo también es cuidar tu cerebro.",
+    "limite": "Es un estudio pequeño y de un solo momento: muestra una relación, no que preocuparse cause daño cerebral."
+  },
+  "noticias": [
+    {
+      "titulo": "Ansiedad y alzhéimer: un estudio halló que la angustia persistente se asocia con mayor deterioro cognitivo",
+      "medio": "Infobae",
+      "fecha": "2026-12-05",
+      "url": "https://www.infobae.com/salud/ciencia/2026/12/05/ansiedad-y-alzheimer-un-estudio-hallo-que-la-angustia-persistente-se-asocia-con-mayor-deterioro-cognitivo/",
+      "resumen": "Un análisis publicado en Genomic Psychiatry encontró que las personas con ansiedad frecuente tenían peores puntuaciones en pruebas cognitivas. Se suma a otros trabajos que señalan la ansiedad mantenida en el tiempo como un factor a vigilar en la salud del cerebro.",
+      "paraTi": "La ansiedad tiene tratamiento y no hay que «aguantarla»: si te acompaña desde hace meses, coméntalo con tu médico de familia. Es una relación observada, no una sentencia."
+    },
+    {
+      "titulo": "Un análisis de sangre ayuda a identificar señales de alzhéimer con más del 90 % de precisión",
+      "medio": "Infobae",
+      "fecha": "2026-12-28",
+      "url": "https://www.infobae.com/salud/ciencia/2026/12/28/un-analisis-de-sangre-ayuda-a-identificar-senales-de-alzheimer-con-mas-del-90-de-precision/",
+      "resumen": "Un estudio de la Universidad de Washington en St. Louis, publicado en JAMA Neurology con unas 3.000 personas de Estados Unidos y Suecia, muestra que una prueba de sangre acierta más del 90 % de las veces al identificar o descartar el alzhéimer en personas con síntomas.",
+      "paraTi": "Es un gran avance para diagnosticar antes y con menos pruebas invasivas, pero sirve dentro de una consulta médica y para personas con síntomas: no es un test para hacerse por curiosidad."
+    }
+  ],
+  "evalua": {
+    "nombre": "BrainGuide: cuestionario de memoria y salud cerebral",
+    "quien": "UsAgainstAlzheimer's",
+    "url": "https://mybrainguide.org/es/",
+    "que": "Un cuestionario en español, gratuito y sin registro, que repasa tus preocupaciones de memoria y tus hábitos y te orienta sobre qué hacer y qué preguntar al médico.",
+    "coste": "Gratis",
+    "cognifit": false,
+    "aviso": "No da un diagnóstico. Si te preocupa tu memoria, habla con tu médico de familia.",
+    "portadaEsLaPrueba": true
+  },
+  "idea": {
+    "titulo": "Ponle hora a tus preocupaciones",
+    "texto": "Cuando una preocupación aparezca fuera de hora, apúntala en un papel y déjala para «tu rato»: 15 minutos al día, siempre a la misma hora y lejos de la cama. Llegado el momento, repásala y decide si puedes hacer algo hoy. Combínalo con lo que recomiendan los profesionales para el estrés: moverte, dormir bien y hablar con alguien de confianza.",
+    "fuente": {
+      "nombre": "MedlinePlus · Estrés y su salud",
+      "url": "https://medlineplus.gov/spanish/ency/article/003211.htm"
+    }
+  }
+}
