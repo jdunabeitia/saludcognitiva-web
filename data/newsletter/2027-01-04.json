@@ -1,0 +1,57 @@
+{
+  "numero": 3,
+  "semana": "2027-01-04",
+  "asunto": "🩹 El dolor que dura años también pesa en la memoria",
+  "preheader": "Un estudio con 6.455 personas, por qué el dolor crónico «atrapa» al cerebro y las señales de alzhéimer según el sexo.",
+  "titular": "Tratar el dolor también es cuidar la mente",
+  "intro": "Empezamos el año con un tema del que se habla poco: el dolor que se queda. Un gran estudio muestra que cuantos más años dura un dolor moderado o intenso, más se resiente la memoria. Además, por qué al cerebro le cuesta salir del dolor crónico, las primeras señales de alzhéimer en mujeres y hombres y una prueba de memoria para empezar 2027 con datos.",
+  "estudio": {
+    "titulo": "Duration–response relationship between pain and cognitive decline and the moderation of pain intensity: Evidence from the Korean Longitudinal Study of Aging",
+    "tituloEs": "Cuantos más años dura un dolor moderado o intenso, más baja la memoria",
+    "revista": "PLOS ONE",
+    "editorial": "PLOS · acceso abierto",
+    "fecha": "2026-12-01",
+    "doi": "10.1371/journal.pone.0363350",
+    "url": "https://doi.org/10.1371/journal.pone.0363350",
+    "dato": { "cifra": "6.455", "texto": "adultos de 45 a 90 años seguidos hasta 8 años en Corea del Sur" },
+    "resumen": [
+      "Casi todos los estudios sobre dolor y memoria preguntaban por el dolor una sola vez. Este equipo coreano lo preguntó en entrevistas repetidas durante ocho años, para separar dos cosas: cuánto duele y cuánto tiempo dura. Y midió la memoria y el resto de capacidades con un test clásico de cribado cognitivo.",
+      "El resultado depende de la intensidad. Un dolor leve que se mantiene no se asoció con peor rendimiento. En cambio, cada año más con dolor moderado o intenso se asoció con una bajada de la puntuación cognitiva, y esa relación se repitió en todas las capacidades medidas (orientación, memoria, atención, lenguaje…) y en todos los grupos de edad y sexo.",
+      "Los autores concluyen que detectar y tratar a tiempo el dolor importante puede ayudar a proteger la cognición."
+    ],
+    "paraTi": "No normalices un dolor que te limita: si dura meses, pide que lo valoren y lo traten. Aliviarlo no es solo cuestión de comodidad, también de cuidar tu mente.",
+    "limite": "Es un estudio observacional: no demuestra que el dolor cause el descenso, y el dolor lo contaban los propios participantes."
+  },
+  "noticias": [
+    {
+      "titulo": "El cerebro de personas con dolor crónico puede quedar atrapado en un patrón neuronal vinculado a la evitación del daño",
+      "medio": "Infosalus",
+      "fecha": "2026-12-03",
+      "url": "https://www.infosalus.com/salud-investigacion/noticia-cerebro-personas-dolor-cronico-puede-quedar-atrapado-patron-neuronal-vinculado-evitacion-dano-20261203071347.html",
+      "resumen": "Un estudio de la Universidad de Estrasburgo publicado en Science describe un patrón de actividad cerebral que hace aprender más rápido del castigo y evitar todo lo que pueda doler. Según los autores, el cerebro de quien tiene dolor crónico puede quedarse «enganchado» en ese modo de protección.",
+      "paraTi": "Ayuda a entender por qué el miedo a moverse puede mantener el dolor. Los programas que combinan ejercicio gradual y apoyo psicológico trabajan justo eso: enseñar al cerebro que moverse es seguro."
+    },
+    {
+      "titulo": "Alzhéimer: las primeras señales de alerta cambian entre mujeres y hombres",
+      "medio": "Infobae",
+      "fecha": "2026-12-29",
+      "url": "https://www.infobae.com/salud/2026/12/29/alzheimer-las-primeras-senales-de-alerta-cambian-entre-mujeres-y-hombres/",
+      "resumen": "Un estudio en el Journal of Alzheimer's Disease siguió a 763 personas con deterioro cognitivo leve. En las mujeres, las primeras pistas de que avanzaría hacia alzhéimer fueron pequeñas dificultades en tareas cotidianas, la memoria y el lenguaje; en los hombres, la memoria general y la capacidad de planificar.",
+      "paraTi": "Si cuidas de alguien, fíjate también en lo cotidiano (gestionar el dinero, la medicación, las citas): son detalles que conviene contar al médico, no solo los olvidos."
+    }
+  ],
+  "evalua": {
+    "nombre": "Test de memoria de CogniFit",
+    "quien": "CogniFit",
+    "url": "https://www.cognifit.com/es/test-de-memoria",
+    "que": "Una prueba online en español que en pocos minutos da una puntuación orientativa de tu memoria y tu velocidad de reacción. Hazla ahora y repítela dentro de unos meses para ver cómo evolucionas.",
+    "coste": "Gratis",
+    "cognifit": true,
+    "aviso": "Es orientativa y no diagnostica nada. Si te preocupa tu memoria, habla con tu médico de familia."
+  },
+  "idea": {
+    "titulo": "Con dolor, muévete un poco cada día",
+    "texto": "Ante un dolor que dura, el reposo prolongado suele empeorar las cosas. Lo que recomiendan los profesionales es mantenerse activo con ejercicio suave y regular (caminar, nadar, estiramientos), cuidar el sueño y pedir ayuda para el estrés y el ánimo, que amplifican el dolor. Empieza por 10 minutos y sube poco a poco, siempre con el visto bueno de tu médico.",
+    "fuente": { "nombre": "MedlinePlus · Dolor crónico", "url": "https://medlineplus.gov/spanish/chronicpain.html" }
+  }
+}
