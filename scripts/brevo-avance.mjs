@@ -33,6 +33,26 @@ const api = async (path, method = "GET", body) => {
   }
 };
 
+// Manda un correo a la persona responsable. La llave de GitHub solo tiene permiso de campañas y contactos, así que si el
+// envío transaccional no está permitido va como campaña a una lista temporal con solo esa persona.
+async function sendToOwner(subject, html, preheader, label) {
+  const sender = { name: env("BREVO_SENDER_NAME", "Salud Cognitiva"), email: env("BREVO_SENDER_EMAIL") };
+  try {
+    await api("/smtp/email", "POST", { sender, to: [{ email: TO }], subject, htmlContent: html, tags: ["avance-newsletter"] });
+    console.log("  enviado (transaccional).");
+  } catch (err) {
+    if (!/ 40[13] /.test(err.message)) throw err;
+    await api("/contacts", "POST", { email: TO, updateEnabled: true });
+    let folder = ((await api("/contacts/folders?limit=50&offset=0")).folders || []).find(f => f.name === FOLDER);
+    if (!folder) folder = { id: (await api("/contacts/folders", "POST", { name: FOLDER })).id };
+    const list = (await api("/contacts/lists", "POST", { name: `auto ${today} · ${label}`, folderId: folder.id })).id;
+    await api(`/contacts/lists/${list}/contacts/add`, "POST", { emails: [TO] });
+    const campaign = (await api("/emailCampaigns", "POST", { name: `${label} · ${today}`, subject, previewText: preheader || subject, sender, htmlContent: html, recipients: { listIds: [list] } })).id;
+    await api(`/emailCampaigns/${campaign}/sendNow`, "POST");
+    console.log(`  enviado como campaña ${campaign} (lista temporal ${list}).`);
+  }
+}
+
 const contacts = [];
 for (let offset = 0; ; offset += 500) {
   const page = await api(`/contacts/lists/${LIST}/contacts?limit=500&offset=${offset}`);
@@ -48,8 +68,13 @@ let coming = eds.filter(e => e.number > last && e.semana >= from && e.semana <= 
 if (all && !coming.length && eds.length) coming = [eds.at(-1)];
 console.log(`${today} · avance para ${TO ? TO.replace(/^(.).*@/, "$1…@") : "(sin destinatario)"} · ventana ${from} a ${to} · última edición enviada ${last} · ediciones nuevas: ${coming.map(e => e.number).join(", ") || "ninguna"}${simulate ? " · SIMULACIÓN" : ""}`);
 if (!coming.length) {
-  // Aviso si la rutina semanal no ha dejado edición para la semana que viene.
-  if (!eds.some(e => e.semana > today) && TO && !simulate) console.log("AVISO: no hay ninguna edición preparada para la semana que viene.");
+  // Red de seguridad: si la rutina del lunes no ha dejado edición para la semana que viene, se avisa por correo.
+  if (!eds.some(e => e.semana >= from) && !all) {
+    console.log("AVISO: no hay ninguna edición preparada para la semana que viene.");
+    if (TO && !simulate) await sendToOwner("⚠️ Newsletter: falta la edición de la semana que viene",
+      `<div style="font:16px/1.6 Arial,sans-serif;color:#13232b;max-width:560px;margin:24px auto">La rutina semanal no ha dejado preparada la edición de la newsletter que debería empezar a salir el <b>${nice(from)}</b>.<br><br>Mientras no haya una nueva, nadie recibe nada (la newsletter nunca repite una edición). Pídeselo a Claude en una sesión de este proyecto: «prepara la edición de la newsletter de la semana que viene».</div>`,
+      "Pide a Claude que prepare la edición.", "Aviso: falta edición");
+  }
   process.exit(0);
 }
 if (!TO) throw new Error("Falta BREVO_AVANCE_EMAIL o BREVO_SENDER_EMAIL.");
@@ -73,25 +98,5 @@ Enlaces comprobados: ${links.length - broken.length} de ${links.length} abren bi
   console.log(`Edición ${meta.number}: «${meta.subject}» · desde el ${meta.semana}`);
   for (const l of links) console.log(`  ${l.ok ? "✓" : l.unsure ? "?" : "✗"} ${l.status} ${l.url} ${l.note}`);
   if (simulate) continue;
-  const sender = { name: env("BREVO_SENDER_NAME", "Salud Cognitiva"), email: env("BREVO_SENDER_EMAIL") };
-  const subject = `[Avance] Edición ${meta.number} · ${meta.subject}`;
-  try {
-    await api("/smtp/email", "POST", { sender, to: [{ email: TO }], subject, htmlContent: html, tags: ["avance-newsletter"] });
-    console.log("  avance enviado (transaccional).");
-  } catch (err) {
-    // La llave de GitHub sólo tiene permiso de campañas y contactos: se manda como campaña a una lista temporal
-    // con sólo la persona responsable, igual que las ediciones normales.
-    if (!/ 40[13] /.test(err.message)) throw err;
-    await api("/contacts", "POST", { email: TO, updateEnabled: true });
-    let folder = ((await api("/contacts/folders?limit=50&offset=0")).folders || []).find(f => f.name === FOLDER);
-    if (!folder) folder = { id: (await api("/contacts/folders", "POST", { name: FOLDER })).id };
-    const list = (await api("/contacts/lists", "POST", { name: `auto ${today} · Avance edición ${meta.number}`, folderId: folder.id })).id;
-    await api(`/contacts/lists/${list}/contacts/add`, "POST", { emails: [TO] });
-    const campaign = (await api("/emailCampaigns", "POST", {
-      name: `Avance edición ${meta.number} · ${today}`, subject, previewText: meta.preheader, sender,
-      htmlContent: html, recipients: { listIds: [list] },
-    })).id;
-    await api(`/emailCampaigns/${campaign}/sendNow`, "POST");
-    console.log(`  avance enviado como campaña ${campaign} (lista temporal ${list}).`);
-  }
+  await sendToOwner(`[Avance] Edición ${meta.number} · ${meta.subject}`, html, meta.preheader, `Avance edición ${meta.number}`);
 }
